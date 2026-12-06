@@ -173,6 +173,26 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .cardpop .toncard{width:min(380px,92vw);margin:0;transform-style:preserve-3d;animation:cpIn .6s cubic-bezier(.2,1.25,.4,1) both;transition:transform .08s linear}
 .cardpop.out .toncard{animation:cpOut .2s ease both}
 .cardpop .toncard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);animation:cpShine 1.1s .45s ease both}
+.tc-stk{position:absolute;inset:0;z-index:3;pointer-events:none}
+.stk{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--z));display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.stk span{font-size:34px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.stk img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));pointer-events:none}
+.editing .tc-stk{pointer-events:auto}.editing .stk{cursor:grab}
+.stk.on{outline:2px dashed rgba(255,255,255,.9);outline-offset:2px;border-radius:8px}
+.cp-card{display:contents}
+.cp-bar{width:min(380px,92vw);display:flex;flex-direction:column;gap:10px;animation:cpFade .4s .3s ease both}
+.cp-bar>.cp-btn{align-self:center}
+.cp-btn{height:44px;padding:0 18px;border-radius:14px;border:0;background:#2f7dff;color:#fff;font:800 14px Inter,sans-serif}
+.cp-btn.ghost{background:rgba(255,255,255,.1)}
+.stk-ctl{display:flex;gap:8px;justify-content:center}.stk-ctl[hidden]{display:none}
+.stk-ctl button{width:48px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px}
+.stk-top{display:flex;justify-content:space-between;gap:8px;color:rgba(255,255,255,.65);font-size:12px}.stk-top b{color:#fff}
+.stk-tray{background:rgba(20,24,34,.9);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px;max-height:30vh;overflow-y:auto}
+.stk-row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.stk-row button{aspect-ratio:1;border-radius:10px;border:0;background:transparent;font-size:24px;display:grid;place-items:center;padding:2px}
+.stk-row button:active{background:rgba(255,255,255,.12)}.stk-row img{width:100%;height:100%;object-fit:contain}
+.stk-lbl{color:rgba(255,255,255,.55);font-size:12px;font-weight:700;margin:8px 2px 4px}.stk-none{grid-column:1/-1;color:rgba(255,255,255,.4);font-size:12px}
+.stk-acts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.cardpop.editing{justify-content:flex-start;padding-top:max(24px,env(safe-area-inset-top));overflow-y:auto}
 .cp-hint{color:rgba(255,255,255,.6);font-size:13px;font-weight:600;animation:cpFade .4s .5s ease both}
 @keyframes cpFade{from{opacity:0}to{opacity:1}}@keyframes cpFadeOut{to{opacity:0}}
 @keyframes cpIn{0%{opacity:0;transform:translateY(120px) rotateX(55deg) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
@@ -455,7 +475,7 @@ $("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * 
 // ---- Состояние (подарки хранятся по названию) ----
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const START_GIFT = "5170233102089322756";   // стартовый подарок: Teddy Bear
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", ton: "" });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [] });
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
 const itemOf = i => CAT[BY_KEY[S.inv[i]]];
@@ -652,6 +672,12 @@ const histHtml = h => (Array.isArray(h) && h.length) ? h.slice().reverse().map(x
 const cardCode = seed => { let h = 2166136261 >>> 0, out = ""; const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   for (let i = 0; i < 40; i++) { h ^= (seed.charCodeAt(i % Math.max(1, seed.length)) || 7) + i * 131; h = Math.imul(h, 16777619) >>> 0; out += A[h % A.length]; }
   return ("UPG" + out).slice(0, 44).replace(/(.{4})/g, "$1 ").trim(); };
+const STK_EMOJI = ["⭐", "💎", "🔥", "🚀", "👑", "💸", "🎁", "🍀", "❤️", "😎", "🦄", "🐸", "🎉", "⚡", "🌈", "💀", "🤑", "🧸", "🎯", "🌙", "🍒", "🦋", "👻", "🥶"];
+const STK_MAX = 12;
+const cleanStk = a => (Array.isArray(a) ? a : []).filter(t => t && typeof t.k === "string" && (/^e:\d+$/.test(t.k) ? STK_EMOJI[+t.k.slice(2)] : t.k.startsWith("g:") && t.k.slice(2) in BY_KEY)).slice(0, STK_MAX)
+  .map(t => ({ k: t.k, x: Math.min(100, Math.max(0, +t.x || 50)), y: Math.min(100, Math.max(0, +t.y || 50)), z: Math.min(2.6, Math.max(.5, +t.z || 1)), r: Math.round(Math.min(180, Math.max(-180, +t.r || 0))) }));
+const stkInner = k => k.startsWith("e:") ? `<span>${STK_EMOJI[+k.slice(2)]}</span>` : `<img src="${CAT[BY_KEY[k.slice(2)]].img}" alt="" draggable="false">`;
+const stkHtml = (t, i) => `<div class="stk" data-i="${i}" style="left:${t.x}%;top:${t.y}%;--z:${t.z};--r:${t.r}deg">${stkInner(t.k)}</div>`;
 function tonCardHtml(p) {
   const owner = esc(String(p.agram || p.name || "PLAYER").toUpperCase());
   return `<div class="toncard"><div class="tc-spark"></div>
@@ -659,22 +685,92 @@ function tonCardHtml(p) {
     <div class="tc-sub">UPGRADER Card</div>
     <div class="tc-chip"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg></div>
     <div class="tc-addr">${esc(cardCode(String(p.agram || p.name || "player")))}</div>
-    <div class="tc-name">${owner}</div></div>`;
+    <div class="tc-name">${owner}</div><div class="tc-stk">${cleanStk(p.stk).map(stkHtml).join("")}</div></div>`;
 }
 
 // ---- Карта открывается по нажатию на баланс (как в Telegram) ----
 const cardPop = document.createElement("div"); cardPop.className = "cardpop"; cardPop.hidden = true; document.body.appendChild(cardPop);
-function closeCard() { if (cardPop.hidden || cardPop.classList.contains("out")) return; cardPop.classList.add("out"); setTimeout(() => { cardPop.hidden = true; cardPop.classList.remove("out"); cardPop.innerHTML = ""; }, 200); }
+let stkEdit = false, stkSel = -1, stkDraft = [];
+function closeCard() { if (cardPop.hidden || cardPop.classList.contains("out")) return; stkEdit = false; cardPop.classList.add("out"); setTimeout(() => { cardPop.hidden = true; cardPop.classList.remove("out", "editing"); cardPop.innerHTML = ""; }, 200); }
+function stkLayer() { return cardPop.querySelector(".tc-stk"); }
+function drawStk() {
+  const L = stkLayer(); if (!L) return;
+  L.innerHTML = stkDraft.map(stkHtml).join("");
+  if (stkSel >= 0 && L.children[stkSel]) L.children[stkSel].classList.add("on");
+  const c = cardPop.querySelector(".stk-ctl"); if (c) c.hidden = stkSel < 0;
+  const n = cardPop.querySelector(".stk-n"); if (n) n.textContent = stkDraft.length + "/" + STK_MAX;
+}
+function stkTray() {
+  const own = [...new Set(S.inv)].filter(k => k in BY_KEY).map(k => CAT[BY_KEY[k]]).sort((a, b) => b.v - a.v).slice(0, 40);
+  return `<div class="stk-tray"><div class="stk-row">${STK_EMOJI.map((e, i) => `<button data-add="e:${i}">${e}</button>`).join("")}</div>
+    <div class="stk-lbl">Мои подарки</div><div class="stk-row">${own.map(g => `<button data-add="g:${g.k}"><img src="${g.img}" alt=""></button>`).join("") || '<span class="stk-none">нет подарков</span>'}</div></div>`;
+}
+function openCard(tpl) {
+  const own = tpl.dataset.own === "1";
+  stkEdit = false; stkSel = -1;
+  cardPop.innerHTML = `<div class="cp-card">${tpl.innerHTML}</div>
+    ${own ? `<div class="cp-bar"><button class="cp-btn" data-act="edit">🎨 Стикеры</button></div>` : ""}
+    <div class="cp-hint">Нажми на фон, чтобы закрыть</div>`;
+  cardPop.classList.remove("editing"); cardPop.hidden = false; haptic("success");
+}
+function startEdit() {
+  stkEdit = true; stkSel = -1; stkDraft = cleanStk(S.stk);
+  const c = cardPop.querySelector(".toncard"); c.style.animation = "none"; c.style.transform = "none";
+  cardPop.classList.add("editing");
+  cardPop.querySelector(".cp-bar").innerHTML = `<div class="stk-ctl" hidden><button data-act="sm">➖</button><button data-act="bg">➕</button><button data-act="rl">↺</button><button data-act="rr">↻</button><button data-act="del">🗑</button></div>
+    <div class="stk-top"><span>Нажми стикер, чтобы добавить · тяни, чтобы двигать</span><b class="stk-n"></b></div>${stkTray()}
+    <div class="stk-acts"><button class="cp-btn ghost" data-act="clear">Очистить</button><button class="cp-btn ghost" data-act="cancel">Отмена</button><button class="cp-btn" data-act="done">Готово</button></div>`;
+  cardPop.querySelector(".cp-hint").hidden = true; drawStk();
+}
+function finishEdit(saveIt) {
+  if (saveIt) { S.stk = cleanStk(stkDraft); save(); toast("Стикеры сохранены", "w"); haptic("success"); }
+  closeCard(); if ($("profile").classList.contains("show")) setTimeout(openProfile, 210);
+}
 document.addEventListener("click", e => {
   const b = e.target.closest(".pfbal"); if (!b) return;
-  const t = b.nextElementSibling; if (!t || !t.classList.contains("cardtpl")) return;
-  cardPop.innerHTML = t.innerHTML + '<div class="cp-hint">Нажми в любом месте, чтобы закрыть</div>'; cardPop.hidden = false; haptic("success");
+  const t = b.nextElementSibling; if (!t || !t.classList.contains("cardtpl")) return; openCard(t);
 });
-cardPop.addEventListener("click", closeCard);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
-cardPop.addEventListener("pointermove", e => { const c = cardPop.querySelector(".toncard"); if (!c || c.getAnimations().some(a => a.playState === "running" && a.animationName === "cpIn")) return;
+cardPop.addEventListener("click", e => {
+  const a = e.target.closest("[data-act],[data-add]");
+  if (a) {
+    e.stopPropagation(); const act = a.dataset.act, s0 = stkDraft[stkSel];
+    if (a.dataset.add) { if (stkDraft.length >= STK_MAX) { toast("Максимум " + STK_MAX + " стикеров"); return; }
+      stkDraft.push({ k: a.dataset.add, x: 30 + Math.random() * 40, y: 30 + Math.random() * 40, z: 1, r: Math.round(Math.random() * 30 - 15) }); stkSel = stkDraft.length - 1; haptic("tap"); }
+    else if (act === "edit") return startEdit();
+    else if (act === "done") return finishEdit(true);
+    else if (act === "cancel") return finishEdit(false);
+    else if (act === "clear") { stkDraft = []; stkSel = -1; }
+    else if (s0 && act === "sm") s0.z = Math.max(.5, +(s0.z - .2).toFixed(2));
+    else if (s0 && act === "bg") s0.z = Math.min(2.6, +(s0.z + .2).toFixed(2));
+    else if (s0 && act === "rl") s0.r = Math.max(-180, s0.r - 15);
+    else if (s0 && act === "rr") s0.r = Math.min(180, s0.r + 15);
+    else if (s0 && act === "del") { stkDraft.splice(stkSel, 1); stkSel = -1; }
+    drawStk(); return;
+  }
+  if (stkEdit) { if (!e.target.closest(".cp-bar,.toncard")) { stkSel = -1; drawStk(); } return; }
+  closeCard();
+});
+let drag = null;
+cardPop.addEventListener("pointerdown", e => {
+  if (!stkEdit) return; const el = e.target.closest(".stk"); if (!el) { if (e.target.closest(".toncard")) { stkSel = -1; drawStk(); } return; }
+  e.preventDefault(); stkSel = +el.dataset.i; drawStk();
+  const t = stkDraft[stkSel], r = cardPop.querySelector(".toncard").getBoundingClientRect();
+  drag = { id: e.pointerId, r, dx: e.clientX - (r.left + t.x / 100 * r.width), dy: e.clientY - (r.top + t.y / 100 * r.height) };
+  try { cardPop.setPointerCapture(e.pointerId); } catch (_) {}
+});
+cardPop.addEventListener("pointermove", e => {
+  if (drag && drag.id === e.pointerId) { const t = stkDraft[stkSel]; if (!t) return;
+    t.x = Math.min(100, Math.max(0, (e.clientX - drag.dx - drag.r.left) / drag.r.width * 100));
+    t.y = Math.min(100, Math.max(0, (e.clientY - drag.dy - drag.r.top) / drag.r.height * 100));
+    const el = stkLayer().children[stkSel]; if (el) { el.style.left = t.x + "%"; el.style.top = t.y + "%"; } return; }
+  if (stkEdit) return;
+  const c = cardPop.querySelector(".toncard"); if (!c || c.getAnimations().some(a => a.playState === "running" && a.animationName === "cpIn")) return;
   const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-  c.style.animation = "none"; c.style.transform = `rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 14).toFixed(1)}deg)`; });
+  c.style.animation = "none"; c.style.transform = `rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 14).toFixed(1)}deg)`;
+});
+const endDrag = e => { if (drag && drag.id === e.pointerId) drag = null; };
+cardPop.addEventListener("pointerup", endDrag); cardPop.addEventListener("pointercancel", endDrag);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (stkEdit) finishEdit(false); else closeCard(); } });
 
 function profileHtml(p, own) {
   const w = wealthOf(p.stars, p.value), r = rankOf(w), pct = r.next ? Math.min(100, Math.round((w - r.from) / (r.next[1] - r.from) * 100)) : 100;
@@ -692,7 +788,7 @@ function profileHtml(p, own) {
       <div class="ph-name"><span>${p.agram ? esc(p.agram) : "без юзернейма"}</span>${best ? `<img src="${best.img}" alt="">` : ""}</div>
       <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>
       ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button><button id="pfPlay"><b>⚡</b>Апгрейд</button></div>` : ""}
-      <button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl">${tonCardHtml(p)}</template>
+      <button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
     </div>
     ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` : ""}
     <div class="rankbox"><div class="rkt"><b>${r.name}</b><span>${r.next ? "до «" + r.next[0] + "»: ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></div><div class="rkbar"><i style="width:${pct}%"></i></div></div>
@@ -707,7 +803,7 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
@@ -747,7 +843,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     hist: (Array.isArray(S.hist) ? S.hist : []).slice(-10),
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
-    inv: S.inv.slice(0, 500),
+    inv: S.inv.slice(0, 500), stk: cleanStk(S.stk),
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
