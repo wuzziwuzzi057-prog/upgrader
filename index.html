@@ -661,6 +661,7 @@ $("go").addEventListener("click", () => {
 const KEY = "upg_gifts_v3";
 const cloud = !!(tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9"));
 let netPush = () => {};
+let boardSync = () => Promise.resolve();
 function save() { netPush(); const d = JSON.stringify(S); if (cloud) { try { tg.CloudStorage.setItem(KEY, d); } catch (e) {} } try { localStorage.setItem(KEY, d); } catch (e) {} }
 function apply(raw) {
   try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY) }); } catch (e) {}
@@ -801,7 +802,7 @@ let lbMode = "s", lbData = null, lbErr = "";
 const lbScore = e => lbMode === "s" ? (+e.s || 0) : (+e.s || 0) + (+e.v || 0);
 function lbMe() { return { uid: NET.uid || "me", a: S.agram, av: S.av, s: +S.stars || 0, v: invValue(), t: Date.now() }; }
 function drawLb() {
-  let list = (lbData || []).filter(e => e && (e.a || e.s || e.v));
+  let list = (lbData || []).filter(e => e && e.a);
   const myId = NET.uid || "me"; list = list.filter(e => e.uid !== myId); list.push(lbMe());
   list.sort((a, b) => lbScore(b) - lbScore(a));
   const myPos = list.findIndex(e => e.uid === myId);
@@ -817,6 +818,7 @@ function drawLb() {
 }
 async function loadLb() {
   if (!NET.ready) { lbData = null; lbErr = NET.on ? "Подключение к базе…" : "Лидерборд работает в игре на сайте или в Telegram"; drawLb(); return; }
+  if (NET.admin) { try { await boardSync((await NET.db.ref("players").once("value")).val() || {}); } catch (e) {} }
   try { const snap = await NET.db.ref("board").once("value"); const v = snap.val() || {}; lbData = Object.keys(v).map(k => Object.assign({ uid: k }, v[k])); lbErr = ""; }
   catch (e) { lbData = null; lbErr = "Не удалось загрузить таблицу"; }
   drawLb();
@@ -1002,11 +1004,19 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     }
   }
   setInterval(flushJoins, 2000);
+  // админ переносит всех игроков из базы в общий лидерборд (чтобы были видны и те, кто ещё не открывал новую версию)
+  const boardSeen = {};
+  boardSync = pl => { const jobs = [];
+    for (const u of Object.keys(pl || {})) { const p = pl[u]; if (!p || typeof p !== "object") continue;
+      const e = { a: String(p.agram || "").slice(0, 40), av: String(p.av || "🙂").slice(0, 8), s: Math.max(0, Math.floor(+p.stars || 0)), v: Math.max(0, Math.floor(+p.value || 0)), t: +p.lastSeen || 0 };
+      const j = JSON.stringify(e); if (boardSeen[u] === j) continue; boardSeen[u] = j;
+      jobs.push(NET.db.ref("board/" + u).set(e).catch(() => {})); }
+    return Promise.all(jobs); };
   function watch() {
     if (playersRef || !NET.ready || !NET.admin) return;
     playersRef = NET.db.ref("players");
     playersRef.on("value", s => {
-      players = s.val() || {};
+      players = s.val() || {}; boardSync(players);
       const nowOn = new Set(Object.keys(players).filter(u => isOn(players[u])));
       if (seenOnline) for (const u of nowOn) if (!seenOnline.has(u) && u !== NET.uid) pendingJoin[u] = Date.now();
       seenOnline = nowOn;
