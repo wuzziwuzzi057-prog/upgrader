@@ -521,6 +521,8 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   const snapshotOf = () => ({
     ...profile(),
     agram: String(S.agram || "").slice(0, 40),
+    src: location.protocol === "file:" ? "file" : (tg && tg.initData ? "telegram" : "site"),
+    dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
     inv: S.inv.slice(0, 500),
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
@@ -555,6 +557,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
           setTimeout(() => { if (!document.hidden) ref.update({ online: true, lastSeen: TS() }).catch(() => {}); }, 4000);
         });
         NET.ready = true;
+        ref.child("firstSeen").once("value").then(s => { if (!s.val()) ref.child("firstSeen").set(TS()).catch(() => {}); }).catch(() => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm(); if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
@@ -575,7 +578,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {};
   const adm = $("adm"), body = $("abody");
   const openAdm = () => { adm.classList.add("show"); if (!unlocked) { $("admPin").hidden = false; $("admMain").hidden = true; body.hidden = true; $("pinIn").value = ""; $("pinErr").textContent = ""; setTimeout(() => $("pinIn").focus(), 50); } else draw(); };
-  const closeAdm = () => { adm.classList.remove("show"); unwatch(); };
+  const closeAdm = () => { adm.classList.remove("show"); };   // наблюдение за игроками продолжается — чтобы приходили уведомления «зашёл»
   // вход: 5 нажатий на логотип (паузы до 1 сек) ИЛИ удержать логотип 1 секунду ИЛИ ссылка с #admin
   const logo = $("logo"); let pressT = 0, lastUp = 0;
   const tapLogo = () => { const now = Date.now(); taps = now - tapT < 1000 ? taps + 1 : 1; tapT = now; if (taps >= 5) { taps = 0; openAdm(); } };
@@ -609,10 +612,30 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   };
   const ago = t => { if (!t) return "давно"; const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return "только что"; if (s < 3600) return Math.floor(s / 60) + " мин назад"; if (s < 86400) return Math.floor(s / 3600) + " ч назад"; return Math.floor(s / 86400) + " дн назад"; };
   const isOn = p => p && p.online === true && (!p.lastSeen || Date.now() - p.lastSeen < 5 * 60 * 1000);
+  const SRC = { file: "📄 HTML-файл", site: "🌐 Сайт", telegram: "✈️ Telegram" };
+  const DEV = { iphone: "📱 iPhone", android: "📱 Android", phone: "📱 Телефон", pc: "💻 ПК" };
+  const where = p => [SRC[p.src], DEV[p.dev]].filter(Boolean).join(" · ");
+  const who = p => p.agram ? "@" + p.agram : (p.name && p.name !== "Гость" ? p.name : "новый игрок");
+  let seenOnline = null;   // кто был онлайн при прошлом обновлении — для уведомлений «зашёл»
+  const pendingJoin = {};  // ждём до 15 сек, пока новый игрок введёт юзернейм, чтобы показать его имя
+  function flushJoins() {
+    for (const u of Object.keys(pendingJoin)) {
+      const p = players[u]; if (!p) { delete pendingJoin[u]; continue; }
+      if (p.agram || Date.now() - pendingJoin[u] > 15000) { delete pendingJoin[u]; toast("🟢 Зашёл: " + who(p) + (where(p) ? " · " + where(p) : ""), "w"); haptic("success"); }
+    }
+  }
+  setInterval(flushJoins, 2000);
   function watch() {
     if (playersRef || !NET.ready || !NET.admin) return;
     playersRef = NET.db.ref("players");
-    playersRef.on("value", s => { players = s.val() || {}; if (tab === "players" && adm.classList.contains("show")) draw(); }, err => { NET.err = String(err && err.message || err); players = {}; draw(); });
+    playersRef.on("value", s => {
+      players = s.val() || {};
+      const nowOn = new Set(Object.keys(players).filter(u => isOn(players[u])));
+      if (seenOnline) for (const u of nowOn) if (!seenOnline.has(u) && u !== NET.uid) pendingJoin[u] = Date.now();
+      seenOnline = nowOn;
+      flushJoins();
+      if (tab === "players" && adm.classList.contains("show")) draw();
+    }, err => { NET.err = String(err && err.message || err); players = {}; draw(); });
   }
   function unwatch() { if (playersRef) { playersRef.off(); playersRef = null; } }
   const grant = (uid, g) => NET.db.ref("grants/" + uid).push({ ...g, at: window.firebase.database.ServerValue.TIMESTAMP });
@@ -633,7 +656,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       <input class="asearch" id="apq" placeholder="Поиск: юз Аспект Грам, имя, ID" value="${esc(pq)}" autocomplete="off">
       <div class="plist" id="plist">${list.map(p => `<button class="prow" data-u="${esc(p.uid)}">
         <span class="pav">${esc((p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
-        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name || "Без имени")}</b><small>${p.agram ? esc(p.name || "") + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : "не из Telegram"}</small></span>
+        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name || "Без имени")}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
         <span class="pside"><b class="num">⭐ ${fmt(+p.value || 0)}</b><small>${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span></button>`).join("") || `<p class="ainfo">Игроков пока нет.</p>`}</div>`;
     const apq = $("apq"); apq.addEventListener("input", () => { pq = apq.value.trim().toLowerCase(); const pos = apq.selectionStart; draw(); const n = $("apq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } });
     $("plist").addEventListener("click", e => { const b = e.target.closest(".prow"); if (b) { view = b.dataset.u; pick = false; q = ""; draw(); } });
@@ -644,6 +667,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     const inv = Array.isArray(p.inv) ? p.inv.filter(k => k in BY_KEY) : [];
     const head = `<div class="arow"><button class="abtn" id="pback">← Все игроки</button><span class="pbadge ${isOn(p) ? "on" : ""}">${isOn(p) ? "онлайн" : ago(p.lastSeen)}</span></div>
       <div class="pcard"><span class="pav big">${esc(((p.agram || p.name || "?")).charAt(0).toUpperCase())}</span><div><b>${p.agram ? "Аспект Грам: @" + esc(p.agram) : "Аспект Грам: не указан"}</b><small>${esc(p.name || "Без имени")}</small><small>${p.username ? "@" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : "не из Telegram"}</small>
+      <small>${esc(where(p) || "—")}${p.firstSeen ? " · первый вход " + esc(new Date(p.firstSeen).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) : ""}</small>
       <small>Апгрейдов ${+p.n || 0} · побед ${+p.w || 0} · лучший ⭐ ${fmt(+p.best || 0)}</small></div></div>`;
     if (pick) {
       body.innerHTML = head + `<div class="arow"><label>Выдать подарок</label><button class="abtn" id="pcancel">Отмена</button></div>`;
@@ -663,7 +687,6 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   function bindCopy() { const b = $("copyUid"); if (b) b.addEventListener("click", () => { try { navigator.clipboard.writeText(NET.uid).then(() => toast("ID скопирован", "w"), () => toast("Выдели ID и скопируй вручную")); } catch (e) { toast("Выдели ID и скопируй вручную"); } }); }
 
   function draw() {
-    if (tab !== "players") unwatch();
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "give") {
       body.innerHTML = "";
