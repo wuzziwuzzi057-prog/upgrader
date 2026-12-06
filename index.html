@@ -813,7 +813,10 @@ async function accSubmit() {
       haptic("success"); toast("Вход выполнен: @" + u, "w"); btn.textContent = "ВХОД…";
       setTimeout(() => location.reload(), 900); return;
     }
-  } catch (e) { ACC.switching = false; err(accErrText(e && e.code)); }
+  } catch (e) { ACC.switching = false; const c = e && e.code;
+    if (ACC.mode === "up" && (c === "auth/email-already-in-use" || c === "auth/credential-already-in-use")) { const pw0 = $("accPw").value; accSet("in"); $("accU").value = u; $("accPw").value = pw0; err("Аккаунт @" + u + " уже есть — это вкладка «Вход», нажми ВОЙТИ"); }
+    else if (ACC.mode === "in" && /invalid|wrong-password|user-not-found/.test(c || "")) err("Неверный пароль. Если аккаунта ещё нет — открой «Регистрация»");
+    else err(accErrText(c)); }
   ACC.busy = false; btn.disabled = false; btn.textContent = old;
 }
 async function accLogout() {
@@ -983,7 +986,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796572039", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796572500", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
