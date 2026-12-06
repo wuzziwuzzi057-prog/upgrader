@@ -431,7 +431,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 <div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Админ-панель"><div class="sheet">
   <div class="sh-h"><h3>Админ<span>·</span>панель</h3><button class="x" id="admX" aria-label="Закрыть">×</button></div>
   <div id="admPin" class="pin">
-    <p>Введи PIN-код администратора</p>
+    <p>Введи код администратора</p>
     <div id="pinForm"><input id="pinIn" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="20" aria-label="PIN"><br><button type="button" class="go" id="pinGo" style="width:200px;height:50px;font-size:14px">ВОЙТИ</button></div>
     <div class="err" id="pinErr"></div>
   </div>
@@ -978,7 +978,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796569967", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796571575", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1074,7 +1074,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
 // ================= АДМИН-ПАНЕЛЬ =================
 // Открыть: 5 быстрых нажатий на логотип UPGRADER → ввести PIN.
 {
-  const ADMIN_PIN = "474103";   // ← поменяй PIN здесь
+  // код админа НЕ хранится в игре: его проверяет база (правила Firebase), поэтому его нельзя подсмотреть в коде страницы
   let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {}, pf = "all";
   const adm = $("adm"), body = $("abody");
   // ---- отдельный вход админ-панели: своё «устройство» (анонимный вход только в этом браузере), не зависит от аккаунта игры ----
@@ -1096,7 +1096,6 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       if (!AN.owner) { for (let i = 0; i < 100 && !NET.adminChecked; i++) await new Promise(r => setTimeout(r, 100));
         if (NET.admin && NET.db) { try { await NET.db.ref().update({ ["owner/" + u.uid]: true, ["admins/" + u.uid]: true, ["admins/" + NET.uid]: null }); AN.owner = AN.admin = true; NET.admin = false; toast("👑 Этот ПК теперь владелец админ-панели", "w"); } catch (e) {} } }
       AN.checked = true; document.documentElement.classList.toggle("is-admin", AN.admin);
-      if (AN.owner) watchReq();
       window.dispatchEvent(new Event("admready"));
     });
   }
@@ -1150,13 +1149,28 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   adm.addEventListener("click", e => { if (e.target === adm) closeAdm(); });
   // любые цифры (арабские, персидские, полноширинные…) → обычные 0-9; всё остальное убрать
   const digits = v => { let out = ""; const str = String(v || ""); const t = str.normalize ? str.normalize("NFKC") : str; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); let d = -1; for (const z of [0x30, 0x660, 0x6F0, 0x7C0, 0x966, 0x9E6, 0xFF10]) if (c >= z && c <= z + 9) d = c - z; if (d >= 0) out += d; } return out; };
-  const unlock = () => {
-    // настоящая защита — в базе: панель открывается только если этот аккаунт записан в admins
-    if (!AN.checked) { $("pinErr").textContent = NET.on ? "Проверяю права админа…" : "Админ-панель работает только с базой (на сайте или в Telegram)"; if (NET.on) window.addEventListener("admready", () => { if (digits($("pinIn").value) === digits(ADMIN_PIN)) unlock(); }, { once: true }); return; }
-    if (!AN.admin) { if (AN.ready) requestAccess(); else { $("pinErr").textContent = "Нет связи с базой — проверь интернет"; haptic("error"); } return; }
-    unlocked = true; $("admPin").hidden = true; $("admMain").hidden = false; body.hidden = false; haptic("success"); draw(); };
-  const tryPin = final => { const v = digits($("pinIn").value); if (v === digits(ADMIN_PIN)) { unlock(); return; } if (final) { $("pinErr").textContent = v ? "Неверный PIN (введено " + v.length + " цифр)" : "Введи PIN"; haptic("error"); } else $("pinErr").textContent = ""; };
-  $("pinIn").addEventListener("input", () => tryPin(false));
+  let fails = 0, lockUntil = 0, checking = false;
+  const openPanel = () => { unlocked = true; $("admPin").hidden = true; $("admMain").hidden = false; body.hidden = false; haptic("success"); draw(); };
+  const unlock = () => { if (unlocked) openPanel(); };
+  const tryPin = async final => {
+    if (!final || checking) return;
+    const v = digits($("pinIn").value), err = t => { $("pinErr").textContent = t; };
+    if (!v) { err("Введи код"); haptic("error"); return; }
+    if (Date.now() < lockUntil) { err("Слишком много попыток — подожди " + Math.ceil((lockUntil - Date.now()) / 1000) + " сек"); return; }
+    if (!AN.checked) { err("Подключаюсь к базе…"); window.addEventListener("admready", () => tryPin(true), { once: true }); admStart(); return; }
+    if (!AN.ready) { err("Нет связи с базой — проверь интернет"); haptic("error"); return; }
+    checking = true; err("Проверяю код…");
+    try {
+      // база примет запись, только если код верный (код записан в правилах Firebase)
+      await AN.db.ref().update({ ["adminUnlock/" + AN.uid + "/code"]: v, ["admins/" + AN.uid]: true });
+      AN.db.ref("adminUnlock/" + AN.uid).remove().catch(() => {});
+      AN.admin = true; fails = 0; document.documentElement.classList.add("is-admin"); checking = false; openPanel();
+    } catch (e) {
+      checking = false; fails++; if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; }
+      err("Неверный код"); haptic("error");
+    }
+  };
+  $("pinIn").addEventListener("input", () => { $("pinErr").textContent = ""; });
   $("pinGo").addEventListener("click", () => tryPin(true));
   $("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); tryPin(true); } });
   $("atabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; view = null; pick = false; $("atabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); });
@@ -1205,7 +1219,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     if (!ON_SITE) { body.innerHTML = `<div class="empty"><b>Здесь база не работает</b><p>Это предпросмотр Claude — он блокирует интернет. Открой игру как HTML-файл, на сайте или в Telegram-боте — там база работает.</p><a class="go" href="${SITE_URL}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;width:auto;height:50px;padding:0 22px;font-size:14px">ОТКРЫТЬ ИГРУ</a><p style="margin-top:10px;font-size:12px;user-select:all;-webkit-user-select:all">${SITE_URL}</p></div>`; return; }
     if (!NET.on) { body.innerHTML = `<p class="ainfo">База данных не подключена. Вставь настройки Firebase в index.html (строка <b>FIREBASE_CONFIG</b>) — инструкция в файле SETUP.</p>`; return; }
     if (!AN.ready) { body.innerHTML = AN.err ? `<p class="ainfo"><b>Нет связи с базой данных.</b><br>Проверь интернет и перезапусти игру. Если не помогает — открой игру по ссылке сайта или в Telegram-боте.</p><p class="ainfo" style="opacity:.6">${esc(AN.err)}</p>` : `<p class="ainfo">Подключение к базе…</p>`; return; }
-    if (!AN.admin) { body.innerHTML = `<p class="ainfo">Это устройство не админ. Доступ даёт только владелец (написав YES). ID устройства:</p>
+    if (!AN.admin) { body.innerHTML = `<p class="ainfo">Это устройство не админ. Открой панель заново и введи код. ID устройства:</p>
       <div class="arow"><code class="uid" id="myUid">${esc(AN.uid)}</code><button class="abtn" id="copyUid">Копировать</button></div>`; bindCopy(); return; }
     watch();
     if (view) return drawPlayer(view);
