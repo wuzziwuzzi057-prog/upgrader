@@ -95,6 +95,11 @@ input{font-size:16px}
 .nm-row{flex-wrap:wrap}.nm-row .n{flex:1 1 100%}.nm-row button{flex:1 1 0;height:36px}
 
 .nm-spin.low,.nm-re.low,#nmRoll.low,.nm-row button.re.low{opacity:.5}
+
+.toast{z-index:300 !important}
+.nm-need{margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.35);color:#ffb3b3;font-size:12.5px;font-weight:700;text-align:center}
+.fl{width:20px;height:15px;border-radius:3px;object-fit:cover;vertical-align:-2px;margin-right:4px}
+.nm-col .fl{width:26px;height:19px;margin:2px 0}
 </style>
 </head>
 <body>
@@ -1488,7 +1493,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796598119", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796598358", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1868,8 +1873,12 @@ function numTier(n) {
 const numPre = n => { const e = numInfo(n).e; return [e[1], e[2], e[3], e[4]]; };
 const numValue = n => Math.round(NUM_TIER[numTier(n)][2] * numPre(n)[2]);
 const numChip = n => { const t = numTier(n); return `<span class="nmc t${t}">${NUM_TIER[t][0]}</span>`; };
-const numSub = n => esc(numPre(n)[3]) + (numPre(n)[2] > 1 ? ` <span class="nmx">×${numPre(n)[2]}</span>` : "") + " · анонимный номер";
+const numSub = n => labelOf(n) + (numPre(n)[2] > 1 ? ` <span class="nmx">×${numPre(n)[2]}</span>` : "") + " · анонимный номер";
 const numPreStr = n => numInfo(n).e[0];
+// флаг картинкой (на Windows эмодзи флагов не рисуются) + название без эмодзи
+const flagOf = e => /^[a-z]{2}$/.test(e[0]) && !["tg", "ts"].includes(e[0]) ? `<img class="fl" src="https://flagcdn.com/w40/${e[0]}.png" alt="" loading="lazy">` : esc(String(e[4]).split(" ")[0]) + " ";
+const nameOf = e => esc(String(e[4]).split(" ").slice(1).join(" "));
+const labelOf = n => { const e = numInfo(n).e; return flagOf(e) + nameOf(e); };
 function rollNumber() {
   const w = (L, i) => { let r = Math.random() * L.reduce((a, x) => a + x[i], 0); for (const x of L) { r -= x[i]; if (r < 0) return x; } return L[0]; };
   const e = w(NUM_PRE, 2), tpl = e[5][Math.floor(Math.random() * e[5].length)], k = (tpl.match(/X/g) || []).length;
@@ -1894,13 +1903,14 @@ function drawNums() {
   S.nums = (Array.isArray(S.nums) ? S.nums : []).filter(okNum);
   const L = S.nums.slice().sort((a, b) => numValue(b) - numValue(a)), shown = nmLast || S.num || "+••• ••• ••• ••••";
   const got = new Set(S.nums.map(numPreStr));
-  $("nmBody").innerHTML = `<div class="nm-slot${nmLast ? " t" + numTier(nmLast) : ""}" id="nmSlot"><div class="lab" id="nmLab">${nmLast ? numSub(nmLast) : "АНОНИМНЫЙ НОМЕР"}</div><div class="big" id="nmBig">${[...shown].map(c => `<i>${esc(c)}</i>`).join("")}</div><div id="nmRes">${nmLast ? numChip(nmLast) + ` <span class="tgmut">· цена ⭐ ${fmt(numValue(nmLast))}</span>` : `<span class="tgmut">${NUM_PRE.length} вариантов: страны, Telegram, счастливые номера</span>`}</div></div>
+  $("nmBody").innerHTML = `<div class="nm-slot${nmLast ? " t" + numTier(nmLast) : ""}" id="nmSlot"><div class="lab" id="nmLab">${nmLast ? numSub(nmLast) : "АНОНИМНЫЙ НОМЕР"}</div><div class="big" id="nmBig">${[...shown].map(c => `<i>${esc(c)}</i>`).join("")}</div><div id="nmRes">${nmLast ? numChip(nmLast) + ` <span class="tgmut">· цена ⭐ ${fmt(numValue(nmLast))}</span>` : `<span class="tgmut">${NUM_PRE.length} реальных вариантов: страны и Telegram +888</span>`}</div></div>
     <button class="go${(+S.stars || 0) < NUM_COST ? " low" : ""}" id="nmRoll" style="height:50px;font-size:16px" ${nmRolling ? "disabled" : ""}>🎲 Крутить · ${NUM_COST} ⭐</button>
+    ${(+S.stars || 0) < NUM_COST ? `<div class="nm-need">У тебя ⭐ ${fmt(S.stars || 0)} — для прокрутки нужно ${NUM_COST} ⭐. Звёзды дают апгрейды, продажа подарков и номеров.</div>` : ""}
     <div class="nm-odds">${NUM_TIER.map((t, i) => `<div><b class="nmc t${i}" style="margin:0 0 3px">${t[0]}</b>${t[1]}% · ⭐${fmt(t[2])}</div>`).join("")}</div>
     <h4 class="pfh">Мои номера (${L.length})</h4>` +
-    (L.map(n => `<div class="nm-row"><div class="n">${esc(n)} ${numChip(n)}<small>${esc(numPre(n)[3])} · ⭐ ${fmt(numValue(n))}</small></div><button data-nshow="${esc(n)}" class="${S.num === n ? "on" : ""}">${S.num === n ? "✓ В профиле" : "В профиль"}</button><button data-nre="${esc(n)}" class="re${(+S.stars || 0) + numValue(n) < NUM_COST ? " low" : ""}" ${nmRolling ? "disabled" : ""}>${reLabel(n)}</button><button data-nsell="${esc(n)}">⭐ ${fmt(numValue(n))}</button></div>`).join("") || '<p class="ainfo">Пока нет номеров — крути рулетку!</p>') +
+    (L.map(n => `<div class="nm-row"><div class="n">${esc(n)} ${numChip(n)}<small>${labelOf(n)} · ⭐ ${fmt(numValue(n))}</small></div><button data-nshow="${esc(n)}" class="${S.num === n ? "on" : ""}">${S.num === n ? "✓ В профиле" : "В профиль"}</button><button data-nre="${esc(n)}" class="re${(+S.stars || 0) + numValue(n) < NUM_COST ? " low" : ""}" ${nmRolling ? "disabled" : ""}>${reLabel(n)}</button><button data-nsell="${esc(n)}">⭐ ${fmt(numValue(n))}</button></div>`).join("") || '<p class="ainfo">Пока нет номеров — крути рулетку!</p>') +
     (S.num ? '<button class="ag-cancel" id="nmHide" style="margin-top:6px">Скрыть номер из профиля</button>' : "") +
-    `<h4 class="pfh">Коллекция вариантов (${got.size}/${NUM_PRE.length})</h4><div class="nm-col">${NUM_PRE.map(p => `<span class="${got.has(p[0]) ? "on" : ""}" title="${esc(p[4])}">${esc(p[4].split(" ")[0])}<b>+${p[1]}</b>${p[3] > 1 ? `<i>×${p[3]}</i>` : ""}</span>`).join("")}</div>`;
+    `<h4 class="pfh">Коллекция вариантов (${got.size}/${NUM_PRE.length})</h4><div class="nm-col">${NUM_PRE.map(p => `<span class="${got.has(p[0]) ? "on" : ""}" title="${esc(p[4])}">${flagOf(p)}<b>+${p[1]}</b>${p[3] > 1 ? `<i>×${p[3]}</i>` : ""}</span>`).join("")}</div>`;
 }
 async function claimNum(n) {
   if (!NET.ready || !NET.db) return true;
@@ -1952,7 +1962,7 @@ async function doRollNum(where, trade) {
 const reLabel = n => { const d = NUM_COST - numValue(n); return "♻️ " + (d > 0 ? d + "⭐" : "бесплатно"); };
 function numRowHtml(p, own) {
   const has = okNum(p.num); if (!has && !own) return "";
-  return `<div class="tgrow nm-prow${has ? " t" + numTier(p.num) : ""}" id="${own ? "pfNumRow" : ""}"><div style="flex:1;min-width:0"><b class="nm-show" id="${own ? "pfNumBig" : ""}">${has ? esc(p.num) + " " + numChip(p.num) : "📞 Нет номера"}</b><small id="${own ? "pfNumSub" : ""}">${has ? numSub(p.num) : "Крути и выбей номер — " + NUM_PRE.length + " вариантов"}</small></div>
+  return `<div class="tgrow nm-prow${has ? " t" + numTier(p.num) : ""}" id="${own ? "pfNumRow" : ""}"><div style="flex:1;min-width:0"><b class="nm-show" id="${own ? "pfNumBig" : ""}">${has ? esc(p.num) + " " + numChip(p.num) : "📞 Нет номера"}</b><small id="${own ? "pfNumSub" : ""}">${has ? numSub(p.num) : (own && (+S.stars || 0) < NUM_COST ? `<span style="color:#ffb3b3">Нужно ${NUM_COST} ⭐ — у тебя ${fmt(S.stars || 0)}</span>` : "Крути и выбей номер — " + NUM_PRE.length + " вариантов")}</small></div>
     ${own ? `<div class="nm-pb"><button class="nm-spin${(+S.stars || 0) < NUM_COST ? " low" : ""}" id="pfSpin">🎲 ${NUM_COST}⭐</button><button class="nm-re${has && (+S.stars || 0) + numValue(p.num) < NUM_COST ? " low" : ""}" id="pfRe" ${has ? "" : "hidden"}>${has ? reLabel(p.num) : ""}</button><button class="tglink" id="pfNum">Все${(S.nums || []).length ? " (" + S.nums.length + ")" : ""}</button></div>` : ""}</div>`;
 }
 window.__num = { rollNumber, numTier, okNum, numKey, numInfo, NUM_PRE, get S() { return S; } };
