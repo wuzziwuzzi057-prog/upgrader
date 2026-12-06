@@ -223,6 +223,49 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .ph-name .mk-s{height:22px;font-size:12.5px;padding:0 6px;border-width:2px;border-radius:6px}.ph-name .mk-v svg{width:26px;height:26px}
 .mk-warn{position:relative;margin:10px 4px 0;padding:9px 12px;border-radius:12px;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.35);color:#ff8a8c;font-size:12.5px;font-weight:600;line-height:1.35}
 #meMark:empty{display:none}
+.ph-join{position:relative;display:inline-block;margin-top:6px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.28);color:#e7ecf3;font-size:12px;font-weight:700}
+.ph-pins{position:relative;display:flex;justify-content:center;gap:8px;margin-top:12px}
+.ph-pin{width:86px;padding:8px 4px 6px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;gap:1px}
+.ph-pin img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}.ph-pin small{font-size:10.5px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}.ph-pin .pm{font-weight:600;opacity:.85}
+.ph-style{position:relative;display:block;margin:12px auto 0;height:38px;padding:0 16px;border-radius:99px;border:1px dashed rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:700 13px Inter,sans-serif}
+.pfhero.bn-aurora{background:linear-gradient(120deg,#1b2f5e,#5b2a86,#0f6f73,#1b2f5e);background-size:300% 300%;animation:bnMove 9s ease infinite}
+.pfhero.bn-sunset{background:linear-gradient(120deg,#ff7a59,#c0398a,#5a2a86,#ff9a3c);background-size:300% 300%;animation:bnMove 10s ease infinite}
+.pfhero.bn-galaxy{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),linear-gradient(120deg,#0b0f2e,#3a1c6e,#0e2a5c,#0b0f2e);background-size:auto,auto,auto,auto,300% 300%;animation:bnMove 12s ease infinite}
+.pfhero.bn-neon{background:linear-gradient(120deg,#0d3b2e,#1fa37a,#0b5d7a,#3cff9e30,#0d3b2e);background-size:300% 300%;animation:bnMove 7s ease infinite}
+.pfhero.bn-gold{background:linear-gradient(120deg,#5a3d0a,#c8952b,#f5d67a,#a8741c,#5a3d0a);background-size:300% 300%;animation:bnMove 8s ease infinite}
+@keyframes bnMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.ph-av{z-index:1;isolation:isolate}
+.ph-tag{z-index:2}
+.ph-av::before,.ph-av::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.ph-av:not(.fr-none)::before{inset:-6px;z-index:-2}.ph-av:not(.fr-none)::after{inset:0;z-index:-1;background:radial-gradient(circle at 35% 30%,#4a5160,#252a34)}
+.ph-av.fr-gold::before{background:conic-gradient(#fff3b0,#e0a520,#fff3b0,#b8860b,#fff3b0);box-shadow:0 0 18px rgba(245,197,66,.6)}
+.ph-av.fr-neon::before{background:conic-gradient(#3cff9e,#20e3ff,#3cff9e);box-shadow:0 0 22px #3cff9e;animation:frPulse 1.6s ease-in-out infinite}
+.ph-av.fr-fire::before{background:conic-gradient(#ff3d00,#ffb300,#ff6d00,#ffd54f,#ff3d00);box-shadow:0 0 24px rgba(255,109,0,.75);animation:frSpin 2.4s linear infinite}
+.ph-av.fr-ice::before{background:conic-gradient(#e6fbff,#7fd8ff,#ffffff,#4fb3ff,#e6fbff);box-shadow:0 0 20px rgba(127,216,255,.7)}
+.ph-av.fr-rainbow::before{background:conic-gradient(#ff4d4d,#ffb84d,#fff04d,#4dff88,#4dd2ff,#9b6bff,#ff4dd8,#ff4d4d);animation:frSpin 3s linear infinite}
+.ph-av.fr-diamond::before{background:conic-gradient(#ffffff,#b9f2ff,#ffffff,#d6c6ff,#ffffff,#a8e6ff,#ffffff);box-shadow:0 0 26px rgba(200,240,255,.8);animation:frSpin 5s linear infinite}
+.ph-av.fr-shadow::before{background:conic-gradient(#111,#555,#111,#333,#111);box-shadow:0 0 22px rgba(0,0,0,.9)}
+@keyframes frSpin{to{transform:rotate(360deg)}}@keyframes frPulse{0%,100%{box-shadow:0 0 12px #3cff9e}50%{box-shadow:0 0 28px #3cff9e}}
+.ph-av.mini{width:44px;height:44px;font-size:22px;margin:0 auto;display:grid;place-items:center;box-shadow:none}
+.ph-av.mini:not(.fr-none)::before{inset:-4px}
+.stpanel{margin:0 0 14px;padding:12px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}.stpanel[hidden]{display:none}
+.stpanel .pfh{margin:10px 2px 8px}.stpanel .pfh:first-child{margin-top:0}
+.st-ban{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st-ban button{height:52px;border-radius:12px;border:2px solid transparent;background:radial-gradient(70% 55% at 50% 30%,#2a2f3a,#0e1015);display:flex;align-items:flex-end;justify-content:center;padding:4px}
+.st-ban button.bn-aurora{background:linear-gradient(120deg,#1b2f5e,#5b2a86,#0f6f73)}.st-ban button.bn-sunset{background:linear-gradient(120deg,#ff7a59,#c0398a,#5a2a86)}.st-ban button.bn-galaxy{background:linear-gradient(120deg,#0b0f2e,#3a1c6e,#0e2a5c)}.st-ban button.bn-neon{background:linear-gradient(120deg,#0d3b2e,#1fa37a,#0b5d7a)}.st-ban button.bn-gold{background:linear-gradient(120deg,#5a3d0a,#c8952b,#f5d67a)}
+.st-ban span{font:700 10.5px Inter,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st-ban button.on,.st-fr button.on,.st-ft button.on,.st-pins button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.st-fr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.st-fr button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 6px;border-radius:12px;border:2px solid transparent;background:var(--s2);color:var(--tx)}.st-fr small{font-size:11px;font-weight:700}
+.st-ft{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st-ft button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:12px;border:2px solid transparent;background:var(--s2);color:var(--tx);font-size:17px;overflow:hidden;white-space:nowrap}.st-ft small{font:600 10.5px Inter,sans-serif;color:var(--mut)}
+.st-pins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st-pins button{position:relative;height:96px;border-radius:14px;border:2px dashed var(--line);background:var(--s2);color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.st-pins button img{width:50px;height:50px;object-fit:contain}.st-pins b{font-size:24px}.st-pins small{font-size:10.5px;font-weight:700;color:#fff;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-pins i{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center}
+.st-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;max-height:260px;overflow-y:auto}
+.st-pick button{padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--s2);display:flex;flex-direction:column;align-items:center;gap:2px}
+.st-pick img{width:44px;height:44px;object-fit:contain}.st-pick small{font-size:10px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ph-pat{position:absolute;inset:0;pointer-events:none}
 .ph-orbit{position:absolute;left:0;right:0;top:10px;height:235px;pointer-events:none}
 .ph-pat img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:.09;filter:grayscale(1) brightness(1.6)}
@@ -649,7 +692,7 @@ $("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * 
 // ---- Состояние (подарки хранятся по названию) ----
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const START_GIFT = "5170233102089322756";   // стартовый подарок: Teddy Bear
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [] });
 let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
@@ -906,7 +949,8 @@ const accErrText = c => ({ "auth/email-already-in-use": "Этот юз уже з
 const pickAcc = d => { const o = {};
   if (Array.isArray(d.inv)) o.inv = d.inv.filter(k => typeof k === "string" && k in BY_KEY);
   for (const k of ["stars", "n", "w", "best", "joined"]) if (isFinite(+d[k])) o[k] = +d[k];
-  for (const k of ["agram", "av", "bestK"]) if (typeof d[k] === "string") o[k] = d[k];
+  for (const k of ["agram", "av", "bestK", "ban", "frame", "font"]) if (typeof d[k] === "string") o[k] = d[k];
+  if (Array.isArray(d.pins)) o.pins = d.pins.slice(0, 3);
   if (Array.isArray(d.hist)) o.hist = d.hist; if (Array.isArray(d.stk)) o.stk = d.stk; return o; };
 async function accSubmit() {
   if (ACC.busy) return;
@@ -1055,6 +1099,27 @@ const endDrag = e => { if (drag && drag.id === e.pointerId) drag = null; };
 cardPop.addEventListener("pointerup", endDrag); cardPop.addEventListener("pointercancel", endDrag);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (stkEdit) finishEdit(false); else closeCard(); } });
 
+// ---- Оформление профиля: баннер, рамка аватара, шрифт ника, закреплённые подарки ----
+const BANNERS = [["def", "Обычный"], ["aurora", "Аврора ✨"], ["sunset", "Закат ✨"], ["galaxy", "Галактика ✨"], ["neon", "Неон ✨"], ["gold", "Золото ✨"],
+  ["Black", "Black"], ["Onyx Black", "Onyx Black"], ["Midnight Blue", "Midnight Blue"], ["Neon Blue", "Neon Blue"], ["Electric Purple", "Electric Purple"], ["Pure Gold", "Pure Gold"],
+  ["Fire Engine", "Fire Engine"], ["Emerald", "Emerald"], ["Sky Blue", "Sky Blue"], ["Raspberry", "Raspberry"], ["Cyberpunk", "Cyberpunk"], ["Tactical Pine", "Tactical Pine"]];
+const bannerStyle = id => { const b = BACKDROPS.find(x => x[0] === id); return b ? `background:radial-gradient(75% 60% at 50% 30%, ${b[1]} 0%, ${b[2]} 100%)` : ""; };
+const FRAMES = [["none", "Нет"], ["gold", "Золото"], ["neon", "Неон"], ["fire", "Огонь"], ["ice", "Лёд"], ["rainbow", "Радуга"], ["diamond", "Алмаз"], ["shadow", "Тень"]];
+const FONTS = [["inter", "Обычный", "Inter,system-ui,sans-serif"], ["bold", "Жирный", "Unbounded,Inter,sans-serif"], ["serif", "Классика", "Georgia,'Times New Roman',serif"],
+  ["mono", "Код", "'Courier New',ui-monospace,monospace"], ["script", "Рукопись", "'Brush Script MT','Segoe Script','Snell Roundhand',cursive"], ["impact", "Постер", "Impact,'Arial Black',sans-serif"]];
+const fontCss = id => (FONTS.find(f => f[0] === id) || FONTS[0])[2];
+let stOpen = false, pinSlot = -1;
+function styleHtml() {
+  const inv = [...new Set(S.inv)].map(k => giftOf(k)).filter(Boolean).sort((a, b) => b.v - a.v), pins = Array.isArray(S.pins) ? S.pins : [];
+  return `<div class="stpanel" id="stPanel" ${stOpen ? "" : "hidden"}>
+    <h4 class="pfh">Баннер</h4><div class="st-ban">${BANNERS.map(([id, n]) => `<button data-ban="${esc(id)}" class="bn-${id.replace(/\s/g, "_")}${(S.ban || "def") === id ? " on" : ""}" style="${bannerStyle(id)}"><span>${esc(n)}</span></button>`).join("")}</div>
+    <h4 class="pfh">Рамка аватара</h4><div class="st-fr">${FRAMES.map(([id, n]) => `<button data-fr="${id}" class="${(S.frame || "none") === id ? "on" : ""}"><span class="ph-av mini fr-${id}">${esc(S.av || "🙂")}</span><small>${n}</small></button>`).join("")}</div>
+    <h4 class="pfh">Шрифт ника</h4><div class="st-ft">${FONTS.map(([id, n, css]) => `<button data-ft="${id}" class="${(S.font || "inter") === id ? "on" : ""}" style="font-family:${css}">${esc(S.agram || "Ник")}<small>${n}</small></button>`).join("")}</div>
+    <h4 class="pfh">Закреплённые подарки (до 3)</h4><div class="st-pins">${[0, 1, 2].map(i => { const g = pins[i] && S.inv.includes(pins[i]) ? giftOf(pins[i]) : null;
+      return `<button data-pin="${i}" class="${pinSlot === i ? "on" : ""}"${g && g.bd ? ` style="background:${bdBg(g.bd)}"` : ""}>${g ? `<img src="${g.img}" alt=""><small>${esc(g.n)}</small><i data-unpin="${i}">✕</i>` : "<b>+</b><small>Закрепить</small>"}</button>`; }).join("")}</div>
+    ${pinSlot >= 0 ? `<div class="st-pick">${inv.map(g => `<button data-pk="${esc(g.fk)}"${g.bd ? ` style="background:${bdBg(g.bd)}"` : ""}><img src="${g.img}" alt=""><small>${esc(g.n)}${g.mi ? " · " + esc(g.mi.n) : ""}</small></button>`).join("") || '<p class="ainfo">Инвентарь пуст</p>'}</div>` : ""}
+  </div>`;
+}
 function profileHtml(p, own) {
   const w = wealthOf(p.stars, p.value), r = rankOf(w), pct = r.next ? Math.min(100, Math.round((w - r.from) / (r.next[1] - r.from) * 100)) : 100;
   const best = p.bestK ? giftOf(p.bestK) : null;
@@ -1063,17 +1128,18 @@ function profileHtml(p, own) {
   const SPOTS = [[15, 16], [85, 13], [8, 50], [92, 47], [17, 84], [83, 82]];
   const PAT = [[6, 8], [30, 6], [55, 10], [92, 6], [18, 34], [70, 30], [96, 32], [4, 72], [40, 40], [62, 58], [94, 70], [14, 92], [50, 88], [86, 94], [34, 64]];
   const tag = best ? best.n + (best.mi ? " · " + best.mi.n : "") : r.name;
-  return `<div class="pfhero">
+  const ban = String(p.ban || "def"), pins = (Array.isArray(p.pins) ? p.pins : []).filter(k => Array.isArray(p.inv) && p.inv.includes(k)).slice(0, 3).map(k => giftOf(k)).filter(Boolean);
+  return `<div class="pfhero bn-${esc(ban.replace(/\s/g, "_"))}" style="${bannerStyle(ban)}">
       ${patImg ? `<div class="ph-pat">${PAT.map(([x, y], n) => `<img src="${patImg}" alt="" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${(n * 37) % 50 - 25}deg)">`).join("")}</div>` : ""}
       <div class="ph-orbit">${top.map((g, n) => `<img class="ph-gift" src="${g.img}" alt="${esc(g.n)}" style="left:${SPOTS[n][0]}%;top:${SPOTS[n][1]}%;animation-delay:${(n * .7).toFixed(1)}s">`).join("")}</div>
-      <button class="ph-av" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
+      <button class="ph-av fr-${esc(p.frame || "none")}" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
       <div class="ph-tag">${esc(tag)}</div>
-      <div class="ph-name"><span>${p.agram ? esc(p.agram) : "без юзернейма"}</span>${markHtml(p.mark)}${best ? `<img src="${best.img}" alt="">` : ""}</div>
-      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${own ? (p.acc ? `<div class="ph-acc">🔐 Аккаунт @${esc(p.acc)} · сохранён</div>` : (accOn() ? '<div class="ph-acc">⚠️ Прогресс не сохранён в аккаунт</div>' : "")) : ""}${markWarn(p.mark)}
+      <div class="ph-name"><span style="font-family:${fontCss(p.font)}">${p.agram ? esc(p.agram) : "без юзернейма"}</span>${markHtml(p.mark)}${best ? `<img src="${best.img}" alt="">` : ""}</div>
+      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div><div class="ph-join">📅 В игре с ${fmtDate(p.joined)}</div>${pins.length ? `<div class="ph-pins">${pins.map(g => `<div class="ph-pin"${g.bd ? ` style="background:${bdBg(g.bd)}"` : ""}><img src="${g.img}" alt=""><small>${esc(g.n)}</small>${g.mi ? `<small class="pm">${esc(g.mi.n)}</small>` : ""}</div>`).join("")}</div>` : ""}${own ? (p.acc ? `<div class="ph-acc">🔐 Аккаунт @${esc(p.acc)} · сохранён</div>` : (accOn() ? '<div class="ph-acc">⚠️ Прогресс не сохранён в аккаунт</div>' : "")) : ""}${markWarn(p.mark)}
       ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button>${p.acc ? '<button id="pfOut"><b>🚪</b>Выйти</button>' : (accOn() ? '<button id="pfAcc"><b>🔐</b>Аккаунт</button>' : '<button id="pfPlay"><b>⚡</b>Апгрейд</button>')}</div>` : ""}
-      <button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
+      ${own ? '<button class="ph-style" id="pfStyle" type="button">✨ Оформление профиля</button>' : ""}<button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
     </div>
-    ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` : ""}
+    ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` + styleHtml() : ""}
     <div class="rankbox"><div class="rkt"><b>${r.name}</b><span>${r.next ? "до «" + r.next[0] + "»: ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></div><div class="rkbar"><i style="width:${pct}%"></i></div></div>
     <div class="pfgrid">
       <div><small>Звёзды</small><b class="num">⭐ ${fmt(+p.stars || 0)}</b></div>
@@ -1086,7 +1152,7 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], acc: accName(), n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
@@ -1096,6 +1162,16 @@ function openProfile() {
   if ($("pfAcc")) $("pfAcc").addEventListener("click", () => { $("profile").classList.remove("show"); showAcc(null, true); });
   const po = $("pfOut"); if (po) po.addEventListener("click", () => { if (po.dataset.sure) accLogout(); else { po.dataset.sure = "1"; po.innerHTML = "<b>❓</b>Точно?"; haptic("tap"); setTimeout(() => { if (po.isConnected) { delete po.dataset.sure; po.innerHTML = "<b>🚪</b>Выйти"; } }, 3000); } });
   $("avPick").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; S.av = b.dataset.a; save(); render(); openProfile(); haptic("tap"); });
+  $("pfStyle").addEventListener("click", () => { stOpen = !stOpen; pinSlot = -1; $("stPanel").hidden = !stOpen; if (stOpen) $("stPanel").scrollIntoView({ behavior: "smooth", block: "start" }); haptic("tap"); });
+  $("stPanel").addEventListener("click", e => {
+    const t = e.target, keep = () => { save(); render(); const y = $("pfBody").scrollTop; openProfile(); $("pfBody").scrollTop = y; haptic("tap"); };
+    const un = t.closest("[data-unpin]"); if (un) { e.stopPropagation(); const p = (S.pins || []).slice(); p[+un.dataset.unpin] = null; S.pins = p.filter(Boolean); pinSlot = -1; return keep(); }
+    const b = t.closest("[data-ban]"); if (b) { S.ban = b.dataset.ban; return keep(); }
+    const f = t.closest("[data-fr]"); if (f) { S.frame = f.dataset.fr; return keep(); }
+    const ft = t.closest("[data-ft]"); if (ft) { S.font = ft.dataset.ft; return keep(); }
+    const ps = t.closest("[data-pin]"); if (ps) { pinSlot = pinSlot === +ps.dataset.pin ? -1 : +ps.dataset.pin; return keep(); }
+    const pk = t.closest("[data-pk]"); if (pk && pinSlot >= 0) { const p = (S.pins || []).filter(k => k !== pk.dataset.pk); p.splice(Math.min(pinSlot, p.length), 0, pk.dataset.pk); S.pins = p.slice(0, 3); pinSlot = -1; toast("📌 Подарок закреплён", "w"); return keep(); }
+  });
 }
 $("pfX").addEventListener("click", () => $("profile").classList.remove("show"));
 $("profile").addEventListener("click", e => { if (e.target === $("profile")) $("profile").classList.remove("show"); });
@@ -1103,7 +1179,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796584780", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796585657", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1140,7 +1216,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     hist: (Array.isArray(S.hist) ? S.hist : []).slice(-10),
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
-    inv: S.inv.slice(0, 500), stk: cleanStk(S.stk),
+    inv: S.inv.slice(0, 500), stk: cleanStk(S.stk), ban: String(S.ban || "def").slice(0, 20), frame: String(S.frame || "none").slice(0, 20), font: String(S.font || "inter").slice(0, 20), pins: (Array.isArray(S.pins) ? S.pins : []).slice(0, 3),
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
