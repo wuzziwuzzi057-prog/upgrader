@@ -150,7 +150,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .go:active{transform:scale(.98)}
 .go:disabled{opacity:.4;cursor:default;transform:none}.go:disabled::after{display:none}
 .trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
-.trade2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.trade2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .promob{background:linear-gradient(135deg,#123326,#0f1d2a);border-color:#2f9e6e;color:#b8ffd9}
 .duelb{display:block;width:100%;background:linear-gradient(135deg,#2a1240,#141a33);border-color:#6b3fd1;color:#d9c6ff}
 .duelo{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,4,10,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -202,6 +202,22 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .prow2>div{flex:1;min-width:0}.prow2 b{display:block;font:800 15px Unbounded,Inter,sans-serif;letter-spacing:1px}.prow2 small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prow2.dead{opacity:.5}
 #promo{z-index:130}
+.crashb{background:linear-gradient(135deg,#3a1414,#1d1020);border-color:#c0393b;color:#ffc2b8}
+.cr-hist{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;min-height:30px}
+.cr-hist span{flex:none;padding:4px 9px;border-radius:99px;font:800 12px Inter,sans-serif;background:var(--s2);border:1px solid var(--line)}
+.cr-hist .lo{color:#ff6b6b}.cr-hist .mid{color:#ffd166}.cr-hist .hi{color:#3ddc84}.cr-hist .top{color:#c56bff}
+.cr-box{position:relative;height:230px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 0% 100%,#16243a,#0b0f17 70%);border:1px solid var(--line);margin-bottom:12px}
+.cr-box canvas{position:absolute;inset:0;width:100%;height:100%}
+.cr-m{position:absolute;left:0;right:0;top:34%;text-align:center;font:900 46px Unbounded,Inter,sans-serif;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5);transition:color .2s}
+.cr-s{position:absolute;left:0;right:0;top:62%;text-align:center;color:var(--mut);font-weight:700;font-size:13px;padding:0 10px}
+.cr-box.boom{animation:crShake .4s}.cr-box.boom .cr-m{color:#ff4d4f}.cr-box.won .cr-m{color:#3ddc84}
+@keyframes crShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.cr-row{display:flex;align-items:center;justify-content:space-between;margin:6px 2px}.cr-row label{font-weight:800;font-size:13px;color:var(--mut)}.cr-bal{font-size:13px;color:var(--mut)}.cr-bal b{color:var(--tx)}
+.cr-bet{display:grid;grid-template-columns:1fr 54px 54px 64px;gap:6px}.cr-bet .asearch{margin:0;height:46px;font-weight:800;font-size:17px}
+.cr-bet button,.cr-quick button{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:800 13px Inter,sans-serif}
+.cr-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 4px}.cr-quick button{height:36px;font-size:12.5px}
+.cr-auto{display:flex;align-items:center;gap:6px;width:130px}.cr-auto .asearch{margin:0;height:40px;text-align:right}.cr-auto span{font-weight:800}
+#crGo{height:56px;font-size:17px;margin:10px 0 6px}#crGo.cash{background:linear-gradient(90deg,#ffd166,#ff9f43);color:#2a1700;box-shadow:0 8px 26px rgba(255,159,67,.4)}
 .mdl{display:block;font-size:10.5px;font-weight:700;color:#c8a6ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
 .smdl{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#c8a6ff;min-height:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbtn{height:48px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
@@ -427,7 +443,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <button class="go" id="go" disabled>АПГРЕЙД</button>
   <button type="button" class="fastsw" id="fastSw" aria-pressed="false"><i></i><span>⚡ Быстрый спин</span></button>
   <div class="trade"><button class="tbtn" id="sellBtn" disabled>Продать</button><button class="tbtn shopb" id="shopBtn">🛒 Магазин</button></div>
-  <div class="trade2"><button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль 1v1</button><button type="button" class="tbtn promob" id="promoBtn">🎟 Промокод</button></div>
+  <div class="trade2"><button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль</button><button type="button" class="tbtn crashb" id="crashBtn">📈 Краш</button><button type="button" class="tbtn promob" id="promoBtn">🎟 Промо</button></div>
   <div class="stats">
     <div class="stat"><small>Апгрейдов</small><b class="num" id="stN">0</b></div>
     <div class="stat"><small>Побед</small><b class="num" id="stW">0</b></div>
@@ -471,6 +487,19 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="gv-name" id="gvName"></div><div class="gv-sub" id="gvSub"></div>
   <div class="gv-tbl" id="gvTbl"></div>
   <div class="gv-acts" id="gvActs"></div>
+</div></div>
+<div class="adm" id="crash" role="dialog" aria-modal="true" aria-label="Краш"><div class="sheet">
+  <div class="sh-h"><h3>📈 Краш</h3><button class="x" id="crX" aria-label="Закрыть">×</button></div>
+  <div class="abody">
+    <div class="cr-hist" id="crHist"></div>
+    <div class="cr-box" id="crBox"><canvas id="crCv"></canvas><div class="cr-m" id="crM">1.00×</div><div class="cr-s" id="crS">Сделай ставку и забери до взрыва</div></div>
+    <div class="cr-row"><label>Ставка</label><div class="cr-bal">Баланс: ⭐ <b id="crBal">0</b></div></div>
+    <div class="cr-bet"><input class="asearch" id="crBet" type="tel" inputmode="numeric" value="10" aria-label="Ставка"><button data-cb="half">½</button><button data-cb="x2">×2</button><button data-cb="max">Макс</button></div>
+    <div class="cr-quick"><button data-cq="10">10</button><button data-cq="50">50</button><button data-cq="100">100</button><button data-cq="500">500</button><button data-cq="1000">1000</button></div>
+    <div class="cr-row"><label>Автовывод</label><div class="cr-auto"><input class="asearch" id="crAuto" type="text" inputmode="decimal" placeholder="нет" aria-label="Автовывод"><span>×</span></div></div>
+    <button class="go" id="crGo">🚀 СТАВКА</button>
+    <p class="ainfo">Множитель растёт, пока ракета не взорвётся. Успей нажать «Забрать» — получишь ставку × множитель. Не успел — ставка сгорает.</p>
+  </div>
 </div></div>
 <div class="ag" id="promo" role="dialog" aria-modal="true" aria-labelledby="prT"><div class="ag-box">
   <div class="ag-ic acc-ic">🎟</div><h3 id="prT">Промокод</h3><p>Введи промокод и получи награду</p>
@@ -1361,7 +1390,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796591219", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796592373", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1588,6 +1617,77 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   window.addEventListener("netready", startDuels); setTimeout(startDuels, 1500);
   // если игра открылась и у тебя незавершённая дуэль — показать её
   window.addEventListener("netready", () => { if (S.esc) setTimeout(() => { $("duelO").hidden = false; tick(); }, 1200); });
+}
+
+// ================= КРАШ =================
+// Множитель растёт от 1.00×; точка взрыва случайная (шанс дожить до x ≈ 96%/x). Забери до взрыва — получишь ставку × множитель.
+{
+  const CR = { st: "idle", bet: 0, m: 1, crashAt: 1, t0: 0, raf: 0, auto: 0, pts: [], hist: [] };
+  try { CR.hist = JSON.parse(localStorage.getItem("upg_crash_hist") || "[]").slice(0, 20); } catch (e) {}
+  const K = 0.11;   // скорость роста: 2× ≈ 6 с, 10× ≈ 21 с
+  const cv = $("crCv"), box = $("crBox");
+  const rollCrash = () => { const r = Math.random(); if (r < 0.03) return 1; return Math.min(1000, Math.max(1, Math.floor(97 / (1 - r)) / 100)); };
+  const mText = m => m.toFixed(2) + "×";
+  function drawHist() { $("crHist").innerHTML = CR.hist.map(x => `<span class="${x < 1.5 ? "lo" : x < 3 ? "mid" : x < 10 ? "hi" : "top"}">${mText(x)}</span>`).join("") || '<span class="mid">История появится здесь</span>'; }
+  function drawBal() { $("crBal").textContent = fmt(+S.stars || 0); }
+  function plot(boom) {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const x = cv.getContext("2d"); x.scale(dpr, dpr); const W = r.width, H = r.height, P = 18;
+    x.strokeStyle = "rgba(255,255,255,.06)"; x.lineWidth = 1; for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(0, H * i / 4); x.lineTo(W, H * i / 4); x.stroke(); }
+    if (!CR.pts.length) return;
+    const tMax = Math.max(8, CR.pts[CR.pts.length - 1][0] * 1.15), mMax = Math.max(2, CR.m * 1.25);
+    const X = t => P + (W - 2 * P) * t / tMax, Y = m => H - P - (H - 2 * P) * (m - 1) / (mMax - 1);
+    const g = x.createLinearGradient(0, H, 0, 0); g.addColorStop(0, boom ? "rgba(255,77,79,0)" : "rgba(182,255,59,0)"); g.addColorStop(1, boom ? "rgba(255,77,79,.35)" : "rgba(182,255,59,.35)");
+    x.beginPath(); x.moveTo(X(0), Y(1)); CR.pts.forEach(([t, m]) => x.lineTo(X(t), Y(m))); const [lt, lm] = CR.pts[CR.pts.length - 1];
+    x.lineTo(X(lt), H - P); x.lineTo(X(0), H - P); x.closePath(); x.fillStyle = g; x.fill();
+    x.beginPath(); x.moveTo(X(0), Y(1)); CR.pts.forEach(([t, m]) => x.lineTo(X(t), Y(m))); x.strokeStyle = boom ? "#ff4d4f" : "#b6ff3b"; x.lineWidth = 3.5; x.lineJoin = "round"; x.stroke();
+    x.font = "26px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(boom ? "💥" : "🚀", X(lt), Y(lm) - 4);
+  }
+  function setBtn() { const b = $("crGo");
+    if (CR.st === "run") { b.classList.add("cash"); b.textContent = "💰 ЗАБРАТЬ ⭐ " + fmt(Math.floor(CR.bet * CR.m)); }
+    else { b.classList.remove("cash"); b.textContent = "🚀 СТАВКА"; }
+    b.disabled = CR.st === "end"; }
+  function tick() {
+    const t = (performance.now() - CR.t0) / 1000; CR.m = Math.max(1, Math.exp(K * t));
+    if (CR.m >= CR.crashAt) { CR.m = CR.crashAt; CR.pts.push([t, CR.m]); return boom(); }
+    CR.pts.push([t, CR.m]); if (CR.pts.length > 600) CR.pts.splice(1, 1);
+    $("crM").textContent = mText(CR.m); plot(false); setBtn();
+    if (CR.auto && CR.m >= CR.auto) return cash();
+    if (Math.floor(CR.m * 10) !== Math.floor((CR.m - 0.01) * 10)) haptic("tick");
+    CR.raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (CR.st !== "idle") return; const bet = Math.floor(+$("crBet").value || 0);
+    if (bet < 1) { toast("Минимальная ставка ⭐ 1", "l"); return; } if (bet > (+S.stars || 0)) { toast("Не хватает звёзд — продай подарок", "l"); return; }
+    const a = parseFloat(String($("crAuto").value).replace(",", ".")); CR.auto = a >= 1.01 ? Math.min(1000, a) : 0;
+    S.stars -= bet; save(); render(); drawBal(); CR.bet = bet; CR.crashAt = (location.protocol === "file:" && +window.__crashForce) || rollCrash(); CR.pts = [[0, 1]]; CR.m = 1; CR.st = "run";
+    box.classList.remove("boom", "won"); $("crS").textContent = CR.auto ? "Автовывод на " + mText(CR.auto) : "Жми «Забрать» до взрыва!"; haptic("tap");
+    CR.t0 = performance.now(); setBtn(); if (CR.crashAt <= 1) { CR.pts.push([0.05, 1]); return boom(); } CR.raf = requestAnimationFrame(tick);
+  }
+  function cash() {
+    if (CR.st !== "run") return; cancelAnimationFrame(CR.raf); const m = CR.m, win = Math.floor(CR.bet * m);
+    S.stars = (+S.stars || 0) + win; save(); render(); drawBal(); box.classList.add("won");
+    $("crS").textContent = "🎉 Забрал ⭐ " + fmt(win) + " на " + mText(m) + " · ракета летела до " + mText(CR.crashAt); haptic("success"); burst("#3ddc84");
+    toast("📈 +⭐ " + fmt(win - CR.bet) + " (" + mText(m) + ")", "w");
+    // ракета летит дальше до взрыва — чтобы было видно, сколько можно было взять
+    CR.st = "end"; setBtn(); const t1 = performance.now(), go = () => { const t = (performance.now() - CR.t0) / 1000, mm = Math.exp(K * t);
+      if (mm >= CR.crashAt || performance.now() - t1 > 2500) { CR.m = Math.min(mm, CR.crashAt); finish(false); return; } CR.m = mm; CR.pts.push([t, mm]); plot(false); CR.raf = requestAnimationFrame(go); }; CR.raf = requestAnimationFrame(go);
+  }
+  function boom() { cancelAnimationFrame(CR.raf); $("crM").textContent = mText(CR.crashAt); box.classList.add("boom"); plot(true);
+    $("crS").textContent = "💥 Взрыв на " + mText(CR.crashAt) + " — ставка ⭐ " + fmt(CR.bet) + " сгорела"; haptic("error"); CR.st = "end"; setBtn(); finish(true); }
+  function finish(lost) {
+    CR.hist.unshift(CR.crashAt); CR.hist = CR.hist.slice(0, 20); try { localStorage.setItem("upg_crash_hist", JSON.stringify(CR.hist)); } catch (e) {}
+    drawHist(); if (!lost) { $("crM").textContent = mText(CR.crashAt); plot(true); }
+    setTimeout(() => { CR.st = "idle"; setBtn(); }, 1200);
+  }
+  $("crGo").addEventListener("click", () => CR.st === "run" ? cash() : start());
+  document.querySelector(".cr-bet").addEventListener("click", e => { const b = e.target.closest("[data-cb]"); if (!b || CR.st === "run") return; const v = Math.floor(+$("crBet").value || 0), mx = Math.floor(+S.stars || 0);
+    $("crBet").value = b.dataset.cb === "half" ? Math.max(1, Math.floor(v / 2)) : b.dataset.cb === "x2" ? Math.min(mx, v * 2) : mx; haptic("tick"); });
+  document.querySelector(".cr-quick").addEventListener("click", e => { const b = e.target.closest("[data-cq]"); if (!b || CR.st === "run") return; $("crBet").value = b.dataset.cq; haptic("tick"); });
+  $("crashBtn").addEventListener("click", () => { if (spinning) return; $("crash").classList.add("show"); drawBal(); drawHist(); setBtn(); requestAnimationFrame(() => plot(CR.st === "end")); haptic("tap"); });
+  $("crX").addEventListener("click", () => { if (CR.st === "run") { toast("Сначала забери или дождись взрыва"); return; } $("crash").classList.remove("show"); });
+  $("crash").addEventListener("click", e => { if (e.target === $("crash") && CR.st !== "run") $("crash").classList.remove("show"); });
+  window.__crash = { roll: rollCrash };
 }
 
 // ================= АДМИН-ПАНЕЛЬ =================
