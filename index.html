@@ -290,6 +290,32 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .tgg small{font-size:10.5px;color:rgba(255,255,255,.8);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tgpin{position:absolute;top:5px;left:6px;font-style:normal;font-size:12px}
 .tghist[hidden],.tgwall[hidden]{display:none}
+.ph-ring{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ph-ring img{position:absolute;transform:translate(-50%,-50%);object-fit:contain;filter:brightness(0) invert(1);animation:ringIn .8s ease both}
+@keyframes ringIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+.ph-glow{position:absolute;left:50%;top:118px;width:300px;height:300px;transform:translate(-50%,-50%);pointer-events:none;opacity:.55;filter:blur(8px)}
+.pfhero.tgh .ph-orbit{display:none}
+.pfhero.tgh .ph-av{width:120px;height:120px;font-size:64px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.tgstats i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+.tgg{animation:tgIn .45s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer;transition:transform .15s}.tgg:active{transform:scale(.95)}
+@keyframes tgIn{from{opacity:0;transform:translateY(10px) scale(.92)}}
+.tgr{position:absolute;top:5px;right:6px;font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.28);padding:2px 5px;border-radius:99px}
+.gview{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);transition:background .22s}
+.gview[hidden]{display:none}.gview.show{background:rgba(0,0,0,.6)}
+.gv-box{position:relative;width:100%;max-width:480px;background:var(--s1);border-radius:26px 26px 0 0;padding:14px 14px max(18px,env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.gview.show .gv-box{transform:none}
+.gv-x{position:absolute;top:22px;right:22px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;font-size:22px;line-height:1}
+.gv-art{position:relative;height:250px;border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.gv-ring{position:absolute;inset:0;pointer-events:none}.gv-ring img{position:absolute;transform:translate(-50%,-50%);object-fit:contain;filter:brightness(0) invert(1)}
+.gv-art .art{position:relative;width:160px;height:160px;display:grid;place-items:center}.gv-art .art img,.gv-art .art>div{width:160px;height:160px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.gv-name{text-align:center;font:900 22px Unbounded,Inter,sans-serif;margin-top:12px}.gv-sub{text-align:center;color:var(--mut);font-size:13px;margin:2px 0 12px}
+.gv-tbl{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.gv-tbl div{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px}.gv-tbl div+div{border-top:1px solid var(--line)}
+.gv-tbl span{width:110px;color:var(--mut)}.gv-tbl b{flex:1;font-weight:700;display:flex;align-items:center;gap:6px}
+.gv-tbl em{font-style:normal;font-size:12px;font-weight:800;color:#5aa7ff;background:rgba(90,167,255,.14);padding:3px 8px;border-radius:99px}
+.gv-dot{display:inline-block;width:14px;height:14px;border-radius:50%}
+.gv-acts .go{height:50px;font-size:15px}.gv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gv-row button{height:46px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 13.5px Inter,sans-serif}
 .ph-pat{position:absolute;inset:0;pointer-events:none}
 .ph-orbit{position:absolute;left:0;right:0;top:10px;height:235px;pointer-events:none}
 .ph-pat img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:.09;filter:grayscale(1) brightness(1.6)}
@@ -419,6 +445,13 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 <div class="adm" id="profile" role="dialog" aria-modal="true" aria-label="Профиль"><div class="sheet">
   <div class="sh-h"><h3>Профиль</h3><button class="x" id="pfX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="pfBody"></div>
+</div></div>
+<div class="gview" id="gview" hidden><div class="gv-box">
+  <button class="gv-x" id="gvX" aria-label="Закрыть">×</button>
+  <div class="gv-art" id="gvArt"><div class="gv-ring" id="gvRing"></div><div class="art" id="gvAnim"></div></div>
+  <div class="gv-name" id="gvName"></div><div class="gv-sub" id="gvSub"></div>
+  <div class="gv-tbl" id="gvTbl"></div>
+  <div class="gv-acts" id="gvActs"></div>
 </div></div>
 <div class="ag" id="mvar" role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="ag-box mv-box">
   <h3 id="mvT">Модель и фон</h3>
@@ -1144,6 +1177,7 @@ function styleHtml() {
     ${pinSlot >= 0 ? `<div class="st-pick">${inv.map(g => `<button data-pk="${esc(g.fk)}"${g.bd ? ` style="background:${bdBg(g.bd)}"` : ""}><img src="${g.img}" alt=""><small>${esc(g.n)}${g.mi ? " · " + esc(g.mi.n) : ""}</small></button>`).join("") || '<p class="ainfo">Инвентарь пуст</p>'}</div>` : ""}
   </div>`;
 }
+const RINGS = [[92, 8, 26, .22], [138, 12, 22, .15], [186, 16, 18, .09], [236, 20, 16, .05]];
 function profileHtml(p, own) {
   const w = wealthOf(p.stars, p.value), r = rankOf(w), pct = r.next ? Math.min(100, Math.round((w - r.from) / (r.next[1] - r.from) * 100)) : 100;
   const best = p.bestK ? giftOf(p.bestK) : null;
@@ -1158,7 +1192,9 @@ function profileHtml(p, own) {
   const invAll = (Array.isArray(p.inv) ? p.inv : []).map(k => giftOf(k)).filter(Boolean).sort((a, b) => b.v - a.v);
   const pinKeys = new Set(pins.map(g => g.fk)), wall = pins.concat(invAll.filter(g => !pinKeys.has(g.fk) || !(pinKeys.delete(g.fk))));
   return `<div class="pfhero tgh bn-${esc(ban.replace(/\s/g, "_"))}" style="${heroBg}">
-      ${(star || patImg) ? `<div class="ph-pat">${PAT.map(([x, y], n) => `<img src="${star ? star.img : patImg}" alt="" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${(n * 37) % 50 - 25}deg)">`).join("")}</div>` : ""}
+      ${(star || patImg) ? `<div class="ph-ring">${RINGS.map(([r, n, sz, op], ri) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + ri * 0.4;
+        return `<img src="${star ? star.img : patImg}" alt="" style="left:calc(50% + ${(Math.cos(a) * r).toFixed(1)}px);top:calc(118px + ${(Math.sin(a) * r * 0.92).toFixed(1)}px);width:${sz}px;height:${sz}px;opacity:${op}">`; }).join("")).join("")}</div>` : ""}
+      <div class="ph-glow" style="${star && star.bd ? `background:radial-gradient(closest-side, ${star.bd.c1}cc, transparent)` : ""}"></div>
       <div class="ph-orbit">${top.map((g, n) => `<img class="ph-gift" src="${g.img}" alt="${esc(g.n)}" style="left:${SPOTS[n][0]}%;top:${SPOTS[n][1]}%;animation-delay:${(n * .7).toFixed(1)}s">`).join("")}</div>
       <button class="ph-av fr-${esc(p.frame || "none")}" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
       <div class="ph-tag">${esc(star ? star.n + (star.mi ? " · " + star.mi.n : "") : tag)}</div>
@@ -1175,13 +1211,13 @@ function profileHtml(p, own) {
       <div class="tgrow"><div style="flex:1"><b>${r.name} <span class="tgmut">· ${r.next ? "до «" + r.next[0] + "» ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></b><div class="rkbar"><i style="width:${pct}%"></i></div></div></div>
     </div>
     <div class="tgstats">
-      <div><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>Звёзды</small></div>
-      <div><b class="num">🎁 ${fmt(+p.value || 0)}</b><small>Подарки</small></div>
-      <div><b class="num">${+p.n || 0}</b><small>Апгрейдов</small></div>
-      <div><b class="num">${p.n ? Math.round((+p.w || 0) / p.n * 100) : 0}%</b><small>Побед</small></div>
+      <div><i>⭐</i><b class="num">${fmt(+p.stars || 0)}</b><small>Звёзды</small></div>
+      <div><i>🎁</i><b class="num">${fmt(+p.value || 0)}</b><small>Подарки</small></div>
+      <div><i>⚡</i><b class="num">${+p.n || 0}</b><small>Апгрейдов</small></div>
+      <div><i>🏆</i><b class="num">${p.n ? Math.round((+p.w || 0) / p.n * 100) : 0}%</b><small>Побед</small></div>
     </div>
     <div class="tgtabs"><button class="on" data-tgt="g">Подарки <span>${invAll.length}</span></button><button data-tgt="h">История</button></div>
-    <div class="tgwall" data-pane="g">${wall.map((g, n) => `<div class="tgg${g.bd ? " bd" : ""}" style="${g.bd ? `background:${bdBg(g.bd)}` : `--c:${g.c}`}">${n < pins.length ? '<i class="tgpin">📌</i>' : ""}<img src="${g.img}" alt="" loading="lazy"><b>${esc(g.n)}</b>${g.mi ? `<small>${esc(g.mi.n)}</small>` : `<small>⭐ ${fmt(g.v)}</small>`}</div>`).join("") || '<p class="ainfo">Подарков пока нет</p>'}</div>
+    <div class="tgwall" data-pane="g">${wall.map((g, n) => `<div class="tgg${g.bd ? " bd" : ""}" data-gv="${esc(g.fk)}" data-own="${own ? 1 : 0}" style="animation-delay:${Math.min(n, 18) * 35}ms;${g.bd ? `background:${bdBg(g.bd)}` : `--c:${g.c}`}">${g.mi ? `<i class="tgr">${permText(g.mi.p)}</i>` : ""}${n < pins.length ? '<i class="tgpin">📌</i>' : ""}<img src="${g.img}" alt="" loading="lazy"><b>${esc(g.n)}</b>${g.mi ? `<small>${esc(g.mi.n)}</small>` : `<small>⭐ ${fmt(g.v)}</small>`}</div>`).join("") || '<p class="ainfo">Подарков пока нет</p>'}</div>
     <div class="tghist" data-pane="h" hidden>
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)}${best.mi ? " · " + esc(best.mi.n) : ""} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <div class="hist">${histHtml(p.hist)}</div></div>`;
@@ -1209,6 +1245,34 @@ function openProfile() {
   });
 }
 $("pfX").addEventListener("click", () => $("profile").classList.remove("show"));
+// ---- Карточка подарка как в Telegram ----
+function openGift(fk, own) {
+  const g = giftOf(fk); if (!g) return;
+  const art = $("gvArt"); art.style.background = g.bd ? bdBg(g.bd) : `radial-gradient(circle at 50% 40%, color-mix(in srgb, ${g.c} 45%, #1a1f29), #0e1117)`;
+  $("gvRing").innerHTML = RINGS.slice(0, 3).map(([r, n, sz, op], ri) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + ri * 0.4;
+    return `<img src="${g.img}" alt="" style="left:calc(50% + ${(Math.cos(a) * r * 0.78).toFixed(1)}px);top:calc(50% + ${(Math.sin(a) * r * 0.62).toFixed(1)}px);width:${sz}px;height:${sz}px;opacity:${op}">`; }).join("")).join("");
+  setArt($("gvAnim"), "gview", g, true);
+  $("gvName").textContent = g.n; $("gvSub").textContent = g.mi ? "Коллекционный подарок" : "Подарок";
+  const rows = [];
+  if (g.mi) rows.push(["Модель", esc(g.mi.n), permText(g.mi.p)]);
+  if (g.bd) rows.push(["Фон", `<i class="gv-dot" style="background:${bdBg(g.bd)}"></i>${esc(g.bd.n)}`, bdPct(g.bd)]);
+  rows.push(["Цена", "⭐ " + fmt(g.v), ""]);
+  if (g.mi && g.bd) { const c = g.mi.p / 10 * g.bd.p / BD_TOTAL; rows.push(["Такой комбо", "модель + фон", (c < 0.001 ? "<0.001" : c < 0.1 ? c.toFixed(3) : c.toFixed(2)) + "%"]); }
+  $("gvTbl").innerHTML = rows.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b>${c ? `<em>${c}</em>` : ""}</div>`).join("");
+  const pinned = (S.pins || []).includes(fk), mine = own && S.inv.includes(fk);
+  $("gvActs").innerHTML = mine ? `<button class="go" data-ga="up">⚡ Апгрейдить</button><div class="gv-row"><button data-ga="pin">${pinned ? "📌 Открепить" : "📌 Закрепить"}</button><button data-ga="sell">💰 Продать · ⭐ ${fmt(g.v)}</button></div>` : "";
+  $("gvActs").onclick = e => { const b = e.target.closest("[data-ga]"); if (!b) return; const a = b.dataset.ga, i = S.inv.indexOf(fk);
+    if (a === "up") { if (i < 0 || spinning) return; sel = i; closeGift(); $("profile").classList.remove("show"); clearFx(); render(); popSlots(); toast("Выбран: " + g.n + (g.mi ? " · " + g.mi.n : "")); return; }
+    if (a === "pin") { let p = (S.pins || []).filter(k => k !== fk); if (!pinned) p.unshift(fk); S.pins = p.slice(0, 3); save(); render(); toast(pinned ? "Откреплено" : "📌 Закреплено", "w"); closeGift(); openProfile(); return; }
+    if (a === "sell") { if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Точно продать?"; haptic("tap"); return; }
+      if (i < 0 || spinning) return; S.inv.splice(i, 1); S.pins = (S.pins || []).filter(k => k !== fk); S.stars = (+S.stars || 0) + g.v; sel = -1; save(); render(); toast("💰 Продано: +⭐ " + fmt(g.v), "w"); haptic("success"); closeGift(); openProfile(); }
+  };
+  $("gview").hidden = false; requestAnimationFrame(() => $("gview").classList.add("show")); haptic("tap");
+}
+function closeGift() { $("gview").classList.remove("show"); setTimeout(() => { $("gview").hidden = true; if (slotAnim.gview) { try { slotAnim.gview.destroy(); } catch (e) {} slotAnim.gview = null; } $("gvAnim").innerHTML = ""; delete $("gvAnim").dataset.gid; }, 220); }
+$("gvX").addEventListener("click", closeGift);
+$("gview").addEventListener("click", e => { if (e.target === $("gview")) closeGift(); });
+document.addEventListener("click", e => { const t = e.target.closest("[data-gv]"); if (t) openGift(t.dataset.gv, t.dataset.own === "1"); });
 document.addEventListener("click", e => { const t = e.target.closest("[data-tgt]"); if (!t) return; const box = t.closest(".abody") || document;
   box.querySelectorAll("[data-tgt]").forEach(b => b.classList.toggle("on", b === t)); box.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== t.dataset.tgt); haptic("tick"); });
 $("profile").addEventListener("click", e => { if (e.target === $("profile")) $("profile").classList.remove("show"); });
@@ -1216,7 +1280,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796585821", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796585987", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
