@@ -690,6 +690,10 @@ const permText = p => (p / 10).toFixed(p % 10 ? 1 : 0) + "%";
 const giftOf = k => { const b = CAT[BY_KEY[k]]; if (!b) return null; const mi = modelInfo(k);
   const bd = bdOf(k); return mi ? Object.assign({}, b, { fk: String(k), mi, bd, img: MODELS[mi.b][mi.i][2] === 0 ? b.img : MODEL_DIR + mslug(mi.b) + "/" + mi.i + ".webp" }) : Object.assign({}, b, { fk: baseOf(k) }); };
 window.__mdl = { rollModel: k => rollModel(k), modelOf: k => modelOf(k), MODELS, inv: () => S.inv };
+// стартовый подарок: случайный подарок ценой 500 ⭐ (со случайной моделью и фоном)
+const welcomeGift = () => { const L = CAT.filter(x => x.v === 500 && MODELS[x.k]); const pool = L.length ? L : CAT.filter(x => x.v === 500); return pool.length ? rollModel(pool[Math.floor(Math.random() * pool.length)].k) : null; };
+function giveWelcome() { if (S.g500) return false; const k = welcomeGift(); S.g500 = 1; if (!k) return false; S.inv.push(k);
+  const g = giftOf(k); setTimeout(() => toast("🎁 Подарок для старта: " + g.n + (g.mi ? " · " + g.mi.n : "") + " (⭐ 500)", "w"), 1200); return true; }
 const mdlTag = it => it && it.mi ? `<small class="mdl">${esc(it.mi.n)} · ${permText(it.mi.p)}</small>${it.bd ? `<small class="bdl">${esc(it.bd.n)} · ${bdPct(it.bd)}</small>` : ""}` : "";
 const bdStyle = it => it && it.bd ? `;background:${bdBg(it.bd)};border-color:${it.bd.c1}` : "";
 const MULTS = [1.5, 2, 3, 5, 10];
@@ -756,7 +760,7 @@ const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const START_GIFT = "5170233102089322756";   // стартовый подарок: Teddy Bear
 const okAvImg = u => typeof u === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(u) && u.length < 40000;
 const avHtml = (img, av) => okAvImg(img) ? `<img class="avimg" src="${img}" alt="">` : esc(av || "🙂");
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "" });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0 });
 let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
@@ -961,9 +965,11 @@ const markWarn = m => m === "scam" ? '<div class="mk-warn">⚠️ Многие �
   : m === "fake" ? '<div class="mk-warn">⚠️ Этот аккаунт выдаёт себя за другого человека или проект.</div>' : "";
 function save() { netPush(); const d = JSON.stringify(S); if (cloud) { try { tg.CloudStorage.setItem(KEY, d); } catch (e) {} } try { localStorage.setItem(KEY, d); } catch (e) {} }
 function apply(raw) {
-  try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY).map(k => MODELS[baseOf(k)] ? (!modelOf(k) ? rollModel(k) : (bdOf(k) ? k : String(k).split("|")[0] + "|" + rollBd())) : k) }); } catch (e) {}
+  try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { g500: d.g500 ? 1 : 0, inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY).map(k => MODELS[baseOf(k)] ? (!modelOf(k) ? rollModel(k) : (bdOf(k) ? k : String(k).split("|")[0] + "|" + rollBd())) : k) }); } catch (e) {}
+  if (giveWelcome()) save();
   sel = -1; render(); setTimeout(() => askAgram(), 0);
 }
+setTimeout(() => { if (giveWelcome()) { save(); render(); } }, 1500);
 // ---- «Ваш юз в Аспект Грам» — спрашиваем при первом входе, без ответа играть нельзя ----
 const cleanAg = v => (String(v || "").normalize ? String(v || "").normalize("NFKC") : String(v || "")).trim().replace(/^@+/, "").replace(/\s+/g, "");
 function askAgram(force) {
@@ -992,7 +998,7 @@ const ACC = { mode: "in", busy: false, switching: false };
 const accEmail = u => u + "@upgrader-game.app";
 const accName = () => { try { return NET.acc || ""; } catch (e) { return ""; } };
 const accOn = () => { try { return !ADMIN_MODE && !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) && ON_SITE && !NET.err; } catch (e) { return false; } };
-const hasProgress = () => (+S.n || 0) > 0 || (+S.stars || 0) > 0 || S.inv.length !== 1 || S.inv[0] !== START_GIFT;
+const hasProgress = () => (+S.n || 0) > 0 || (+S.stars || 0) > 0 || S.inv.length > 2;
 function accSet(m) {
   ACC.mode = m; [...$("accTabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === m));
   $("accT").textContent = m === "in" ? "Вход в аккаунт" : "Создать аккаунт";
@@ -1015,6 +1021,7 @@ const pickAcc = d => { const o = {};
   for (const k of ["stars", "n", "w", "best", "joined"]) if (isFinite(+d[k])) o[k] = +d[k];
   for (const k of ["agram", "av", "bestK", "ban", "frame", "font"]) if (typeof d[k] === "string") o[k] = d[k];
   if (okAvImg(d.avImg)) o.avImg = d.avImg;
+  o.g500 = d.g500 ? 1 : 0;
   if (Array.isArray(d.pins)) o.pins = d.pins.slice(0, 3);
   if (Array.isArray(d.hist)) o.hist = d.hist; if (Array.isArray(d.stk)) o.stk = d.stk; return o; };
 async function accSubmit() {
@@ -1300,7 +1307,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796586126", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796586408", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1337,7 +1344,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     hist: (Array.isArray(S.hist) ? S.hist : []).slice(-10),
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
-    inv: S.inv.slice(0, 500), stk: cleanStk(S.stk), ban: String(S.ban || "def").slice(0, 20), avImg: okAvImg(S.avImg) ? S.avImg : "", frame: String(S.frame || "none").slice(0, 20), font: String(S.font || "inter").slice(0, 20), pins: (Array.isArray(S.pins) ? S.pins : []).slice(0, 3),
+    inv: S.inv.slice(0, 500), stk: cleanStk(S.stk), g500: S.g500 ? 1 : 0, ban: String(S.ban || "def").slice(0, 20), avImg: okAvImg(S.avImg) ? S.avImg : "", frame: String(S.frame || "none").slice(0, 20), font: String(S.font || "inter").slice(0, 20), pins: (Array.isArray(S.pins) ? S.pins : []).slice(0, 3),
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
