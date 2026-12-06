@@ -266,6 +266,30 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .st-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;max-height:260px;overflow-y:auto}
 .st-pick button{padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--s2);display:flex;flex-direction:column;align-items:center;gap:2px}
 .st-pick img{width:44px;height:44px;object-fit:contain}.st-pick small{font-size:10px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfhero.tgh{border:0;border-radius:24px;padding-top:30px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pfhero.tgh .ph-pat img{opacity:.16;filter:grayscale(1) brightness(2.2);width:28px;height:28px}
+.pfhero.tgh .ph-acts button{background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pfhero.tgh .pfbal,.pfhero.tgh .ph-style{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.25)}
+.pfhero.tgh .ph-sub{color:rgba(255,255,255,.75)}.pfhero.tgh .ph-tag{background:rgba(0,0,0,.3)}
+.tgsec{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:10px}
+.tgrow{display:flex;align-items:center;gap:10px;padding:11px 14px;min-height:56px}.tgrow+.tgrow{border-top:1px solid var(--line)}
+.tgrow b{display:block;font-size:15px;font-weight:600;color:var(--tx)}.tgrow small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.tgrow .rkbar{margin-top:8px}.tgmut{color:var(--mut);font-weight:500;font-size:13px}
+.tglink{margin-left:auto;border:0;background:none;color:#5aa7ff;font:600 14px Inter,sans-serif}
+.tgstats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--s1);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+.tgstats div{padding:12px 4px;text-align:center}.tgstats div+div{border-left:1px solid var(--line)}
+.tgstats b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tgstats small{font-size:11.5px;color:var(--mut)}
+.tgtabs{display:flex;gap:6px;margin:4px 0 10px;padding:4px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.tgtabs button{flex:1;height:36px;border-radius:10px;border:0;background:transparent;color:var(--mut);font:700 13.5px Inter,sans-serif}
+.tgtabs button.on{background:var(--s3,#2a2f3a);color:var(--tx)}.tgtabs span{opacity:.6;margin-left:3px}
+.tgwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tgg{position:relative;aspect-ratio:1/1.12;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--c) 30%,var(--s2)),var(--s1));border:1px solid var(--line)}
+.tgg.bd{border-color:rgba(255,255,255,.12)}
+.tgg img{width:62%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4))}
+.tgg b{font-size:11.5px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.tgg small{font-size:10.5px;color:rgba(255,255,255,.8);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgpin{position:absolute;top:5px;left:6px;font-style:normal;font-size:12px}
+.tghist[hidden],.tgwall[hidden]{display:none}
 .ph-pat{position:absolute;inset:0;pointer-events:none}
 .ph-orbit{position:absolute;left:0;right:0;top:10px;height:235px;pointer-events:none}
 .ph-pat img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:.09;filter:grayscale(1) brightness(1.6)}
@@ -1129,33 +1153,44 @@ function profileHtml(p, own) {
   const PAT = [[6, 8], [30, 6], [55, 10], [92, 6], [18, 34], [70, 30], [96, 32], [4, 72], [40, 40], [62, 58], [94, 70], [14, 92], [50, 88], [86, 94], [34, 64]];
   const tag = best ? best.n + (best.mi ? " · " + best.mi.n : "") : r.name;
   const ban = String(p.ban || "def"), pins = (Array.isArray(p.pins) ? p.pins : []).filter(k => Array.isArray(p.inv) && p.inv.includes(k)).slice(0, 3).map(k => giftOf(k)).filter(Boolean);
-  return `<div class="pfhero bn-${esc(ban.replace(/\s/g, "_"))}" style="${bannerStyle(ban)}">
-      ${patImg ? `<div class="ph-pat">${PAT.map(([x, y], n) => `<img src="${patImg}" alt="" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${(n * 37) % 50 - 25}deg)">`).join("")}</div>` : ""}
+  const star = pins[0] || (best && best.bd ? best : null) || gifts.find(g => g.bd) || null;
+  const heroBg = ban === "def" && star && star.bd ? `background:radial-gradient(80% 65% at 50% 32%, ${star.bd.c1} 0%, ${star.bd.c2} 100%)` : bannerStyle(ban);
+  const invAll = (Array.isArray(p.inv) ? p.inv : []).map(k => giftOf(k)).filter(Boolean).sort((a, b) => b.v - a.v);
+  const pinKeys = new Set(pins.map(g => g.fk)), wall = pins.concat(invAll.filter(g => !pinKeys.has(g.fk) || !(pinKeys.delete(g.fk))));
+  return `<div class="pfhero tgh bn-${esc(ban.replace(/\s/g, "_"))}" style="${heroBg}">
+      ${(star || patImg) ? `<div class="ph-pat">${PAT.map(([x, y], n) => `<img src="${star ? star.img : patImg}" alt="" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${(n * 37) % 50 - 25}deg)">`).join("")}</div>` : ""}
       <div class="ph-orbit">${top.map((g, n) => `<img class="ph-gift" src="${g.img}" alt="${esc(g.n)}" style="left:${SPOTS[n][0]}%;top:${SPOTS[n][1]}%;animation-delay:${(n * .7).toFixed(1)}s">`).join("")}</div>
       <button class="ph-av fr-${esc(p.frame || "none")}" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
-      <div class="ph-tag">${esc(tag)}</div>
+      <div class="ph-tag">${esc(star ? star.n + (star.mi ? " · " + star.mi.n : "") : tag)}</div>
       <div class="ph-name"><span style="font-family:${fontCss(p.font)}">${p.agram ? esc(p.agram) : "без юзернейма"}</span>${markHtml(p.mark)}${best ? `<img src="${best.img}" alt="">` : ""}</div>
-      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div><div class="ph-join">📅 В игре с ${fmtDate(p.joined)}</div>${pins.length ? `<div class="ph-pins">${pins.map(g => `<div class="ph-pin"${g.bd ? ` style="background:${bdBg(g.bd)}"` : ""}><img src="${g.img}" alt=""><small>${esc(g.n)}</small>${g.mi ? `<small class="pm">${esc(g.mi.n)}</small>` : ""}</div>`).join("")}</div>` : ""}${own ? (p.acc ? `<div class="ph-acc">🔐 Аккаунт @${esc(p.acc)} · сохранён</div>` : (accOn() ? '<div class="ph-acc">⚠️ Прогресс не сохранён в аккаунт</div>' : "")) : ""}${markWarn(p.mark)}
+      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${markWarn(p.mark)}
       ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button>${p.acc ? '<button id="pfOut"><b>🚪</b>Выйти</button>' : (accOn() ? '<button id="pfAcc"><b>🔐</b>Аккаунт</button>' : '<button id="pfPlay"><b>⚡</b>Апгрейд</button>')}</div>` : ""}
       ${own ? '<button class="ph-style" id="pfStyle" type="button">✨ Оформление профиля</button>' : ""}<button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
     </div>
     ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` + styleHtml() : ""}
-    <div class="rankbox"><div class="rkt"><b>${r.name}</b><span>${r.next ? "до «" + r.next[0] + "»: ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></div><div class="rkbar"><i style="width:${pct}%"></i></div></div>
-    <div class="pfgrid">
-      <div><small>Звёзды</small><b class="num">⭐ ${fmt(+p.stars || 0)}</b></div>
-      <div><small>Подарки</small><b class="num">🎁 ${fmt(+p.value || 0)}</b></div>
-      <div><small>Всего</small><b class="num">⭐ ${fmt(w)}</b></div>
-      <div><small>Апгрейдов</small><b class="num">${+p.n || 0}</b></div>
-      <div><small>Побед</small><b class="num">${+p.w || 0}</b></div>
-      <div><small>Винрейт</small><b class="num">${p.n ? Math.round((+p.w || 0) / p.n * 100) : 0}%</b></div>
+    <div class="tgsec">
+      <div class="tgrow"><div><b>${p.agram ? "@" + esc(p.agram) : "—"}</b><small>Юзернейм</small></div>${own ? '<button class="tglink" id="pfEdit2">Изменить</button>' : ""}</div>
+      ${own && accOn() ? `<div class="tgrow"><div><b>${p.acc ? "🔐 @" + esc(p.acc) : "⚠️ Не сохранён"}</b><small>${p.acc ? "Аккаунт · прогресс сохранён" : "Создай аккаунт, чтобы не потерять подарки"}</small></div></div>` : ""}
+      <div class="tgrow"><div><b>${fmtDate(p.joined)}</b><small>В игре с</small></div></div>
+      <div class="tgrow"><div style="flex:1"><b>${r.name} <span class="tgmut">· ${r.next ? "до «" + r.next[0] + "» ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></b><div class="rkbar"><i style="width:${pct}%"></i></div></div></div>
     </div>
-    <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
-    <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
+    <div class="tgstats">
+      <div><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>Звёзды</small></div>
+      <div><b class="num">🎁 ${fmt(+p.value || 0)}</b><small>Подарки</small></div>
+      <div><b class="num">${+p.n || 0}</b><small>Апгрейдов</small></div>
+      <div><b class="num">${p.n ? Math.round((+p.w || 0) / p.n * 100) : 0}%</b><small>Побед</small></div>
+    </div>
+    <div class="tgtabs"><button class="on" data-tgt="g">Подарки <span>${invAll.length}</span></button><button data-tgt="h">История</button></div>
+    <div class="tgwall" data-pane="g">${wall.map((g, n) => `<div class="tgg${g.bd ? " bd" : ""}" style="${g.bd ? `background:${bdBg(g.bd)}` : `--c:${g.c}`}">${n < pins.length ? '<i class="tgpin">📌</i>' : ""}<img src="${g.img}" alt="" loading="lazy"><b>${esc(g.n)}</b>${g.mi ? `<small>${esc(g.mi.n)}</small>` : `<small>⭐ ${fmt(g.v)}</small>`}</div>`).join("") || '<p class="ainfo">Подарков пока нет</p>'}</div>
+    <div class="tghist" data-pane="h" hidden>
+    <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)}${best.mi ? " · " + esc(best.mi.n) : ""} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
+    <div class="hist">${histHtml(p.hist)}</div></div>`;
 }
 function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
+  if ($("pfEdit2")) $("pfEdit2").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
   const avT = () => { $("avPick").hidden = !$("avPick").hidden; }; $("pfAvBtn").addEventListener("click", avT); $("pfAvBtn2").addEventListener("click", avT);
   $("pfShop").addEventListener("click", () => { $("profile").classList.remove("show"); $("shopBtn").click(); });
   if ($("pfPlay")) $("pfPlay").addEventListener("click", () => $("profile").classList.remove("show"));
@@ -1174,12 +1209,14 @@ function openProfile() {
   });
 }
 $("pfX").addEventListener("click", () => $("profile").classList.remove("show"));
+document.addEventListener("click", e => { const t = e.target.closest("[data-tgt]"); if (!t) return; const box = t.closest(".abody") || document;
+  box.querySelectorAll("[data-tgt]").forEach(b => b.classList.toggle("on", b === t)); box.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== t.dataset.tgt); haptic("tick"); });
 $("profile").addEventListener("click", e => { if (e.target === $("profile")) $("profile").classList.remove("show"); });
 let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796585657", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796585821", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
