@@ -156,7 +156,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .tc-sub{position:relative;color:#bfe0ff;font-size:13px;font-weight:700;margin-top:6px}
 .tc-chip{position:absolute;right:52px;top:50%;transform:translateY(-50%);width:52px;height:40px;border-radius:10px;background:linear-gradient(135deg,#f4f6f8,#c9d0d8);display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.2)}
 .tc-chip svg{width:24px;height:24px;fill:none;stroke:#5b6670;stroke-width:1.6}
-.tc-addr{position:absolute;right:10px;top:14px;bottom:42px;writing-mode:vertical-rl;font:600 10.5px/1.3 ui-monospace,Menlo,monospace;color:rgba(10,40,110,.75);letter-spacing:.5px;overflow:hidden}
+.tc-addr{position:absolute;right:10px;top:14px;bottom:14px;writing-mode:vertical-rl;font:600 10.5px/1.3 ui-monospace,Menlo,monospace;color:rgba(10,40,110,.75);letter-spacing:.5px;overflow:hidden}
 .tc-name{position:relative;margin-top:28px;font:900 15px Inter,sans-serif;letter-spacing:1.5px;text-shadow:0 1px 2px rgba(0,0,0,.2);max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toncard.empty .tc-name{margin-top:12px}
 .tc-top{position:relative;display:flex;align-items:center;gap:10px}.tc-top b{display:block;font:800 16px Inter,sans-serif}.tc-top small{display:block;color:#cfe6ff;font-size:12.5px}
@@ -618,33 +618,18 @@ $("agChip").addEventListener("click", () => { if (!spinning) openProfile(); });
 const fmtDate = t => t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : "—";
 const histHtml = h => (Array.isArray(h) && h.length) ? h.slice().reverse().map(x => { const a = CAT[BY_KEY[x.f]], b = CAT[BY_KEY[x.t]]; if (!a || !b) return "";
   return `<div class="hrow ${x.w ? "w" : "l"}"><img src="${a.img}" alt=""><span class="harr">→</span><img src="${b.img}" alt=""><div class="hmid"><b>${esc(a.n)} → ${esc(b.n)}</b><small>шанс ${x.c}% · ${new Date(x.at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small></div><em>${x.w ? "+⭐ " + fmt(b.v - a.v) : "−⭐ " + fmt(a.v)}</em></div>`; }).join("") : `<p class="ainfo">Апгрейдов пока не было.</p>`;
-// ---- TON-карта (только просмотр баланса кошелька, игра ничего не отправляет) ----
-const TON_RE = /^(?:[UEuk]Q[A-Za-z0-9_-]{46}|0:[0-9a-fA-F]{64})$/;
-const cleanTon = v => String(v || "").replace(/\s+/g, "").trim();
-const tonCache = {};
-function tonCardHtml(p, own) {
-  const addr = cleanTon(p.ton), owner = esc(String(p.agram || p.name || "PLAYER").toUpperCase());
-  const groups = addr ? esc(addr.replace(/(.{4})/g, "$1 ").trim()) : "";
-  if (!addr) return own ? `<div class="toncard empty"><div class="tc-spark"></div><div class="tc-top"><span class="tc-gem">💎</span><div><b>TON-кошелёк</b><small>Привяжи адрес — карта покажет баланс GRAM</small></div></div>
-      <div class="tc-form"><input id="tonIn" placeholder="UQ… адрес кошелька" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" id="tonSave">Привязать</button></div><div class="tc-err" id="tonErr"></div><div class="tc-name">${owner}</div></div>` :
-    `<div class="toncard empty"><div class="tc-spark"></div><div class="tc-top"><span class="tc-gem">💎</span><div><b>TON-кошелёк</b><small>не привязан</small></div></div><div class="tc-name">${owner}</div></div>`;
-  return `<div class="toncard" data-ton="${esc(addr)}"><div class="tc-spark"></div>
-    <div class="tc-bal"><span class="tc-gem">💎</span><b class="tc-amt">…</b><span class="tc-cur">GRAM</span></div>
-    <div class="tc-sub">TON Blockchain</div>
+// ---- Карта игрока (только для красоты: показывает игровые звёзды, не настоящий кошелёк) ----
+const cardCode = seed => { let h = 2166136261 >>> 0, out = ""; const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  for (let i = 0; i < 40; i++) { h ^= (seed.charCodeAt(i % Math.max(1, seed.length)) || 7) + i * 131; h = Math.imul(h, 16777619) >>> 0; out += A[h % A.length]; }
+  return ("UPG" + out).slice(0, 44).replace(/(.{4})/g, "$1 ").trim(); };
+function tonCardHtml(p) {
+  const owner = esc(String(p.agram || p.name || "PLAYER").toUpperCase());
+  return `<div class="toncard"><div class="tc-spark"></div>
+    <div class="tc-bal"><span class="tc-gem">💎</span><b class="tc-amt">${fmt(+p.stars || 0)}</b><span class="tc-cur">STARS</span></div>
+    <div class="tc-sub">UPGRADER Card</div>
     <div class="tc-chip"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg></div>
-    <div class="tc-addr">${groups}</div>
-    <div class="tc-name">${owner}</div>
-    ${own ? '<button type="button" class="tc-unlink" id="tonUnlink" aria-label="Отвязать кошелёк">✕</button>' : ""}</div>`;
-}
-function hydrateTon(root) {
-  (root || document).querySelectorAll(".toncard[data-ton]").forEach(card => {
-    const addr = card.dataset.ton, amt = card.querySelector(".tc-amt"); if (!addr || !amt) return;
-    const show = v => { amt.textContent = v; };
-    const c = tonCache[addr]; if (c && Date.now() - c.at < 60000) { show(c.v); return; }
-    fetch("https://toncenter.com/api/v2/getAddressBalance?address=" + encodeURIComponent(addr))
-      .then(r => r.json()).then(j => { if (!j || !j.ok) throw new Error((j && j.error) || "err"); const n = Number(j.result) / 1e9; const v = n >= 1000 ? fmt(n) : (Math.round(n * 100) / 100).toLocaleString("ru-RU"); tonCache[addr] = { v, at: Date.now() }; show(v); })
-      .catch(() => { show("—"); card.title = "Не удалось загрузить баланс"; });
-  });
+    <div class="tc-addr">${esc(cardCode(String(p.agram || p.name || "player")))}</div>
+    <div class="tc-name">${owner}</div></div>`;
 }
 
 function profileHtml(p, own) {
@@ -652,7 +637,7 @@ function profileHtml(p, own) {
   const best = CAT[BY_KEY[p.bestK]];
   return `<div class="pfhead"><button class="pfav" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button><div><b>${p.agram ? "@" + esc(p.agram) : "без юзернейма"}</b><small>${esc(p.name || "")}${p.tgUser ? " · TG @" + esc(p.tgUser) : ""}</small><small>В игре с ${fmtDate(p.joined)}</small></div>${own ? '<button class="abtn" id="pfEdit">✎ Юз</button>' : ""}</div>
     ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` : ""}
-    ${tonCardHtml(p, own)}
+    ${tonCardHtml(p)}
     <div class="rankbox"><div class="rkt"><b>${r.name}</b><span>${r.next ? "до «" + r.next[0] + "»: ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></div><div class="rkbar"><i style="width:${pct}%"></i></div></div>
     <div class="pfgrid">
       <div><small>Звёзды</small><b class="num">⭐ ${fmt(+p.stars || 0)}</b></div>
@@ -665,12 +650,9 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), n: S.n, w: S.w, bestK: S.bestK, hist: S.hist, ton: S.ton }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
-  $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show"); hydrateTon($("pfBody"));
-  const ts = $("tonSave"); if (ts) ts.addEventListener("click", () => { const v = cleanTon($("tonIn").value); if (!TON_RE.test(v)) { $("tonErr").textContent = "Это не похоже на адрес TON-кошелька (начинается с UQ или EQ)"; haptic("error"); return; } S.ton = v; save(); haptic("success"); toast("Кошелёк привязан", "w"); openProfile(); });
-  const ti = $("tonIn"); if (ti) ti.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("tonSave").click(); } });
-  const tu = $("tonUnlink"); if (tu) tu.addEventListener("click", () => { if (tu.dataset.sure) { S.ton = ""; save(); toast("Кошелёк отвязан"); openProfile(); } else { tu.dataset.sure = "1"; tu.textContent = "Отвязать?"; tu.classList.add("sure"); } });
+  $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
   $("pfAvBtn").addEventListener("click", () => { $("avPick").hidden = !$("avPick").hidden; });
   $("avPick").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; S.av = b.dataset.a; save(); render(); openProfile(); haptic("tap"); });
@@ -702,7 +684,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     ...profile(),
     agram: String(S.agram || "").slice(0, 40),
     stars: Math.max(0, Math.floor(+S.stars || 0)),
-    av: String(S.av || "🙂").slice(0, 8), joined: +S.joined || 0, bestK: String(S.bestK || ""), ton: cleanTon(S.ton).slice(0, 70),
+    av: String(S.av || "🙂").slice(0, 8), joined: +S.joined || 0, bestK: String(S.bestK || ""),
     hist: (Array.isArray(S.hist) ? S.hist : []).slice(-10),
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
@@ -876,7 +858,6 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen }), false)}`;
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
       $("pgive").addEventListener("click", () => { pick = true; q = ""; draw(); });
-      hydrateTon(body);
       $("pstarsGo").addEventListener("click", () => { const raw = String($("pstars").value || "").replace(/[^0-9-]/g, ""); const n = parseInt(raw, 10); if (!n) { toast("Введи число звёзд", "l"); return; } grant(uid, { t: "stars", n }).then(() => { toast((n > 0 ? "Выдано ⭐ " : "Забрано ⭐ ") + fmt(Math.abs(n)) + " → " + who(p), "w"); $("pstars").value = ""; }).catch(err => toast("Ошибка: " + err.message, "l")); });
       const r = $("preset"); r.addEventListener("click", () => { if (r.dataset.sure) { grant(uid, { t: "reset" }).then(() => toast("Прогресс игрока сброшен")).catch(err => toast("Ошибка: " + err.message, "l")); delete r.dataset.sure; r.textContent = "Сбросить"; } else { r.dataset.sure = "1"; r.textContent = "Точно?"; } });
     }
