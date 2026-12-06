@@ -148,10 +148,25 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .avpick button{height:42px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:22px}
 .toncard{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;margin-bottom:10px;min-height:178px;color:#fff;background:radial-gradient(120% 90% at 85% 15%,#3fa0ff 0%,transparent 55%),linear-gradient(135deg,#1e7ff0 0%,#0a64e0 45%,#0b55c8 100%);box-shadow:0 14px 30px rgba(11,85,200,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .toncard.empty{min-height:0}
-.pfbal{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:10px;border-radius:16px;color:#fff;text-align:left;background:linear-gradient(135deg,#1e7ff0,#0b55c8);border:0;box-shadow:0 8px 20px rgba(11,85,200,.3),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .12s}
-.pfbal:active{transform:scale(.97)}
-.pb-ic{font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}.pb-t{flex:1;min-width:0}.pb-t small{display:block;color:#bfe0ff;font-size:12px;font-weight:700}.pb-t b{display:block;font:900 20px Unbounded,Inter,sans-serif}
-.pb-go{font-weight:800;font-size:13px;color:#dff0ff;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:10px}
+.pfhero{position:relative;overflow:hidden;margin-bottom:12px;padding:26px 12px 16px;border-radius:22px;text-align:center;background:radial-gradient(70% 55% at 50% 30%,#2a2f3a 0%,#15181f 70%,#0e1015 100%);border:1px solid var(--line)}
+.ph-pat{position:absolute;inset:0;pointer-events:none}
+.ph-orbit{position:absolute;left:0;right:0;top:10px;height:235px;pointer-events:none}
+.ph-pat img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:.09;filter:grayscale(1) brightness(1.6)}
+.ph-gift{position:absolute;width:44px;height:44px;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:phFloat 4s ease-in-out infinite;pointer-events:none}
+@keyframes phFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.ph-av{position:relative;width:112px;height:112px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 35% 30%,#4a5160,#252a34);border:0;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.06)}
+.ph-av:disabled{opacity:1}
+.ph-tag{position:relative;display:inline-block;margin-top:-14px;padding:5px 12px;border-radius:999px;background:rgba(40,44,54,.92);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:700;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ph-name{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font:800 26px/1.15 Inter,sans-serif;color:#fff}
+.ph-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}.ph-name img{width:34px;height:34px;object-fit:contain}
+.ph-sub{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;color:#9aa3b2;font-size:14px;flex-wrap:wrap}
+.ph-sub i{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:50%;background:#fff;color:#111;font:900 11.5px Inter,sans-serif}
+.ph-acts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.ph-acts button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px 9px;border-radius:16px;border:0;background:#262a33;color:#fff;font:700 12.5px Inter,sans-serif}
+.ph-acts button b{font-size:20px;line-height:1}.ph-acts button:active{background:rgba(255,255,255,.16)}
+.pfbal{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 14px;border-radius:999px;border:0;background:#2b2f38;color:#c9d0db;font:600 14px Inter,sans-serif;cursor:pointer}
+.pfbal b{color:#fff;font-weight:800}.pfbal .pb-gem{font-size:14px}.pfbal .pb-arr{color:#fff;font-size:18px;line-height:1;margin-left:2px}
+.pfbal:active{transform:scale(.96)}
 .cardpop{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:rgba(4,8,20,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);perspective:900px;animation:cpFade .25s ease both}
 .cardpop[hidden]{display:none}
 .cardpop.out{animation:cpFadeOut .2s ease both}
@@ -664,9 +679,22 @@ cardPop.addEventListener("pointermove", e => { const c = cardPop.querySelector("
 function profileHtml(p, own) {
   const w = wealthOf(p.stars, p.value), r = rankOf(w), pct = r.next ? Math.min(100, Math.round((w - r.from) / (r.next[1] - r.from) * 100)) : 100;
   const best = CAT[BY_KEY[p.bestK]];
-  return `<div class="pfhead"><button class="pfav" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button><div><b>${p.agram ? "@" + esc(p.agram) : "без юзернейма"}</b><small>${esc(p.name || "")}${p.tgUser ? " · TG @" + esc(p.tgUser) : ""}</small><small>В игре с ${fmtDate(p.joined)}</small></div>${own ? '<button class="abtn" id="pfEdit">✎ Юз</button>' : ""}</div>
+  const gifts = [...new Set((Array.isArray(p.inv) ? p.inv : []).filter(k => k in BY_KEY))].map(k => CAT[BY_KEY[k]]).sort((a, b) => b.v - a.v);
+  const top = gifts.slice(0, 6), patImg = (best || gifts[0] || CAT[BY_KEY[START_GIFT]] || {}).img;
+  const SPOTS = [[15, 16], [85, 13], [8, 50], [92, 47], [17, 84], [83, 82]];
+  const PAT = [[6, 8], [30, 6], [55, 10], [92, 6], [18, 34], [70, 30], [96, 32], [4, 72], [40, 40], [62, 58], [94, 70], [14, 92], [50, 88], [86, 94], [34, 64]];
+  const tag = best ? best.n : r.name;
+  return `<div class="pfhero">
+      ${patImg ? `<div class="ph-pat">${PAT.map(([x, y], n) => `<img src="${patImg}" alt="" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${(n * 37) % 50 - 25}deg)">`).join("")}</div>` : ""}
+      <div class="ph-orbit">${top.map((g, n) => `<img class="ph-gift" src="${g.img}" alt="${esc(g.n)}" style="left:${SPOTS[n][0]}%;top:${SPOTS[n][1]}%;animation-delay:${(n * .7).toFixed(1)}s">`).join("")}</div>
+      <button class="ph-av" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
+      <div class="ph-tag">${esc(tag)}</div>
+      <div class="ph-name"><span>${p.agram ? esc(p.agram) : "без юзернейма"}</span>${best ? `<img src="${best.img}" alt="">` : ""}</div>
+      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>
+      ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button><button id="pfPlay"><b>⚡</b>Апгрейд</button></div>` : ""}
+      <button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl">${tonCardHtml(p)}</template>
+    </div>
     ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` : ""}
-    <button class="pfbal" type="button"><span class="pb-ic">💎</span><span class="pb-t"><small>Баланс</small><b class="num">⭐ ${fmt(+p.stars || 0)}</b></span><span class="pb-go">Карта ›</span></button><template class="cardtpl">${tonCardHtml(p)}</template>
     <div class="rankbox"><div class="rkt"><b>${r.name}</b><span>${r.next ? "до «" + r.next[0] + "»: ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></div><div class="rkbar"><i style="width:${pct}%"></i></div></div>
     <div class="pfgrid">
       <div><small>Звёзды</small><b class="num">⭐ ${fmt(+p.stars || 0)}</b></div>
@@ -679,11 +707,13 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
-  $("pfAvBtn").addEventListener("click", () => { $("avPick").hidden = !$("avPick").hidden; });
+  const avT = () => { $("avPick").hidden = !$("avPick").hidden; }; $("pfAvBtn").addEventListener("click", avT); $("pfAvBtn2").addEventListener("click", avT);
+  $("pfShop").addEventListener("click", () => { $("profile").classList.remove("show"); $("shopBtn").click(); });
+  $("pfPlay").addEventListener("click", () => $("profile").classList.remove("show"));
   $("avPick").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; S.av = b.dataset.a; save(); render(); openProfile(); haptic("tap"); });
 }
 $("pfX").addEventListener("click", () => $("profile").classList.remove("show"));
