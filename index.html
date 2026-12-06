@@ -25,6 +25,43 @@ input,textarea,[contenteditable]{-webkit-user-select:text!important;user-select:
 input{font-size:16px}
 .num{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.trade3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.mktb{background:linear-gradient(135deg,#2a2410,#1b1a10);border-color:#c9a227;color:#ffe9a8}
+.trdb{background:linear-gradient(135deg,#10233a,#121a2a);border-color:#3f8fdc;color:#bfe0ff;position:relative}
+.mk-badge{position:absolute;top:6px;right:8px;min-width:18px;height:18px;border-radius:9px;background:#ff3b5c;color:#fff;font:800 11px/18px Inter,sans-serif;font-style:normal;padding:0 5px}
+.mk-tabs{display:flex;gap:6px;margin:0 0 10px;padding:4px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.mk-tabs button{flex:1;height:38px;border-radius:10px;border:0;background:none;color:var(--mut);font:700 13.5px Inter,sans-serif}
+.mk-tabs button.on{background:var(--ac);color:var(--on)}
+.mk-top{display:flex;gap:6px;align-items:center;margin-bottom:8px}.mk-top .asearch{margin:0;flex:1}
+.mk-bal{flex:none;font-weight:800;font-size:14px;padding:0 10px;height:44px;line-height:44px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.mk-sort{display:flex;gap:6px;margin-bottom:10px}.mk-sort button{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--mut);font:700 12.5px Inter,sans-serif}.mk-sort button.on{color:var(--tx);border-color:var(--ac)}
+.mk-th{flex:none;width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:var(--s1);overflow:hidden}.mk-th img{width:84%;height:84%;object-fit:contain}
+.mk-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:8px}
+.mk-row .dm{flex:1;min-width:0}.mk-row .dm b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mk-row .dm small{display:block;color:var(--mut);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-row .bt{display:flex;flex-direction:column;gap:4px;flex:none}
+.mk-row button{height:36px;padding:0 12px;border-radius:11px;border:0;background:var(--ac);color:var(--on);font:800 13px Inter,sans-serif;white-space:nowrap}
+.mk-row button.sec{background:var(--s1);color:var(--tx);border:1px solid var(--line);height:30px;font-size:12px}
+.mk-row button.bad{background:var(--bad);color:#fff}
+.mk-row button:disabled{opacity:.4}
+.mk-deal{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:rgba(182,255,59,.15);color:var(--ac);font-weight:800;font-size:10.5px}
+.mk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.mk-tile{position:relative;border-radius:14px;border:2px solid transparent;background:var(--s2);padding:4px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx)}
+.mk-tile .mk-th{width:100%;height:auto;aspect-ratio:1}.mk-tile small{font-size:10.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+.mk-tile.on{border-color:var(--ac);background:rgba(182,255,59,.08)}.mk-tile.on::after{content:"✓";position:absolute;top:2px;right:4px;width:18px;height:18px;border-radius:9px;background:var(--ac);color:var(--on);font:800 11px/18px Inter;text-align:center}
+.mk-sell{padding:12px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:12px}
+.mk-sell .hd{display:flex;gap:10px;align-items:center;margin-bottom:10px}.mk-sell .hd b{display:block;font-size:14px}.mk-sell .hd small{color:var(--mut);font-size:12px}
+.mk-pr{display:flex;gap:6px;align-items:center}.mk-pr .asearch{margin:0;font-weight:800;font-size:18px}
+.mk-q{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0 10px}.mk-q button{height:32px;border-radius:9px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font:700 12px Inter,sans-serif}
+.tr-side{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}.tr-side .mk-th{width:34px;height:34px;border-radius:9px}
+.tr-card{padding:10px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:8px}
+.tr-card .who{font-weight:800;font-size:14px}.tr-card .lab{color:var(--mut);font-size:11.5px;font-weight:700;margin-top:8px}
+.tr-card .acts{display:flex;gap:6px;margin-top:10px}.tr-card .acts button{flex:1;height:40px;border-radius:12px;border:0;font:800 13.5px Inter,sans-serif;background:var(--ac);color:var(--on)}
+.tr-card .acts button.no{background:var(--s1);color:var(--tx);border:1px solid var(--line)}
+.tr-card .st{margin-top:8px;font-size:12.5px;color:var(--mut)}
+.tr-sum{position:sticky;bottom:0;padding:10px 0 2px;background:var(--bg)}
+.tr-pl .on-dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#3ddc84;margin-left:6px;vertical-align:middle}
+.tr-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}.tr-head button{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 13px Inter,sans-serif;padding:0 10px}
 </style>
 </head>
 <body>
@@ -452,6 +489,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <button type="button" class="fastsw" id="fastSw" aria-pressed="false"><i></i><span>⚡ Быстрый спин</span></button>
   <div class="trade"><button class="tbtn" id="sellBtn" disabled>Продать</button><button class="tbtn shopb" id="shopBtn">🛒 Магазин</button></div>
   <div class="trade2"><button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль</button><button type="button" class="tbtn crashb" id="crashBtn">📈 Краш</button><button type="button" class="tbtn promob" id="promoBtn">🎟 Промо</button></div>
+  <div class="trade3"><button type="button" class="tbtn mktb" id="mktBtn">🏪 Маркет</button><button type="button" class="tbtn trdb" id="trdBtn">🔄 Обмены<i class="mk-badge" id="trdBadge" hidden>0</i></button></div>
   <div class="stats">
     <div class="stat"><small>Апгрейдов</small><b class="num" id="stN">0</b></div>
     <div class="stat"><small>Побед</small><b class="num" id="stW">0</b></div>
@@ -539,6 +577,14 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 <div class="adm" id="duels" role="dialog" aria-modal="true" aria-label="Дуэли"><div class="sheet">
   <div class="sh-h"><h3>⚔️ Дуэли 1v1</h3><button class="x" id="duX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="duBody"></div>
+</div></div>
+<div class="adm" id="mkt" role="dialog" aria-modal="true" aria-label="Маркет"><div class="sheet">
+  <div class="sh-h"><h3>🏪 Маркет</h3><button class="x" id="mkX" aria-label="Закрыть">×</button></div>
+  <div class="abody" id="mkBody"></div>
+</div></div>
+<div class="adm" id="trd" role="dialog" aria-modal="true" aria-label="Обмены"><div class="sheet">
+  <div class="sh-h"><h3>🔄 Обмены</h3><button class="x" id="trX" aria-label="Закрыть">×</button></div>
+  <div class="abody" id="trBody"></div>
 </div></div>
 <div class="duelo" id="duelO" hidden><div class="du-box">
   <div class="du-h" id="duH">⚔️ Дуэль</div>
@@ -1399,7 +1445,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796593392", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796594826", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1626,6 +1672,280 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   window.addEventListener("netready", startDuels); setTimeout(startDuels, 1500);
   // если игра открылась и у тебя незавершённая дуэль — показать её
   window.addEventListener("netready", () => { if (S.esc) setTimeout(() => { $("duelO").hidden = false; tick(); }, 1200); });
+}
+
+// ================= МАРКЕТ и ОБМЕНЫ =================
+// Маркет: игрок выставляет подарок за звёзды (подарок уходит из инвентаря, пока висит лот). Покупатель платит — продавец получает звёзды,
+// даже если был офлайн (зачислится, когда он зайдёт). Обмены: подарки на подарки, второй игрок принимает или отклоняет.
+// Все шаги (купить/снять/принять/отменить) — транзакции в базе, поэтому один лот не купят двое и подарок не задвоится.
+{
+  const MK = { all: {}, tr: {}, pub: {}, onl: {}, ready: false, trReady: false, tab: "buy", q: "", sort: "new", sellK: "", busy: {}, seen: {}, tv: "list", tt: "in", to: null, give: [], want: [], pq: "" };
+  const TS = () => window.firebase.database.ServerValue.TIMESTAMP;
+  const gv = k => (typeof k === "string" && k in BY_KEY ? giftOf(k) : null);
+  const arr = v => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []).filter(k => typeof k === "string" && k in BY_KEY).slice(0, 6);
+  const lbl = g => g.n + (g.mi ? " · " + g.mi.n : "") + (g.bd ? " · " + g.bd.n : "");
+  const th = g => `<span class="mk-th"${g.bd ? ` style="background:${bdBg(g.bd)}"` : ""}><img src="${g.img}" alt="" loading="lazy"></span>`;
+  const me = () => ({ uid: NET.uid, name: String(S.agram || NET.acc || "Игрок").slice(0, 40), av: String(S.av || "🙂").slice(0, 8) });
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const takeInv = k => { const i = S.inv.indexOf(k); if (i < 0) return false; S.inv.splice(i, 1); if (sel === i) sel = -1; else if (sel > i) sel--; return true; };
+  const hasAll = ks => { const t = S.inv.slice(); for (const k of ks) { const i = t.indexOf(k); if (i < 0) return false; t.splice(i, 1); } return true; };
+  const sumV = ks => ks.reduce((a, k) => a + ((gv(k) || {}).v || 0), 0);
+  const MAXLOTS = 10, MAXT = 6;
+  const live = () => Object.entries(MK.all).filter(([, m]) => m && !m.buyer && !m.paid && gv(m.k));
+
+  // ---------- МАРКЕТ ----------
+  function drawMkt() {
+    if (!$("mkt").classList.contains("show")) return;
+    const b = $("mkBody");
+    if (!NET.ready) { b.innerHTML = '<p class="ainfo">Маркет работает онлайн — подключение к базе…</p>'; return; }
+    const tabs = `<div class="mk-tabs"><button data-mt="buy" class="${MK.tab === "buy" ? "on" : ""}">🛍 Купить</button><button data-mt="sell" class="${MK.tab === "sell" ? "on" : ""}">💰 Продать</button></div>`;
+    if (MK.tab === "buy") {
+      b.innerHTML = tabs + `<div class="mk-top"><input class="asearch" id="mkQ" placeholder="Поиск: подарок, модель, фон, @ник" value="${esc(MK.q)}"><span class="mk-bal">⭐ <span id="mkBal">${fmt(S.stars || 0)}</span></span></div>
+        <div class="mk-sort">${[["new", "Новые"], ["cheap", "Дешевле"], ["exp", "Дороже"], ["deal", "Выгодные"]].map(([k, n]) => `<button data-ms="${k}" class="${MK.sort === k ? "on" : ""}">${n}</button>`).join("")}</div><div id="mkList"></div>`;
+      drawBuyList();
+    } else drawSell(tabs);
+  }
+  function drawBuyList() {
+    const el = $("mkList"); if (!el) return;
+    const q = MK.q.trim().toLowerCase(), st = +S.stars || 0;
+    let L = live().filter(([, m]) => !q || (lbl(gv(m.k)) + " @" + (m.name || "")).toLowerCase().includes(q));
+    const deal = m => (+m.price || 0) / (gv(m.k).v || 1);
+    L.sort(MK.sort === "cheap" ? (x, y) => x[1].price - y[1].price : MK.sort === "exp" ? (x, y) => y[1].price - x[1].price : MK.sort === "deal" ? (x, y) => deal(x[1]) - deal(y[1]) : (x, y) => (+y[1].at || 0) - (+x[1].at || 0));
+    $("mkBal") && ($("mkBal").textContent = fmt(st));
+    el.innerHTML = L.length ? L.slice(0, 150).map(([id, m]) => { const g = gv(m.k), p = +m.price || 0, mine = m.uid === NET.uid, off = Math.round((1 - p / g.v) * 100);
+      return `<div class="mk-row">${th(g)}<div class="dm"><b>${esc(lbl(g))}</b><small>${esc(m.av || "🙂")} @${esc(m.name || "игрок")}${mine ? " (ты)" : ""} · в игре ⭐ ${fmt(g.v)}${off >= 5 ? `<span class="mk-deal">−${off}%</span>` : ""}</small></div>
+        <div class="bt">${mine ? `<button class="bad" data-unl="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Снять</button>` : `<button data-buy="${esc(id)}" ${st < p || MK.busy[id] ? "disabled" : ""}>⭐ ${fmt(p)}</button><button class="sec" data-tro="${esc(m.uid)}" data-trn="${esc(m.name || "")}" data-tra="${esc(m.av || "")}">🔄 Обмен</button>`}</div></div>`; }).join("")
+      : `<p class="ainfo">${q ? "Ничего не найдено." : "На маркете пока пусто. Выстави свой подарок во вкладке «Продать» — его увидят все игроки."}</p>`;
+  }
+  function drawSell(tabs) {
+    const b = $("mkBody"), my = live().filter(([, m]) => m.uid === NET.uid);
+    if (MK.sellK && !S.inv.includes(MK.sellK)) MK.sellK = "";
+    const g = MK.sellK ? gv(MK.sellK) : null;
+    const inv = S.inv.map((k, i) => [k, i, gv(k)]).filter(x => x[2]).sort((x, y) => y[2].v - x[2].v);
+    b.innerHTML = tabs + (g ? `<div class="mk-sell"><div class="hd">${th(g)}<div><b>${esc(lbl(g))}</b><small>Цена в игре: ⭐ ${fmt(g.v)}</small></div></div>
+        <div class="mk-pr"><input class="asearch" id="mkP" type="number" inputmode="numeric" min="1" value="${g.v}"><span class="mk-bal">⭐</span></div>
+        <div class="mk-q">${[50, 80, 100, 120, 150, 200].map(p => `<button data-mq="${p}">${p}%</button>`).join("")}</div>
+        <button class="go" id="mkList1" style="height:46px;font-size:15px">🏪 Выставить на маркет</button></div>`
+      : `<div class="dmine">Выбери подарок ниже, назначь цену в звёздах — и он появится на маркете у всех игроков. Пока лот висит, подарок не в инвентаре; снять можно в любой момент.</div>`) +
+      `<h4 class="pfh">Мои лоты (${my.length}/${MAXLOTS})</h4>` +
+      (my.map(([id, m]) => { const gg = gv(m.k); return `<div class="mk-row">${th(gg)}<div class="dm"><b>${esc(lbl(gg))}</b><small>Цена: ⭐ ${fmt(m.price)}</small></div><div class="bt"><button class="bad" data-unl="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Снять</button></div></div>`; }).join("") || '<p class="ainfo">Нет активных лотов.</p>') +
+      `<h4 class="pfh">Твой инвентарь</h4>` +
+      (inv.length ? `<div class="mk-grid">${inv.slice(0, 200).map(([k, i, gg]) => `<button class="mk-tile${k === MK.sellK ? " on" : ""}" data-sk="${i}">${th(gg)}<small>⭐ ${fmt(gg.v)}</small></button>`).join("")}</div>` : '<p class="ainfo">Инвентарь пуст.</p>');
+  }
+  async function listLot() {
+    const k = MK.sellK, g = gv(k); if (!g || spinning) return;
+    if (live().filter(([, m]) => m.uid === NET.uid).length >= MAXLOTS) { toast("Максимум " + MAXLOTS + " лотов одновременно", "l"); return; }
+    const price = Math.floor(+$("mkP").value); if (!(price >= 1 && price <= 1e9)) { toast("Укажи цену от 1 ⭐", "l"); return; }
+    if (!S.inv.includes(k)) return;
+    const btn = $("mkList1"); btn.disabled = true; btn.textContent = "…";
+    try {
+      await NET.db.ref("market/" + newId()).set({ ...me(), k, price, at: TS() });
+      takeInv(k); MK.sellK = ""; save(); render(); haptic("success"); toast("🏪 Выставлено: " + g.n + " за ⭐ " + fmt(price), "w");
+    } catch (e) { toast("Не удалось выставить: " + (e.message || e), "l"); }
+    drawMkt();
+  }
+  async function buy(id) {
+    const m = MK.all[id]; if (!m || m.buyer || m.uid === NET.uid || MK.busy[id] || spinning) return;
+    const g = gv(m.k), p = Math.floor(+m.price || 0); if (!g) return;
+    if ((+S.stars || 0) < p) { toast("Не хватает звёзд", "l"); return; }
+    MK.busy[id] = 1; drawBuyList();
+    try {
+      const r = await NET.db.ref("market/" + id + "/buyer").transaction(c => c ? undefined : { ...me(), at: Date.now() });
+      if (!r.committed) throw new Error("taken");
+      S.stars = Math.max(0, (+S.stars || 0) - p); S.inv.push(m.k); save(); render();
+      toast("🛍 Куплено: " + lbl(g) + " · −" + fmt(p) + " ⭐", "w"); haptic("success"); burst(g.c || "#b6ff3b");
+    } catch (e) { toast("Этот лот уже купили или сняли", "l"); }
+    delete MK.busy[id]; drawMkt();
+  }
+  async function unlist(id) {
+    if (MK.busy[id]) return; MK.busy[id] = 1; drawMkt(); let had = null;
+    try {
+      const r = await NET.db.ref("market/" + id).transaction(c => { had = null; if (c === null) return null; if (c.buyer) return; had = c; return null; });
+      if (r.committed && had && had.uid === NET.uid && gv(had.k)) { S.inv.push(had.k); save(); render(); toast("Лот снят — подарок вернулся в инвентарь"); haptic("tap"); }
+      else if (!r.committed) toast("Не успел — лот уже купили! Звёзды придут сейчас", "w");
+    } catch (e) { toast("Ошибка: " + (e.message || e), "l"); }
+    delete MK.busy[id]; drawMkt(); settle();
+  }
+
+  // ---------- ОБМЕНЫ ----------
+  const inT = () => Object.entries(MK.tr).filter(([, t]) => t && t.a && t.b && t.b.uid === NET.uid && !t.acc && !t.dec);
+  const outT = () => Object.entries(MK.tr).filter(([, t]) => t && t.a && t.b && t.a.uid === NET.uid && !t.done);
+  const sideHtml = ks => ks.length ? `<div class="tr-side">${ks.map(k => th(gv(k))).join("")}<small class="tgmut" style="margin-left:4px">⭐ ${fmt(sumV(ks))}</small></div>` : '<div class="tr-side"><small class="tgmut">ничего</small></div>';
+  function badge() { const n = inT().length, el = $("trdBadge"); el.hidden = !n; el.textContent = n; }
+  function drawTrd() {
+    badge();
+    if (!$("trd").classList.contains("show")) return;
+    const b = $("trBody");
+    if (!NET.ready) { b.innerHTML = '<p class="ainfo">Обмены работают онлайн — подключение к базе…</p>'; return; }
+    if (MK.tv === "who") return drawWho();
+    if (MK.tv === "pick") return drawPick2();
+    const I = inT(), O = outT();
+    b.innerHTML = `<button class="go" id="trNew" style="height:46px;font-size:15px;margin-bottom:10px">➕ Новый обмен</button>
+      <div class="mk-tabs"><button data-tt="in" class="${MK.tt === "in" ? "on" : ""}">📥 Входящие (${I.length})</button><button data-tt="out" class="${MK.tt === "out" ? "on" : ""}">📤 Мои (${O.length})</button></div>` +
+      (MK.tt === "in" ? (I.map(([id, t]) => { const give = arr(t.give), want = arr(t.want), ok = hasAll(want);
+        return `<div class="tr-card"><div class="who">${esc(t.a.av || "🙂")} @${esc(t.a.name || "игрок")} предлагает</div>
+          <div class="lab">ТЫ ПОЛУЧИШЬ</div>${sideHtml(give)}<div class="lab">ТЫ ОТДАШЬ</div>${sideHtml(want)}
+          ${ok ? "" : '<div class="st">⚠️ У тебя уже нет части запрошенных подарков</div>'}
+          <div class="acts"><button class="no" data-tdec="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Отклонить</button><button data-tacc="${esc(id)}" ${ok && !MK.busy[id] ? "" : "disabled"}>✅ Принять</button></div></div>`; }).join("") || '<p class="ainfo">Входящих предложений нет.</p>')
+      : (O.map(([id, t]) => { const give = arr(t.give), want = arr(t.want);
+        return `<div class="tr-card"><div class="who">→ ${esc(t.b.av || "🙂")} @${esc(t.b.name || "игрок")}</div>
+          <div class="lab">ТЫ ОТДАЁШЬ</div>${sideHtml(give)}<div class="lab">ТЫ ПОЛУЧИШЬ</div>${sideHtml(want)}
+          <div class="st">${t.acc ? "✅ Принято — забираем подарки…" : t.dec ? "❌ Отклонено — подарки возвращаются…" : "⏳ Ждём ответа игрока"}</div>
+          ${t.acc || t.dec ? "" : `<div class="acts"><button class="no" data-tcan="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Отменить предложение</button></div>`}</div>`; }).join("") || '<p class="ainfo">Ты пока никому не предлагал обмен.</p>'));
+  }
+  function drawWho() {
+    const b = $("trBody");
+    b.innerHTML = `<div class="tr-head"><button data-tv="list">← Назад</button><b>Кому предложить обмен?</b></div>
+      <input class="asearch" id="trQ" placeholder="Поиск по нику" value="${esc(MK.pq)}"><div id="trPl"></div>`;
+    drawPl();
+  }
+  function drawPl() {
+    const el = $("trPl"); if (!el) return; const q = MK.pq.trim().toLowerCase().replace(/^@/, "");
+    const L = Object.entries(MK.pub).filter(([u, p]) => u !== NET.uid && p && (p.n || p.u) && (!q || (String(p.n || "") + " " + String(p.u || "")).toLowerCase().includes(q)))
+      .sort((x, y) => (!!MK.onl[y[0]] - !!MK.onl[x[0]]) || ((+y[1].at || 0) - (+x[1].at || 0)));
+    el.innerHTML = L.slice(0, 80).map(([u, p]) => `<div class="mk-row tr-pl"><span class="mk-th" style="font-size:24px">${esc(p.av || "🙂")}</span><div class="dm"><b>@${esc(p.n || p.u)}${MK.onl[u] ? '<i class="on-dot"></i>' : ""}</b><small>${arr0(p.inv).length} подарков · ⭐ ${fmt(sumV(arr0(p.inv)))}</small></div><div class="bt"><button data-tp="${esc(u)}">Выбрать</button></div></div>`).join("")
+      || `<p class="ainfo">${q ? "Никого не найдено." : "Пока нет других игроков."}</p>`;
+  }
+  const arr0 = v => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []).filter(k => typeof k === "string" && k in BY_KEY);
+  function openPick(uid, name, av) {
+    const p = MK.pub[uid] || {}; MK.to = { uid, name: String(p.n || p.u || name || "игрок").slice(0, 40), av: String(p.av || av || "🙂").slice(0, 8) };
+    MK.give = []; MK.want = []; MK.tv = "pick"; $("mkt").classList.remove("show"); $("trd").classList.add("show"); drawTrd();
+  }
+  function drawPick2() {
+    const b = $("trBody"), to = MK.to, their = arr0((MK.pub[to.uid] || {}).inv);
+    const mine = S.inv.map((k, i) => [k, i, gv(k)]).filter(x => x[2]).sort((x, y) => y[2].v - x[2].v);
+    const th2 = their.map((k, i) => [k, i, gv(k)]).sort((x, y) => y[2].v - x[2].v);
+    const gk = MK.give.map(i => S.inv[i]).filter(Boolean), wk = MK.want.map(i => their[i]).filter(Boolean);
+    b.innerHTML = `<div class="tr-head"><button data-tv="who">← Назад</button><b>${esc(to.av)} @${esc(to.name)}</b></div>
+      <h4 class="pfh">Ты отдаёшь (${MK.give.length}/${MAXT})</h4>${mine.length ? `<div class="mk-grid">${mine.slice(0, 200).map(([k, i, g]) => `<button class="mk-tile${MK.give.includes(i) ? " on" : ""}" data-tg="${i}">${th(g)}<small>⭐ ${fmt(g.v)}</small></button>`).join("")}</div>` : '<p class="ainfo">Твой инвентарь пуст.</p>'}
+      <h4 class="pfh">Ты получаешь (${MK.want.length}/${MAXT})</h4>${th2.length ? `<div class="mk-grid">${th2.slice(0, 200).map(([k, i, g]) => `<button class="mk-tile${MK.want.includes(i) ? " on" : ""}" data-tw="${i}">${th(g)}<small>⭐ ${fmt(g.v)}</small></button>`).join("")}</div>` : '<p class="ainfo">У игрока нет подарков (или он давно не заходил). Можно просто подарить свои.</p>'}
+      <div class="tr-sum"><div class="st" style="margin-bottom:8px;font-size:13px;text-align:center">Отдаёшь ⭐ ${fmt(sumV(gk))} · получаешь ⭐ ${fmt(sumV(wk))}${gk.length && !wk.length ? " · 🎁 это подарок" : ""}</div>
+      <button class="go" id="trSend" style="height:46px;font-size:15px" ${gk.length + wk.length ? "" : "disabled"}>📨 Отправить предложение</button></div>`;
+  }
+  async function sendTrade() {
+    const to = MK.to, their = arr0((MK.pub[to.uid] || {}).inv);
+    const give = MK.give.map(i => S.inv[i]).filter(Boolean).slice(0, MAXT), want = MK.want.map(i => their[i]).filter(Boolean).slice(0, MAXT);
+    if (!give.length && !want.length) return; if (!hasAll(give)) { toast("Часть подарков уже не у тебя", "l"); MK.give = []; drawTrd(); return; }
+    if (outT().length >= 10) { toast("Максимум 10 активных предложений", "l"); return; }
+    const btn = $("trSend"); btn.disabled = true; btn.textContent = "…";
+    try {
+      await NET.db.ref("trades/" + newId()).set({ a: me(), b: { uid: to.uid, name: to.name, av: to.av }, give, want, at: TS() });
+      give.forEach(takeInv); save(); render(); haptic("success"); toast("📨 Предложение отправлено @" + to.name, "w");
+      MK.tv = "list"; MK.tt = "out"; MK.give = []; MK.want = [];
+    } catch (e) { toast("Не удалось отправить: " + (e.message || e), "l"); }
+    drawTrd();
+  }
+  async function acceptTrade(id) {
+    const t = MK.tr[id]; if (!t || t.b.uid !== NET.uid || t.acc || t.dec || MK.busy[id] || spinning) return;
+    const give = arr(t.give), want = arr(t.want);
+    if (!hasAll(want)) { toast("У тебя уже нет части запрошенных подарков", "l"); return; }
+    MK.busy[id] = 1; drawTrd();
+    try {
+      const r = await NET.db.ref("trades/" + id + "/acc").transaction(c => c ? undefined : true);
+      if (!r.committed) throw new Error("x");
+      want.forEach(takeInv); S.inv.push(...give); save(); render(); haptic("success"); burst("#5aa7ff");
+      toast("✅ Обмен с @" + (t.a.name || "игрок") + " завершён" + (give.length ? ": +" + give.length + " 🎁" : ""), "w");
+    } catch (e) { toast("Предложение уже отменено", "l"); }
+    delete MK.busy[id]; drawTrd();
+  }
+  async function declineTrade(id) {
+    const t = MK.tr[id]; if (!t || MK.busy[id]) return; MK.busy[id] = 1; drawTrd();
+    try { await NET.db.ref("trades/" + id + "/dec").transaction(c => c ? undefined : true); toast("Предложение отклонено"); } catch (e) {}
+    delete MK.busy[id]; drawTrd();
+  }
+  async function cancelTrade(id, why) {
+    if (MK.busy[id]) return; MK.busy[id] = 1; let had = null;
+    try {
+      const r = await NET.db.ref("trades/" + id).transaction(c => { had = null; if (c === null) return null; if (c.acc) return; had = c; return null; });
+      if (r.committed && had && had.a && had.a.uid === NET.uid) { const g = arr(had.give); if (g.length) S.inv.push(...g); save(); render();
+        toast(why === "dec" ? "❌ @" + (had.b.name || "игрок") + " отклонил обмен — подарки вернулись" : "Предложение отменено — подарки вернулись", why === "dec" ? "l" : ""); }
+    } catch (e) {}
+    delete MK.busy[id]; drawTrd();
+  }
+
+  // ---------- Завершение сделок (работает и когда игрок вернулся после офлайна) ----------
+  async function settle() {
+    if (!NET.ready) return;
+    if (MK.ready) for (const [id, m] of Object.entries(MK.all)) {
+      if (!m || m.uid !== NET.uid || MK.busy[id]) continue;
+      if (m.paid) { NET.db.ref("market/" + id).remove().catch(() => {}); continue; }
+      if (!m.buyer) continue;
+      MK.busy[id] = 1;
+      try {
+        const r = await NET.db.ref("market/" + id + "/paid").transaction(c => c ? undefined : true);
+        if (r.committed) { const p = Math.max(0, Math.floor(+m.price || 0)), g = gv(m.k); S.stars = (+S.stars || 0) + p; save(); if (!spinning) render();
+          toast("🏪 Продано: " + (g ? g.n : "подарок") + " → @" + (m.buyer.name || "игрок") + " · +" + fmt(p) + " ⭐", "w"); haptic("success"); }
+        await NET.db.ref("market/" + id).remove().catch(() => {});
+      } catch (e) {}
+      delete MK.busy[id];
+    }
+    if (MK.trReady) for (const [id, t] of Object.entries(MK.tr)) {
+      if (!t || !t.a || !t.b || MK.busy[id]) continue;
+      if (t.a.uid === NET.uid) {
+        if (t.done) { NET.db.ref("trades/" + id).remove().catch(() => {}); continue; }
+        if (t.acc) { MK.busy[id] = 1;
+          try { const r = await NET.db.ref("trades/" + id + "/done").transaction(c => c ? undefined : true);
+            if (r.committed) { const w = arr(t.want); if (w.length) S.inv.push(...w); save(); if (!spinning) render(); haptic("success");
+              toast("🔄 @" + (t.b.name || "игрок") + " принял обмен!" + (w.length ? " +" + w.length + " 🎁" : ""), "w"); }
+            await NET.db.ref("trades/" + id).remove().catch(() => {});
+          } catch (e) {}
+          delete MK.busy[id]; continue; }
+        if (t.dec) { await cancelTrade(id, "dec"); continue; }
+      } else if (t.b.uid === NET.uid && !t.acc && !t.dec && !MK.seen[id]) {
+        MK.seen[id] = 1; toast("🔄 @" + (t.a.name || "игрок") + " предлагает тебе обмен", "w"); haptic("tap");
+      }
+    }
+  }
+
+  // ---------- Публичная витрина (ник + подарки), чтобы другим было что выбрать в обмене ----------
+  let pubLast = "";
+  const pushPub = () => { if (!NET.ready || !NET.uid || ACC.switching) return;
+    const o = { n: String(S.agram || NET.acc || "").slice(0, 40), u: String(NET.acc || "").slice(0, 40), av: String(S.av || "🙂").slice(0, 8), inv: S.inv.slice(0, 300) }, j = JSON.stringify(o);
+    if (j === pubLast || !(o.n || o.u)) return; pubLast = j; NET.db.ref("pub/" + NET.uid).set({ ...o, at: TS() }).catch(() => { pubLast = ""; }); };
+  setInterval(pushPub, 4000);
+
+  // ---------- Кнопки ----------
+  $("mktBtn").addEventListener("click", () => { if (spinning) return; $("mkt").classList.add("show"); drawMkt(); haptic("tap"); });
+  $("trdBtn").addEventListener("click", () => { if (spinning) return; MK.tv = "list"; if (inT().length) MK.tt = "in"; $("trd").classList.add("show"); drawTrd(); haptic("tap"); });
+  $("mkX").addEventListener("click", () => $("mkt").classList.remove("show"));
+  $("trX").addEventListener("click", () => $("trd").classList.remove("show"));
+  $("mkt").addEventListener("input", e => { if (e.target.id === "mkQ") { MK.q = e.target.value; drawBuyList(); } });
+  $("trd").addEventListener("input", e => { if (e.target.id === "trQ") { MK.pq = e.target.value; drawPl(); } });
+  $("mkt").addEventListener("click", e => {
+    if (e.target === $("mkt")) { $("mkt").classList.remove("show"); return; }
+    const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
+    if (d.mt) { MK.tab = d.mt; drawMkt(); return; }
+    if (d.ms) { MK.sort = d.ms; drawMkt(); return; }
+    if (d.buy) return buy(d.buy);
+    if (d.unl) return unlist(d.unl);
+    if (d.tro) return openPick(d.tro, d.trn, d.tra);
+    if (d.sk) { const k = S.inv[+d.sk]; MK.sellK = MK.sellK === k ? "" : k; drawMkt(); return; }
+    if (d.mq) { const g = gv(MK.sellK); if (g) $("mkP").value = Math.max(1, Math.round(g.v * d.mq / 100)); return; }
+    if (t.id === "mkList1") return listLot();
+  });
+  $("trd").addEventListener("click", e => {
+    if (e.target === $("trd")) { $("trd").classList.remove("show"); return; }
+    const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
+    if (t.id === "trNew") { MK.tv = "who"; drawTrd(); NET.db.ref("online").once("value").then(s => { MK.onl = s.val() || {}; drawPl(); }).catch(() => {}); return; }
+    if (d.tv) { MK.tv = d.tv; drawTrd(); return; }
+    if (d.tt) { MK.tt = d.tt; drawTrd(); return; }
+    if (d.tp) return openPick(d.tp);
+    if (d.tg != null && d.tg !== "") { const i = +d.tg, j = MK.give.indexOf(i); if (j >= 0) MK.give.splice(j, 1); else if (MK.give.length < MAXT) MK.give.push(i); else toast("Максимум " + MAXT, "l"); drawTrd(); return; }
+    if (d.tw != null && d.tw !== "") { const i = +d.tw, j = MK.want.indexOf(i); if (j >= 0) MK.want.splice(j, 1); else if (MK.want.length < MAXT) MK.want.push(i); else toast("Максимум " + MAXT, "l"); drawTrd(); return; }
+    if (t.id === "trSend") return sendTrade();
+    if (d.tacc) return acceptTrade(d.tacc);
+    if (d.tdec) return declineTrade(d.tdec);
+    if (d.tcan) return cancelTrade(d.tcan);
+  });
+
+  // ---------- Подписки ----------
+  const startMk = () => { if (!NET.ready || MK.started) return; MK.started = 1;
+    NET.db.ref("market").on("value", s => { MK.all = s.val() || {}; MK.ready = true; if ($("mkt").classList.contains("show")) { if (MK.tab === "buy") drawBuyList(); else { const mk = live().filter(([, x]) => x.uid === NET.uid).map(x => x[0]).join(); if (mk !== MK.myKey) { MK.myKey = mk; drawMkt(); } } } settle(); }, () => {});
+    NET.db.ref("trades").on("value", s => { MK.tr = s.val() || {}; MK.trReady = true; if (MK.tv === "list") drawTrd(); else badge(); settle(); }, () => {});
+    NET.db.ref("pub").on("value", s => { MK.pub = s.val() || {}; if (MK.tv === "who") drawPl(); }, () => {});
+    pushPub(); setInterval(settle, 5000); };
+  window.addEventListener("netready", startMk); setTimeout(startMk, 1500); setInterval(startMk, 3000);
+  window.__mk = MK;
 }
 
 // ================= КРАШ (один общий раунд для всех игроков) =================
