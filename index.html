@@ -273,6 +273,11 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .pstats div{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px}
 .pstats b{display:block;font:800 16px Unbounded,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pstats small{color:var(--mut);font-size:11.5px;font-weight:600}
 .plist{display:grid;gap:6px}
+.pfilt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}.pfilt::-webkit-scrollbar{display:none}
+.pfilt button{flex:none;height:36px;padding:0 12px;border-radius:99px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--mut);white-space:nowrap}
+.pfilt button b{color:var(--tx);margin-left:2px}.pfilt button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.pfilt button.on b{color:var(--on)}
+.newtag{display:inline-block;font:800 9.5px Inter,sans-serif;letter-spacing:.4px;padding:2px 6px;border-radius:6px;background:var(--ac2);color:#002a24;vertical-align:2px;margin-left:4px}
+.prow.isnew{border-color:color-mix(in srgb,var(--ac2) 55%,var(--line))}
 .prow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
 .pav{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);font:800 18px Unbounded,Inter,sans-serif}
 .pav.big{width:56px;height:56px;font-size:22px;flex:none}
@@ -700,7 +705,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
 // Открыть: 5 быстрых нажатий на логотип UPGRADER → ввести PIN.
 {
   const ADMIN_PIN = "474103";   // ← поменяй PIN здесь
-  let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {};
+  let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {}, pf = "all";
   const adm = $("adm"), body = $("abody");
   const openAdm = () => { adm.classList.add("show"); if (!unlocked) { $("admPin").hidden = false; $("admMain").hidden = true; body.hidden = true; $("pinIn").value = ""; $("pinErr").textContent = ""; setTimeout(() => $("pinIn").focus(), 50); } else draw(); };
   const closeAdm = () => { adm.classList.remove("show"); };   // наблюдение за игроками продолжается — чтобы приходили уведомления «зашёл»
@@ -773,16 +778,26 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       <div class="arow"><code class="uid" id="myUid">${esc(NET.uid)}</code><button class="abtn" id="copyUid">Копировать</button></div>`; bindCopy(); return; }
     watch();
     if (view) return drawPlayer(view);
-    const list = Object.entries(players).map(([uid, p]) => ({ uid, ...p }))
-      .filter(p => !pq || [p.agram, p.name, p.username, String(p.tgId || ""), p.uid].some(x => String(x || "").toLowerCase().includes(pq)))
-      .sort((a, b) => (isOn(b) - isOn(a)) || ((b.lastSeen || 0) - (a.lastSeen || 0)));
-    const all = Object.values(players), online = all.filter(isOn).length;
-    body.innerHTML = `<div class="pstats"><div><b class="num">${online}</b><small>онлайн</small></div><div><b class="num">${all.length}</b><small>всего игроков</small></div><div><b class="num">⭐ ${fmt(all.reduce((a, p) => a + (+p.stars || 0), 0))}</b><small>звёзд у игроков</small></div></div>
+    const DAY = 24 * 3600 * 1000;
+    const isGuest = p => !p.agram && !p.tgId;
+    const isNew = p => (p.firstSeen || 0) > Date.now() - DAY;
+    const allP = Object.entries(players).map(([uid, p]) => ({ uid, ...p }));
+    const match = p => !pq || [p.agram, p.name, p.username, String(p.tgId || ""), p.uid].some(x => String(x || "").toLowerCase().includes(pq));
+    const byRecent = (a, b) => (isOn(b) - isOn(a)) || ((b.lastSeen || 0) - (a.lastSeen || 0));
+    const F = { all: p => !isGuest(p), on: p => isOn(p), new: p => isNew(p) && !isGuest(p), guests: p => isGuest(p) };
+    const counts = { all: allP.filter(F.all).length, on: allP.filter(F.on).length, new: allP.filter(F.new).length, guests: allP.filter(F.guests).length };
+    const list = allP.filter(F[pf] || F.all).filter(match).sort(byRecent);
+    const row = p => `<button class="prow${isNew(p) ? " isnew" : ""}" data-u="${esc(p.uid)}">
+        <span class="pav">${esc(p.av || (p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
+        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
+        <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span></button>`;
+    const tabsF = [["all", "Игроки"], ["on", "Онлайн"], ["new", "Новые 24ч"], ["guests", "Гости"]];
+    body.innerHTML = `<div class="pstats"><div><b class="num">${counts.on}</b><small>онлайн сейчас</small></div><div><b class="num">${counts.all}</b><small>игроков</small></div><div><b class="num">${counts.new}</b><small>новых за 24ч</small></div></div>
+      <div class="pfilt" id="pfilt">${tabsF.map(([k, l]) => `<button data-f="${k}" class="${pf === k ? "on" : ""}">${l} <b>${counts[k]}</b></button>`).join("")}</div>
       <input class="asearch" id="apq" placeholder="Поиск: юз Аспект Грам, имя, ID" value="${esc(pq)}" autocomplete="off">
-      <div class="plist" id="plist">${list.map(p => `<button class="prow" data-u="${esc(p.uid)}">
-        <span class="pav">${esc((p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
-        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name || "Без имени")}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
-        <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span></button>`).join("") || `<p class="ainfo">Игроков пока нет.</p>`}</div>`;
+      <div class="plist" id="plist">${list.map(row).join("") || `<p class="ainfo">${pf === "on" ? "Сейчас никого нет онлайн." : pf === "new" ? "За последние 24 часа новых игроков не было." : pf === "guests" ? "Гостей нет." : "Игроков пока нет. Когда кто-то откроет игру и введёт юзернейм — он появится здесь."}</p>`}</div>
+      ${pf === "all" && counts.guests ? `<p class="ainfo">Ещё ${counts.guests} ${counts.guests === 1 ? "гость" : "гостей"} без юзернейма — во вкладке «Гости» (открыли игру, но не ввели юз).</p>` : ""}`;
+    $("pfilt").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { pf = b.dataset.f; draw(); } });
     const apq = $("apq"); apq.addEventListener("input", () => { pq = apq.value.trim().toLowerCase(); const pos = apq.selectionStart; draw(); const n = $("apq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } });
     $("plist").addEventListener("click", e => { const b = e.target.closest(".prow"); if (b) { view = b.dataset.u; pick = false; q = ""; draw(); } });
   }
