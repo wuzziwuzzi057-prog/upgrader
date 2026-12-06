@@ -85,7 +85,7 @@ input{font-size:16px}
 .nm-pb{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
 .nm-spin{height:34px;padding:0 12px;border-radius:11px;border:0;background:linear-gradient(135deg,#b6ff3b,#2de2c6);color:#0b1a10;font:800 13px Inter,sans-serif;white-space:nowrap}.nm-spin:disabled{opacity:.45}
 .nmx{color:#ffd166;font-weight:800}
-.nm-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.nm-col{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:8px}
 .nm-col span{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:11px;background:var(--s2);border:1px solid var(--line);font-size:18px;opacity:.38;filter:grayscale(1)}
 .nm-col span.on{opacity:1;filter:none;border-color:var(--ac)}.nm-col b{font-size:11px;font-weight:800;color:var(--tx)}.nm-col i{position:absolute;top:2px;right:4px;font-style:normal;font-size:9px;font-weight:800;color:#ffd166}
 </style>
@@ -1480,7 +1480,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796596388", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796596748", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1716,7 +1716,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
 // [id, код страны, вес шанса, множитель цены, подпись, шаблоны (X — случайная цифра)]
 // Форматы как у настоящих мобильных номеров этих стран.
 const NUM_PRE = [
-  ["tg", "888", 20, 1, "✈️ Telegram", ["+888 0XXX XXXX"]],
+  ["tg", "888", 30, 1, "✈️ Telegram", ["+888 0XXX XXXX"]],
   ["ts", "888", 0.6, 10, "✈️ Telegram · короткий", ["+888 8 XXX"]],
   ["us", "1", 3, 1, "🇺🇸 США", ["+1 (212) XXX-XXXX", "+1 (310) XXX-XXXX", "+1 (305) XXX-XXXX", "+1 (415) XXX-XXXX", "+1 (646) XXX-XXXX", "+1 (702) XXX-XXXX"]],
   ["ru", "7", 3, 1, "🇷🇺 Россия", ["+7 9XX XXX-XX-XX"]],
@@ -1749,6 +1749,70 @@ const NUM_PRE = [
   ["eg", "20", 3, 1, "🇪🇬 Египет", ["+20 1X XXXX XXXX"]],
   ["th", "66", 3, 1, "🇹🇭 Таиланд", ["+66 8X XXX XXXX"]],
   ["mc", "377", 1, 2, "🇲🇨 Монако", ["+377 6 XX XX XX XX"]],
+  ["ca", "1", 2, 1, "🇨🇦 Канада", ["+1 (416) XXX-XXXX", "+1 (604) XXX-XXXX"]],
+  ["ar", "54", 2, 1, "🇦🇷 Аргентина", ["+54 9 11 XXXX-XXXX"]],
+  ["cl", "56", 2, 1, "🇨🇱 Чили", ["+56 9 XXXX XXXX"]],
+  ["co", "57", 2, 1, "🇨🇴 Колумбия", ["+57 3XX XXX XXXX"]],
+  ["pe", "51", 2, 1, "🇵🇪 Перу", ["+51 9XX XXX XXX"]],
+  ["ve", "58", 2, 1, "🇻🇪 Венесуэла", ["+58 4XX-XXX-XXXX"]],
+  ["cu", "53", 1.5, 1.2, "🇨🇺 Куба", ["+53 5XXX XXXX"]],
+  ["pt", "351", 2, 1, "🇵🇹 Португалия", ["+351 9X XXX XXXX"]],
+  ["ie", "353", 2, 1, "🇮🇪 Ирландия", ["+353 8X XXX XXXX"]],
+  ["be", "32", 2, 1, "🇧🇪 Бельгия", ["+32 4XX XX XX XX"]],
+  ["at", "43", 2, 1, "🇦🇹 Австрия", ["+43 6XX XXXXXXX"]],
+  ["dk", "45", 2, 1, "🇩🇰 Дания", ["+45 XX XX XX XX"]],
+  ["no", "47", 2, 1, "🇳🇴 Норвегия", ["+47 9XX XX XXX"]],
+  ["fi", "358", 2, 1, "🇫🇮 Финляндия", ["+358 4X XXX XXXX"]],
+  ["cz", "420", 2, 1, "🇨🇿 Чехия", ["+420 7XX XXX XXX"]],
+  ["gr", "30", 2, 1, "🇬🇷 Греция", ["+30 69X XXX XXXX"]],
+  ["ro", "40", 2, 1, "🇷🇴 Румыния", ["+40 7XX XXX XXX"]],
+  ["hu", "36", 2, 1, "🇭🇺 Венгрия", ["+36 30 XXX XXXX"]],
+  ["rs", "381", 2, 1, "🇷🇸 Сербия", ["+381 6X XXX XXXX"]],
+  ["bg", "359", 2, 1, "🇧🇬 Болгария", ["+359 8X XXX XXXX"]],
+  ["lt", "370", 2, 1, "🇱🇹 Литва", ["+370 6XX XXXXX"]],
+  ["lv", "371", 2, 1, "🇱🇻 Латвия", ["+371 2X XXX XXX"]],
+  ["ee", "372", 2, 1, "🇪🇪 Эстония", ["+372 5XXX XXXX"]],
+  ["md", "373", 2, 1, "🇲🇩 Молдова", ["+373 6X XXX XXX"]],
+  ["kg", "996", 2, 1, "🇰🇬 Кыргызстан", ["+996 7XX XXX XXX"]],
+  ["tj", "992", 2, 1, "🇹🇯 Таджикистан", ["+992 9X XXX XXXX"]],
+  ["tm", "993", 2, 1, "🇹🇲 Туркменистан", ["+993 6X XX XX XX"]],
+  ["sa", "966", 2, 1.2, "🇸🇦 Сауд. Аравия", ["+966 5X XXX XXXX"]],
+  ["qa", "974", 1.5, 1.5, "🇶🇦 Катар", ["+974 XXXX XXXX"]],
+  ["kw", "965", 1.5, 1.3, "🇰🇼 Кувейт", ["+965 XXXX XXXX"]],
+  ["ma", "212", 2, 1, "🇲🇦 Марокко", ["+212 6XX-XXXXXX"]],
+  ["ng", "234", 2, 1, "🇳🇬 Нигерия", ["+234 80X XXX XXXX"]],
+  ["za", "27", 2, 1, "🇿🇦 ЮАР", ["+27 8X XXX XXXX"]],
+  ["ke", "254", 2, 1, "🇰🇪 Кения", ["+254 7XX XXX XXX"]],
+  ["id", "62", 2, 1, "🇮🇩 Индонезия", ["+62 812-XXXX-XXXX"]],
+  ["vn", "84", 2, 1, "🇻🇳 Вьетнам", ["+84 9X XXX XX XX"]],
+  ["ph", "63", 2, 1, "🇵🇭 Филиппины", ["+63 9XX XXX XXXX"]],
+  ["my", "60", 2, 1, "🇲🇾 Малайзия", ["+60 1X-XXX XXXX"]],
+  ["sg", "65", 1.5, 1.3, "🇸🇬 Сингапур", ["+65 9XXX XXXX"]],
+  ["hk", "852", 1.5, 1.3, "🇭🇰 Гонконг", ["+852 9XXX XXXX"]],
+  ["tw", "886", 2, 1, "🇹🇼 Тайвань", ["+886 9XX XXX XXX"]],
+  ["nz", "64", 2, 1, "🇳🇿 Новая Зеландия", ["+64 2X XXX XXXX"]],
+  ["pk", "92", 2, 1, "🇵🇰 Пакистан", ["+92 3XX XXXXXXX"]],
+  ["ir", "98", 2, 1, "🇮🇷 Иран", ["+98 912 XXX XXXX"]],
+  ["iq", "964", 2, 1, "🇮🇶 Ирак", ["+964 7XX XXX XXXX"]],
+  ["cy", "357", 1.5, 1.2, "🇨🇾 Кипр", ["+357 9X XXXXXX"]],
+  ["mt", "356", 1.5, 1.2, "🇲🇹 Мальта", ["+356 79XX XXXX"]],
+  ["is", "354", 1, 1.5, "🇮🇸 Исландия", ["+354 6XX XXXX"]],
+  ["li", "423", 0.8, 2, "🇱🇮 Лихтенштейн", ["+423 7XX XX XX"]],
+  ["sm", "378", 0.8, 2, "🇸🇲 Сан-Марино", ["+378 66 XX XX XX"]],
+  ["aa", "42", 2, 2, "🌌 Ответ на всё", ["+42 XXXX XXXX"]],
+  ["pi", "314", 1.5, 2, "🥧 Число Пи", ["+314 XXXX XXXX"]],
+  ["em", "911", 1.5, 2.5, "🚨 Экстренный", ["+911 XXXX XXXX"]],
+  ["nf", "404", 1.5, 2, "🛸 Не найден", ["+404 XXXX XXXX"]],
+  ["kn", "555", 1.5, 2, "🎬 Киношный", ["+555 XXXX XXXX"]],
+  ["bn", "101", 1.5, 2, "💻 Бинарный", ["+101 XXXX XXXX"]],
+  ["ml", "2000", 1.2, 2.5, "💿 Миллениум", ["+2000 XXXX XXXX"]],
+  ["ct", "1234", 1.2, 2.5, "🧮 Счёт", ["+1234 XXXX XXXX"]],
+  ["lk", "8888", 0.8, 3, "🀄 Удача", ["+8888 XXXX XXXX"]],
+  ["rk", "5000", 1, 2.5, "🚀 Ракета", ["+5000 XXXX XXXX"]],
+  ["hb", "1001", 1, 2.5, "🧞 1001 ночь", ["+1001 XXXX XXXX"]],
+  ["mx2", "2048", 1, 2.5, "🧩 2048", ["+2048 XXXX XXXX"]],
+  ["d4", "9999", 0.4, 4, "💎 Мега-бриллиант", ["+9999 XXXX XXXX"]],
+  ["z0", "0000", 0.3, 6, "🕳 Пустота", ["+0000 XXXX XXXX"]],
   ["j7", "777", 4, 1.5, "🎰 Джекпот", ["+777 XXXX XXXX"]], ["d9", "999", 4, 1.5, "💎 Бриллиант", ["+999 XXXX XXXX"]], ["d6", "666", 2.5, 2, "😈 Демон", ["+666 XXXX XXXX"]],
   ["s1", "123", 2, 2, "🔢 По порядку", ["+123 XXXX XXXX"]], ["hx", "1337", 2, 2, "👾 Хакер", ["+1337 XXXX XXXX"]], ["c1", "100", 1.5, 2.5, "💯 Сотня", ["+100 XXXX XXXX"]],
   ["k1", "1000", 1.5, 2.5, "🏆 Тысяча", ["+1000 XXXX XXXX"]], ["ny", "2026", 1.5, 3, "🎄 Новый год", ["+2026 XXXX XXXX"]], ["o1", "111", 1.5, 3, "🥇 Единицы", ["+111 XXXX XXXX"]],
