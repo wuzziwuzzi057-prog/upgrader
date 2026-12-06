@@ -893,7 +893,7 @@ $("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * 
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const START_GIFT = "5170233102089322756";   // стартовый подарок: Teddy Bear
 const okAvImg = u => typeof u === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(u) && u.length < 40000;
-const okNum = n => typeof n === "string" && /^\+\d{1,4} \d{4} \d{4}$/.test(n);
+const okNum = n => typeof n === "string" && /^\+\d[\d ()\-]{6,22}$/.test(n);
 const avHtml = (img, av) => okAvImg(img) ? `<img class="avimg" src="${img}" alt="">` : esc(av || "🙂");
 const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "" });
 let pickT = null;   // выбранная вручную цель (mult = 0)
@@ -1480,7 +1480,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796596089", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796596388", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1713,59 +1713,100 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
 // ================= АНОНИМНЫЕ НОМЕРА (+888 и другие) =================
 // Номер = префикс + 8 цифр. Редкость считается по узору цифр, префикс даёт множитель цены.
 // Каждый номер уникален: он закрепляется за игроком в базе (numbers/{цифры}).
-// [префикс, вес шанса, множитель цены, подпись]
+// [id, код страны, вес шанса, множитель цены, подпись, шаблоны (X — случайная цифра)]
+// Форматы как у настоящих мобильных номеров этих стран.
 const NUM_PRE = [
-  ["888", 20, 1, "✈️ Telegram"],
-  ["1", 3, 1, "🇺🇸 США"], ["7", 3, 1, "🇷🇺 Россия"], ["44", 3, 1, "🇬🇧 Британия"], ["49", 3, 1, "🇩🇪 Германия"], ["33", 3, 1, "🇫🇷 Франция"],
-  ["39", 3, 1, "🇮🇹 Италия"], ["34", 3, 1, "🇪🇸 Испания"], ["380", 3, 1, "🇺🇦 Украина"], ["972", 3, 1, "🇮🇱 Израиль"], ["971", 3, 1.2, "🇦🇪 ОАЭ"],
-  ["90", 3, 1, "🇹🇷 Турция"], ["81", 3, 1, "🇯🇵 Япония"], ["82", 3, 1, "🇰🇷 Корея"], ["86", 3, 1, "🇨🇳 Китай"], ["91", 3, 1, "🇮🇳 Индия"],
-  ["55", 3, 1, "🇧🇷 Бразилия"], ["52", 3, 1, "🇲🇽 Мексика"], ["61", 3, 1, "🇦🇺 Австралия"], ["48", 3, 1, "🇵🇱 Польша"], ["31", 3, 1, "🇳🇱 Нидерланды"],
-  ["41", 2, 1.2, "🇨🇭 Швейцария"], ["46", 3, 1, "🇸🇪 Швеция"], ["375", 3, 1, "🇧🇾 Беларусь"], ["998", 3, 1, "🇺🇿 Узбекистан"], ["995", 3, 1, "🇬🇪 Грузия"],
-  ["374", 3, 1, "🇦🇲 Армения"], ["994", 3, 1, "🇦🇿 Азербайджан"], ["77", 3, 1, "🇰🇿 Казахстан"], ["20", 3, 1, "🇪🇬 Египет"], ["66", 3, 1, "🇹🇭 Таиланд"],
-  ["377", 1, 2, "🇲🇨 Монако"],
-  ["777", 4, 1.5, "🎰 Джекпот"], ["999", 4, 1.5, "💎 Бриллиант"], ["666", 2.5, 2, "😈 Демон"], ["123", 2, 2, "🔢 По порядку"], ["1337", 2, 2, "👾 Хакер"],
-  ["100", 1.5, 2.5, "💯 Сотня"], ["1000", 1.5, 2.5, "🏆 Тысяча"], ["2026", 1.5, 3, "🎄 Новый год"], ["111", 1.5, 3, "🥇 Единицы"],
-  ["007", 0.7, 4, "🕶 Агент"], ["000", 0.5, 5, "👻 Призрак"]
+  ["tg", "888", 20, 1, "✈️ Telegram", ["+888 0XXX XXXX"]],
+  ["ts", "888", 0.6, 10, "✈️ Telegram · короткий", ["+888 8 XXX"]],
+  ["us", "1", 3, 1, "🇺🇸 США", ["+1 (212) XXX-XXXX", "+1 (310) XXX-XXXX", "+1 (305) XXX-XXXX", "+1 (415) XXX-XXXX", "+1 (646) XXX-XXXX", "+1 (702) XXX-XXXX"]],
+  ["ru", "7", 3, 1, "🇷🇺 Россия", ["+7 9XX XXX-XX-XX"]],
+  ["kz", "7", 3, 1, "🇰🇿 Казахстан", ["+7 70X XXX-XX-XX", "+7 747 XXX-XX-XX", "+7 777 XXX-XX-XX"]],
+  ["gb", "44", 3, 1, "🇬🇧 Британия", ["+44 7XXX XXXXXX"]],
+  ["de", "49", 3, 1, "🇩🇪 Германия", ["+49 151 XXXXXXXX", "+49 160 XXXXXXX", "+49 176 XXXXXXXX"]],
+  ["fr", "33", 3, 1, "🇫🇷 Франция", ["+33 6 XX XX XX XX", "+33 7 XX XX XX XX"]],
+  ["it", "39", 3, 1, "🇮🇹 Италия", ["+39 3XX XXX XXXX"]],
+  ["es", "34", 3, 1, "🇪🇸 Испания", ["+34 6XX XX XX XX"]],
+  ["ua", "380", 3, 1, "🇺🇦 Украина", ["+380 50 XXX XX XX", "+380 67 XXX XX XX", "+380 93 XXX XX XX", "+380 97 XXX XX XX"]],
+  ["il", "972", 3, 1, "🇮🇱 Израиль", ["+972 50-XXX-XXXX", "+972 52-XXX-XXXX", "+972 54-XXX-XXXX", "+972 58-XXX-XXXX"]],
+  ["ae", "971", 3, 1.2, "🇦🇪 ОАЭ", ["+971 50 XXX XXXX", "+971 55 XXX XXXX"]],
+  ["tr", "90", 3, 1, "🇹🇷 Турция", ["+90 5XX XXX XX XX"]],
+  ["jp", "81", 3, 1, "🇯🇵 Япония", ["+81 90-XXXX-XXXX", "+81 80-XXXX-XXXX"]],
+  ["kr", "82", 3, 1, "🇰🇷 Корея", ["+82 10-XXXX-XXXX"]],
+  ["cn", "86", 3, 1, "🇨🇳 Китай", ["+86 13X XXXX XXXX", "+86 18X XXXX XXXX"]],
+  ["in", "91", 3, 1, "🇮🇳 Индия", ["+91 9XXXX XXXXX", "+91 8XXXX XXXXX"]],
+  ["br", "55", 3, 1, "🇧🇷 Бразилия", ["+55 11 9XXXX-XXXX", "+55 21 9XXXX-XXXX"]],
+  ["mx", "52", 3, 1, "🇲🇽 Мексика", ["+52 55 XXXX XXXX"]],
+  ["au", "61", 3, 1, "🇦🇺 Австралия", ["+61 4XX XXX XXX"]],
+  ["pl", "48", 3, 1, "🇵🇱 Польша", ["+48 5XX XXX XXX"]],
+  ["nl", "31", 3, 1, "🇳🇱 Нидерланды", ["+31 6 XXXXXXXX"]],
+  ["ch", "41", 2, 1.2, "🇨🇭 Швейцария", ["+41 7X XXX XX XX"]],
+  ["se", "46", 3, 1, "🇸🇪 Швеция", ["+46 7X XXX XX XX"]],
+  ["by", "375", 3, 1, "🇧🇾 Беларусь", ["+375 29 XXX-XX-XX", "+375 44 XXX-XX-XX"]],
+  ["uz", "998", 3, 1, "🇺🇿 Узбекистан", ["+998 9X XXX XX XX"]],
+  ["ge", "995", 3, 1, "🇬🇪 Грузия", ["+995 5XX XX XX XX"]],
+  ["am", "374", 3, 1, "🇦🇲 Армения", ["+374 9X XXXXXX"]],
+  ["az", "994", 3, 1, "🇦🇿 Азербайджан", ["+994 5X XXX XX XX"]],
+  ["eg", "20", 3, 1, "🇪🇬 Египет", ["+20 1X XXXX XXXX"]],
+  ["th", "66", 3, 1, "🇹🇭 Таиланд", ["+66 8X XXX XXXX"]],
+  ["mc", "377", 1, 2, "🇲🇨 Монако", ["+377 6 XX XX XX XX"]],
+  ["j7", "777", 4, 1.5, "🎰 Джекпот", ["+777 XXXX XXXX"]], ["d9", "999", 4, 1.5, "💎 Бриллиант", ["+999 XXXX XXXX"]], ["d6", "666", 2.5, 2, "😈 Демон", ["+666 XXXX XXXX"]],
+  ["s1", "123", 2, 2, "🔢 По порядку", ["+123 XXXX XXXX"]], ["hx", "1337", 2, 2, "👾 Хакер", ["+1337 XXXX XXXX"]], ["c1", "100", 1.5, 2.5, "💯 Сотня", ["+100 XXXX XXXX"]],
+  ["k1", "1000", 1.5, 2.5, "🏆 Тысяча", ["+1000 XXXX XXXX"]], ["ny", "2026", 1.5, 3, "🎄 Новый год", ["+2026 XXXX XXXX"]], ["o1", "111", 1.5, 3, "🥇 Единицы", ["+111 XXXX XXXX"]],
+  ["a7", "007", 0.7, 4, "🕶 Агент", ["+007 XXXX XXXX"]], ["g0", "000", 0.5, 5, "👻 Призрак", ["+000 XXXX XXXX"]]
 ];
 const NUM_TIER = [["Обычный", 84.2, 20], ["Редкий", 12, 120], ["Эпический", 3, 700], ["Легенда", 0.8, 5000]];
 const NUM_COST = 150;
 const NUM_OLD = ["888", "777", "999", "666", "111", "000"];
 const numDigits = n => String(n).replace(/\D/g, "");
-const numPreStr = n => String(n).slice(1, String(n).indexOf(" "));
-const numKey = n => { const p = numPreStr(n), d = numDigits(n).slice(-8); return NUM_OLD.includes(p) ? p + d : p + "_" + d; };
+const NUM_RX = NUM_PRE.flatMap(e => e[5].map(t => [e, new RegExp("^" + t.replace(/[+()]/g, "\\$&").replace(/X/g, "(\\d)") + "$")]));
+// разбор номера: страна + «свободные» цифры (по ним считается редкость)
+function numInfo(n) {
+  n = String(n);
+  for (const [e, rx] of NUM_RX) { const m = n.match(rx); if (m) { const free = m.slice(1).join("");
+    const fun = /^\+\d{1,4} XXXX XXXX$/.test(e[5][0]) ? (NUM_OLD.includes(e[1]) ? e[1] + free : e[1] + "_" + free) : e[0] + "_" + numDigits(n);
+    return { e, free, key: fun }; } }
+  const code = n.slice(1, n.indexOf(" ")), d8 = numDigits(n).slice(-8);   // старый формат «+374 1234 5678»
+  const e = NUM_PRE.find(x => x[1] === code) || ["xx", code, 0, 1, "📞 Номер", []];
+  return { e, free: d8, key: NUM_OLD.includes(code) ? code + d8 : code + "_" + d8 };
+}
+const numKey = n => numInfo(n).key;
 function numTier(n) {
-  const d = numDigits(n).slice(-8); if (d.length !== 8) return 0; const a = d.slice(0, 4), b = d.slice(4);
-  if (/^(\d)\1{7}$/.test(d)) return 3;
-  const seq = s => [...s].every((c, i) => i === 0 || +c === (+s[i - 1] + 1) % 10) || [...s].every((c, i) => i === 0 || +c === (+s[i - 1] + 9) % 10);
-  if ((/^(\d)\1{3}$/.test(a) && /^(\d)\1{3}$/.test(b)) || seq(d) || /^(\d\d)\1{3}$/.test(d)) return 2;
-  if (a === b || /^(\d)\1{3}$/.test(a) || /^(\d)\1{3}$/.test(b) || a === [...b].reverse().join("")) return 1;
+  const f = numInfo(n).free, k = f.length; if (k < 3) return 0;
+  if (/^(\d)\1+$/.test(f)) return 3;
+  const h = Math.floor(k / 2), A = f.slice(0, h), B = f.slice(h);
+  const seq = [...f].every((c, i) => i === 0 || +c === (+f[i - 1] + 1) % 10) || [...f].every((c, i) => i === 0 || +c === (+f[i - 1] + 9) % 10);
+  if ((/^(\d)\1*$/.test(A) && /^(\d)\1*$/.test(B)) || seq || (k % 2 === 0 && /^(\d\d)\1+$/.test(f))) return 2;
+  if ((k % 2 === 0 && A === B) || (k > 4 && /(\d)\1{3}$/.test(f)) || f === [...f].reverse().join("")) return 1;
   return 0;
 }
-const numPre = n => NUM_PRE.find(p => p[0] === numPreStr(n)) || [numPreStr(n), 0, 1, "📞 Номер"];
+const numPre = n => { const e = numInfo(n).e; return [e[1], e[2], e[3], e[4]]; };
 const numValue = n => Math.round(NUM_TIER[numTier(n)][2] * numPre(n)[2]);
 const numChip = n => { const t = numTier(n); return `<span class="nmc t${t}">${NUM_TIER[t][0]}</span>`; };
 const numSub = n => esc(numPre(n)[3]) + (numPre(n)[2] > 1 ? ` <span class="nmx">×${numPre(n)[2]}</span>` : "") + " · анонимный номер";
+const numPreStr = n => numInfo(n).e[0];
 function rollNumber() {
   const w = (L, i) => { let r = Math.random() * L.reduce((a, x) => a + x[i], 0); for (const x of L) { r -= x[i]; if (r < 0) return x; } return L[0]; };
-  const pre = w(NUM_PRE, 1)[0], tier = NUM_TIER.indexOf(w(NUM_TIER, 1)), D = () => String(Math.floor(Math.random() * 10));
-  const rnd4 = () => D() + D() + D() + D(), rep4 = c => c.repeat(4);
-  let d;
-  if (tier === 3) d = D().repeat(8);
-  else if (tier === 2) { const k = Math.floor(Math.random() * 3);
-    if (k === 0) { const x = D(); let y = D(); while (y === x) y = D(); d = rep4(x) + rep4(y); }
-    else if (k === 1) { const st = +D(), up = Math.random() < .5; d = Array.from({ length: 8 }, (_, i) => (st + (up ? i : 10 - i)) % 10).join(""); }
-    else { const x = D() + D(); d = x.repeat(4); } }
-  else if (tier === 1) { const k = Math.floor(Math.random() * 3), r = rnd4();
-    d = k === 0 ? r + r : k === 1 ? (Math.random() < .5 ? rep4(D()) + r : r + rep4(D())) : r + [...r].reverse().join(""); }
-  else d = rnd4() + rnd4();
-  return "+" + pre + " " + d.slice(0, 4) + " " + d.slice(4);
+  const e = w(NUM_PRE, 2), tpl = e[5][Math.floor(Math.random() * e[5].length)], k = (tpl.match(/X/g) || []).length;
+  const tier = NUM_TIER.indexOf(w(NUM_TIER, 1)), D = () => String(Math.floor(Math.random() * 10)), R = m => Array.from({ length: m }, D).join("");
+  const h = Math.floor(k / 2); let f;
+  if (tier === 3) f = D().repeat(k);
+  else if (tier === 2) { const o = Math.floor(Math.random() * 3);
+    if (o === 1) { const st = +D(), up = Math.random() < .5; f = Array.from({ length: k }, (_, i) => (st + (up ? i : 10 * k - i)) % 10).join(""); }
+    else if (o === 2 && k % 2 === 0) f = (D() + D()).repeat(k / 2);
+    else { const x = D(); let y = D(); while (y === x) y = D(); f = x.repeat(h) + y.repeat(k - h); } }
+  else if (tier === 1) { const o = Math.floor(Math.random() * 3);
+    if (o === 0 && k % 2 === 0) { const r = R(h); f = r + r; }
+    else if (o === 1) { const r = R(Math.ceil(k / 2)); f = r + [...r.slice(0, Math.floor(k / 2))].reverse().join(""); }
+    else f = k > 4 ? R(k - 4) + D().repeat(4) : (() => { const r = R(Math.ceil(k / 2)); return r + [...r.slice(0, Math.floor(k / 2))].reverse().join(""); })(); }
+  else f = R(k);
+  let i = 0; return tpl.replace(/X/g, () => f[i++]);
 }
 let nmRolling = false, nmLast = "";
 function openNums() { $("profile").classList.remove("show"); $("nums").classList.add("show"); drawNums(); haptic("tap"); }
 function drawNums() {
   if (!$("nums").classList.contains("show")) return;
   S.nums = (Array.isArray(S.nums) ? S.nums : []).filter(okNum);
-  const L = S.nums.slice().sort((a, b) => numValue(b) - numValue(a)), shown = nmLast || S.num || "+••• •••• ••••";
+  const L = S.nums.slice().sort((a, b) => numValue(b) - numValue(a)), shown = nmLast || S.num || "+••• ••• ••• ••••";
   const got = new Set(S.nums.map(numPreStr));
   $("nmBody").innerHTML = `<div class="nm-slot${nmLast ? " t" + numTier(nmLast) : ""}" id="nmSlot"><div class="lab" id="nmLab">${nmLast ? numSub(nmLast) : "АНОНИМНЫЙ НОМЕР"}</div><div class="big" id="nmBig">${[...shown].map(c => `<i>${esc(c)}</i>`).join("")}</div><div id="nmRes">${nmLast ? numChip(nmLast) + ` <span class="tgmut">· цена ⭐ ${fmt(numValue(nmLast))}</span>` : `<span class="tgmut">${NUM_PRE.length} вариантов: страны, Telegram, счастливые номера</span>`}</div></div>
     <button class="go" id="nmRoll" style="height:50px;font-size:16px" ${nmRolling || (+S.stars || 0) < NUM_COST ? "disabled" : ""}>🎲 Крутить · ${NUM_COST} ⭐</button>
@@ -1773,7 +1814,7 @@ function drawNums() {
     <h4 class="pfh">Мои номера (${L.length})</h4>` +
     (L.map(n => `<div class="nm-row"><div class="n">${esc(n)} ${numChip(n)}<small>${esc(numPre(n)[3])} · ⭐ ${fmt(numValue(n))}</small></div><button data-nshow="${esc(n)}" class="${S.num === n ? "on" : ""}">${S.num === n ? "✓ В профиле" : "В профиль"}</button><button data-nsell="${esc(n)}">Продать</button></div>`).join("") || '<p class="ainfo">Пока нет номеров — крути рулетку!</p>') +
     (S.num ? '<button class="ag-cancel" id="nmHide" style="margin-top:6px">Скрыть номер из профиля</button>' : "") +
-    `<h4 class="pfh">Коллекция вариантов (${got.size}/${NUM_PRE.length})</h4><div class="nm-col">${NUM_PRE.map(p => `<span class="${got.has(p[0]) ? "on" : ""}" title="${esc(p[3])}">${esc(p[3].split(" ")[0])}<b>+${p[0]}</b>${p[2] > 1 ? `<i>×${p[2]}</i>` : ""}</span>`).join("")}</div>`;
+    `<h4 class="pfh">Коллекция вариантов (${got.size}/${NUM_PRE.length})</h4><div class="nm-col">${NUM_PRE.map(p => `<span class="${got.has(p[0]) ? "on" : ""}" title="${esc(p[4])}">${esc(p[4].split(" ")[0])}<b>+${p[1]}</b>${p[3] > 1 ? `<i>×${p[3]}</i>` : ""}</span>`).join("")}</div>`;
 }
 async function claimNum(n) {
   if (!NET.ready || !NET.db) return true;
@@ -1795,7 +1836,7 @@ async function doRollNum(where) {
   await new Promise(done => { const iv = setInterval(() => {
     const p = (Date.now() - t0) / dur, locked = Math.floor(p * digitIdx.length);
     digitIdx.forEach((ci, j) => { if (j < locked) { if (!cells[ci].dataset.l) { cells[ci].dataset.l = 1; cells[ci].textContent = chars[ci]; cells[ci].className = "lock"; haptic("tick"); } }
-      else cells[ci].textContent = ci < pl ? (NUM_PRE[Math.floor(Math.random() * NUM_PRE.length)][0] + "000")[ci - 1] : Math.floor(Math.random() * 10); });
+      else cells[ci].textContent = Math.floor(Math.random() * 10); });
     if (p >= 1) { clearInterval(iv); done(); } }, 45); });
   S.nums = (Array.isArray(S.nums) ? S.nums : []).concat(n);
   const better = !okNum(S.num) || numValue(n) >= numValue(S.num); if (better) S.num = n;
@@ -1813,7 +1854,7 @@ function numRowHtml(p, own) {
   return `<div class="tgrow nm-prow${has ? " t" + numTier(p.num) : ""}" id="${own ? "pfNumRow" : ""}"><div style="flex:1;min-width:0"><b class="nm-show" id="${own ? "pfNumBig" : ""}">${has ? esc(p.num) + " " + numChip(p.num) : "📞 Нет номера"}</b><small id="${own ? "pfNumSub" : ""}">${has ? numSub(p.num) : "Крути и выбей номер — " + NUM_PRE.length + " вариантов"}</small></div>
     ${own ? `<div class="nm-pb"><button class="nm-spin" id="pfSpin" ${(+S.stars || 0) < NUM_COST ? "disabled" : ""}>🎲 ${NUM_COST}⭐</button><button class="tglink" id="pfNum">Все${(S.nums || []).length ? " (" + S.nums.length + ")" : ""}</button></div>` : ""}</div>`;
 }
-window.__num = { rollNumber, numTier, okNum, numKey, NUM_PRE, get S() { return S; } };
+window.__num = { rollNumber, numTier, okNum, numKey, numInfo, NUM_PRE, get S() { return S; } };
 $("nmX").addEventListener("click", () => { if (!nmRolling) $("nums").classList.remove("show"); });
 $("nums").addEventListener("click", e => {
   if (e.target === $("nums")) { if (!nmRolling) $("nums").classList.remove("show"); return; }
