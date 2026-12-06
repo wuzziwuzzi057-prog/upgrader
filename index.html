@@ -132,6 +132,14 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .fastsw i{position:relative;width:34px;height:20px;border-radius:99px;background:var(--s3,#2a2f3a);transition:background .2s}
 .fastsw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
 .fastsw.on{color:var(--tx);border-color:var(--ac)}.fastsw.on i{background:var(--ac)}.fastsw.on i::after{transform:translateX(14px)}
+.pickbtn{display:block;width:100%;height:44px;margin:10px 0 12px;border-radius:14px;background:var(--s1);border:1px dashed var(--line);color:var(--tx);font:700 14px Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 12px}
+.pickbtn:disabled{opacity:.45}.pickbtn.on{border-style:solid;border-color:var(--ac);color:var(--ac)}.pickbtn b{color:var(--tx)}
+.tp-from{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tp-from img{width:38px;height:38px;object-fit:contain}.tp-from b{color:var(--tx)}
+.tp-sort{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.tp-sort button{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font:700 12.5px Inter,sans-serif}.tp-sort button.on{color:var(--tx);border-color:var(--ac)}
+.agift .tch{display:block;font-style:normal;font-weight:800;font-size:11.5px;margin-top:2px;color:#ffd166}
+.apickb.cur .agift{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.6s ease-in-out infinite}
 @keyframes shine{0%,40%{left:-60%}100%{left:130%}}
 .go:active{transform:scale(.98)}
@@ -247,6 +255,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .stat b{display:block;font:800 16px Unbounded,Inter,sans-serif;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
   <div class="chips" id="chips"></div>
+  <button type="button" class="pickbtn" id="pickBtn" disabled>🎯 Выбрать цель самому</button>
   <button class="go" id="go" disabled>АПГРЕЙД</button>
   <button type="button" class="fastsw" id="fastSw" aria-pressed="false"><i></i><span>⚡ Быстрый спин</span></button>
   <div class="trade"><button class="tbtn" id="sellBtn" disabled>Продать</button><button class="tbtn shopb" id="shopBtn">🛒 Магазин</button></div>
@@ -286,6 +295,13 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 <div class="adm" id="profile" role="dialog" aria-modal="true" aria-label="Профиль"><div class="sheet">
   <div class="sh-h"><h3>Профиль</h3><button class="x" id="pfX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="pfBody"></div>
+</div></div>
+<div class="adm" id="tpick" role="dialog" aria-modal="true" aria-label="Выбор цели"><div class="sheet">
+  <div class="sh-h"><h3>🎯 Выбери цель</h3><button class="x" id="tpX" aria-label="Закрыть">×</button></div>
+  <div class="tp-from" id="tpFrom"></div>
+  <input class="asearch" id="tpQ" placeholder="Поиск подарка" autocomplete="off">
+  <div class="tp-sort" id="tpSort"><button data-s="up" class="on">Дешевле → дороже</button><button data-s="down">Дороже → дешевле</button></div>
+  <div class="abody"><div class="agrid" id="tpGrid"></div></div>
 </div></div>
 <div class="adm" id="shop" role="dialog" aria-modal="true" aria-label="Магазин"><div class="sheet">
   <div class="sh-h"><h3>Магазин<span>·</span><b class="num" id="shopBal" style="font:inherit;color:var(--ac)">⭐ 0</b></h3><button class="x" id="shopX" aria-label="Закрыть">×</button></div>
@@ -504,12 +520,14 @@ $("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * 
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const START_GIFT = "5170233102089322756";   // стартовый подарок: Teddy Bear
 const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [] });
+let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
 const itemOf = i => CAT[BY_KEY[S.inv[i]]];
 // цель: самый дешёвый подарок не ниже нужной цены; среди подарков с одинаковой ценой выбирается один (меняется после каждого апгрейда)
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const targetFor = m => {
+  if (m === 0) { if (sel < 0 || !pickT || !(pickT in BY_KEY)) return null; const me = itemOf(sel), t = CAT[BY_KEY[pickT]]; return t.k !== me.k && t.v > me.v ? t : null; }
   if (sel < 0) return null; const me = itemOf(sel), want = me.v * m;
   const first = CAT.find(x => x.v >= want && x.k !== me.k); if (!first) return null;
   const same = CAT.filter(x => x.v === first.v && x.k !== me.k);
@@ -543,9 +561,12 @@ function animatePct(to) {
   shownPct = to; requestAnimationFrame(step);
 }
 function render() {
+  if (mult === 0 && sel >= 0 && !targetFor(0)) { pickT = null; mult = targetFor(2) ? 2 : (MULTS.slice().reverse().find(x => targetFor(x)) || 2); }
   const t = targetFor(mult), ch = chanceFor(mult);
   slot($("from"), "from", sel >= 0 ? itemOf(sel) : null, "ТВОЙ", "Выбери подарок<br>из инвентаря");
-  slot($("to"), "to", t, "ЦЕЛЬ x" + mult, sel >= 0 && !t ? "Нет подарка<br>такой цены" : "Цель");
+  slot($("to"), "to", t, mult === 0 ? "🎯 ВЫБРАНО" : "ЦЕЛЬ x" + mult, sel >= 0 && !t ? "Нет подарка<br>такой цены" : "Цель");
+  $("pickBtn").disabled = spinning || sel < 0; $("pickBtn").classList.toggle("on", mult === 0 && !!t);
+  $("pickBtn").innerHTML = mult === 0 && t ? `🎯 Цель: <b>${esc(t.n)}</b> · сменить` : "🎯 Выбрать цель самому";
   if (!spinning) { $("hub").className = "hub"; $("hubSub").textContent = "ШАНС"; animatePct(ch); }
   const L = 2 * Math.PI * 80; $("arc").style.strokeDasharray = (L * ch) + " " + L;
   $("chips").innerHTML = MULTS.map(m => { const c = chanceFor(m), ok = sel < 0 || targetFor(m);
@@ -635,6 +656,26 @@ let FAST = false; try { FAST = localStorage.getItem("upg_fast") === "1"; } catch
 const drawFast = () => { $("fastSw").classList.toggle("on", FAST); $("fastSw").setAttribute("aria-pressed", FAST ? "true" : "false"); };
 $("fastSw").addEventListener("click", () => { if (spinning) return; FAST = !FAST; try { localStorage.setItem("upg_fast", FAST ? "1" : "0"); } catch (e) {} drawFast(); haptic("tick"); toast(FAST ? "⚡ Быстрый спин включён" : "Обычный спин"); });
 drawFast();
+// ---- ручной выбор цели ----
+let tpQ = "", tpS = "up";
+function drawPick() {
+  if (sel < 0) return; const me = itemOf(sel);
+  $("tpFrom").innerHTML = `<img src="${me.img}" alt=""><div>Апгрейдишь: <b>${esc(me.n)}</b> · ⭐ ${fmt(me.v)}<br>Чем дороже цель — тем меньше шанс</div>`;
+  let list = CAT.filter(x => x.v > me.v && x.k !== me.k && (!tpQ || x.n.toLowerCase().includes(tpQ)));
+  if (tpS === "down") list = list.slice().reverse();
+  $("tpGrid").innerHTML = list.map(it => { const c = Math.min(MAXCH, me.v / it.v * EDGE);
+    return `<button data-k="${it.k}" class="apickb${mult === 0 && pickT === it.k ? " cur" : ""}"><div class="agift" style="--c:${it.c}"><img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b><em class="num">⭐ ${fmt(it.v)}</em><i class="tch">шанс ${pctText(c)}</i></div></button>`; }).join("")
+    || `<p class="ainfo">${tpQ ? "Ничего не найдено" : "Это самый дорогой подарок — дороже целей нет"}</p>`;
+}
+const openPick = () => { if (spinning || sel < 0) { if (sel < 0) toast("Сначала выбери подарок из инвентаря"); return; } tpQ = ""; $("tpQ").value = ""; drawPick(); $("tpick").classList.add("show"); haptic("tap"); };
+$("pickBtn").addEventListener("click", openPick);
+$("to").addEventListener("click", openPick);
+$("tpX").addEventListener("click", () => $("tpick").classList.remove("show"));
+$("tpick").addEventListener("click", e => { if (e.target === $("tpick")) $("tpick").classList.remove("show"); });
+$("tpQ").addEventListener("input", () => { tpQ = $("tpQ").value.trim().toLowerCase(); drawPick(); });
+$("tpSort").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; tpS = b.dataset.s; [...$("tpSort").children].forEach(x => x.classList.toggle("on", x === b)); drawPick(); });
+$("tpGrid").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return;
+  pickT = b.dataset.k; mult = 0; $("tpick").classList.remove("show"); haptic("success"); clearFx(); render(); popSlots(); toast("🎯 Цель: " + CAT[BY_KEY[pickT]].n + " · шанс " + pctText(chanceFor(0)), "w"); });
 $("go").addEventListener("click", () => {
   const t = targetFor(mult); if (!t || spinning || sel < 0) return;
   const ch = chanceFor(mult), r0 = Math.random(), roll = ADM.force === "win" ? r0 * ch : ADM.force === "lose" ? ch + r0 * (1 - ch) * 0.999 : r0, win = roll < ch, from = itemOf(sel), fromIdx = sel;
@@ -926,7 +967,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796568510", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796568789", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
