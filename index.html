@@ -327,6 +327,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .ph-av .avimg{position:relative;z-index:0}
 .ttl{display:inline-flex;align-items:center;height:18px;padding:0 7px;margin-left:5px;border-radius:99px;background:color-mix(in srgb,var(--tc) 18%,transparent);border:1px solid color-mix(in srgb,var(--tc) 60%,transparent);color:var(--tc);font:800 10.5px/1 Inter,sans-serif;letter-spacing:.3px;vertical-align:middle;white-space:nowrap}
 .ph-title{position:relative;margin-top:6px}.ph-title .ttl{height:24px;font-size:12.5px;padding:0 12px;margin:0;background:color-mix(in srgb,var(--tc) 22%,rgba(0,0,0,.35));box-shadow:0 0 14px color-mix(in srgb,var(--tc) 35%,transparent)}
+.trow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:var(--s2);border:1px solid var(--line);margin-bottom:6px}.trow .pav{width:38px;height:38px;flex:none}.trow .tm{flex:1;min-width:0}.trow b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trow small{display:block;color:var(--mut);font-size:12px}.trow .ttl{margin-left:0}
 .ttled{padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}.ttled .asearch{margin:0 0 8px}
 .ttlq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ttlq button{height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 12.5px Inter,sans-serif}
 .ttlc{display:flex;gap:8px;margin-bottom:8px}.ttlc button{width:28px;height:28px;border-radius:50%;border:2px solid transparent}.ttlc button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ac)}
@@ -570,7 +571,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .sh-h h3{margin:0;font:900 18px Unbounded,Inter,sans-serif}.sh-h h3 span{color:var(--ac)}
 .x{width:40px;height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:20px;line-height:1;color:var(--mut)}
-.atabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.atabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .atabs button{height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:12.5px;color:var(--mut);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atabs button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .abody{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:200px;flex:1}
@@ -638,7 +639,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
     <div class="err" id="pinErr"></div>
   </div>
   <div id="admMain" hidden>
-    <div class="atabs" id="atabs"><button data-t="players" class="on">Игроки</button><button data-t="give">Себе</button><button data-t="inv">Мой инв.</button><button data-t="promo">Промо</button><button data-t="set">Настройки</button></div>
+    <div class="atabs" id="atabs"><button data-t="players" class="on">Игроки</button><button data-t="give">Себе</button><button data-t="inv">Мой инв.</button><button data-t="titles">Титулы</button><button data-t="promo">Промо</button><button data-t="set">Настройки</button></div>
   </div>
   <div class="abody" id="abody" hidden></div>
 </div></div>
@@ -1357,7 +1358,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796591016", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796591143", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1835,6 +1836,29 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   // ---- Промокоды ----
   let pDraft = { code: "", stars: "", gifts: [], label: "", max: "100", exp: "0" }, pList = null;
   const genCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = ""; for (let i = 0; i < 8; i++) c += A[Math.floor(Math.random() * A.length)]; return c; };
+  // ---- Вкладка «Титулы»: выбери титул и выдай любому игроку в один тап ----
+  let tDraft = { t: "VIP", c: TCOLORS[0] }, tQ = "";
+  function drawTitles() {
+    if (!AN.ready || !AN.admin) { body.innerHTML = '<p class="ainfo">Титулы работают только с базой (нужны права админа).</p>'; return; }
+    const list = Object.entries(players || {}).map(([uid, p]) => ({ uid, ...p })).filter(p => p.agram || p.name)
+      .filter(p => !tQ || String(p.agram || p.name || "").toLowerCase().includes(tQ)).sort((a, b) => (titleOf(b.uid) ? 1 : 0) - (titleOf(a.uid) ? 1 : 0) || String(a.agram || a.name).localeCompare(String(b.agram || b.name)));
+    body.innerHTML = `<div class="ttled"><label class="mv-l" style="margin-top:0">Титул</label><input class="asearch" id="ttT" maxlength="24" placeholder="Текст титула" value="${esc(tDraft.t)}">
+        <div class="ttlq">${["VIP", "Модератор", "Тестер", "Легенда", "Друг", "Спонсор", "Стример", "Хелпер"].map(x => `<button data-tq="${x}">${x}</button>`).join("")}</div>
+        <div class="ttlc" id="ttC">${TCOLORS.map(c => `<button data-tc="${c}" style="background:${c}" class="${tDraft.c === c ? "on" : ""}"></button>`).join("")}</div>
+        <div class="ttlp" id="ttPrev"></div></div>
+      <input class="asearch" id="ttQ" placeholder="Поиск игрока" value="${esc(tQ)}" autocomplete="off">
+      <div id="ttList">${list.map(p => { const t = titleOf(p.uid);
+        return `<div class="trow"><span class="pav">${okAvImg(p.avImg) ? avHtml(p.avImg) : esc(p.av || "🙂")}</span><div class="tm"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name)}</b><small>${t ? titleHtml(t) : "без титула"}</small></div>${t ? `<button class="abtn red" data-tdel="${esc(p.uid)}">✕</button>` : ""}<button class="abtn" data-tgive="${esc(p.uid)}">Выдать</button></div>`; }).join("") || '<p class="ainfo">Игроков не найдено</p>'}</div>`;
+    const prev = () => { tDraft.t = $("ttT").value.trim().slice(0, 24); $("ttPrev").innerHTML = tDraft.t ? "Выдаётся: " + titleHtml(tDraft) : "Напиши или выбери титул"; };
+    $("ttT").addEventListener("input", prev); prev();
+    body.querySelector(".ttlq").addEventListener("click", e => { const b = e.target.closest("[data-tq]"); if (b) { $("ttT").value = b.dataset.tq; prev(); } });
+    $("ttC").addEventListener("click", e => { const b = e.target.closest("[data-tc]"); if (!b) return; tDraft.c = b.dataset.tc; [...$("ttC").children].forEach(x => x.classList.toggle("on", x === b)); prev(); });
+    $("ttQ").addEventListener("input", () => { tQ = $("ttQ").value.trim().toLowerCase(); const pos = $("ttQ").selectionStart; drawTitles(); const n = $("ttQ"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
+    $("ttList").addEventListener("click", e => { const g = e.target.closest("[data-tgive]"), d = e.target.closest("[data-tdel]");
+      if (g) { prev(); if (!tDraft.t) { toast("Напиши титул", "l"); return; } const uid = g.dataset.tgive, val = { t: tDraft.t, c: tDraft.c };
+        AN.db.ref("config/titles/" + uid).set(val).then(() => { TITLES[uid] = val; toast("🏷 «" + val.t + "» выдан", "w"); haptic("success"); drawTitles(); }).catch(er => toast("Ошибка: " + er.message, "l")); }
+      if (d) AN.db.ref("config/titles/" + d.dataset.tdel).remove().then(() => { delete TITLES[d.dataset.tdel]; toast("Титул убран"); drawTitles(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+  }
   function drawPromo() {
     if (!AN.ready || !AN.admin) { body.innerHTML = '<p class="ainfo">Промокоды работают только с базой (нужны права админа).</p>'; return; }
     const g0 = pDraft.gifts.length ? giftOf(pDraft.gifts[0]) : null;
@@ -1874,6 +1898,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   function draw() {
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "promo") { drawPromo(); return; }
+    if (tab === "titles") { drawTitles(); return; }
     if (tab === "give") {
       body.innerHTML = "";
       giftPicker(it => { S.inv.push(...it.keys); save(); render(); haptic("tap"); toast("Выдано тебе: " + it.label, "w"); }, "Нажми на подарок, чтобы добавить его в свой инвентарь.");
