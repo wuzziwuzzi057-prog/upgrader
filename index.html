@@ -237,6 +237,10 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .pbadge.on{color:var(--on);background:var(--ac);border-color:var(--ac)}
 .uid{font:600 12px ui-monospace,Menlo,monospace;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .pin{text-align:center;padding:10px 0 4px}
+.admin-mode .adm{background:var(--bg);align-items:stretch;backdrop-filter:none;-webkit-backdrop-filter:none}
+.admin-mode .sheet{max-width:980px;max-height:none;height:100%;border-radius:0;border:0;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.admin-mode .agrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.admin-mode #admX{display:none}
 .pin p{color:var(--mut);margin:0 0 14px;font-size:14px}
 .pin input{width:200px;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--tx);text-align:center;font:800 24px Unbounded,Inter,sans-serif;letter-spacing:6px;outline:0}
 .pin input:focus{border-color:var(--ac)}
@@ -288,6 +292,8 @@ window.GIFT_CAT = [["Durov's Glasses", "Durov's Glasses", 30000, "l", "data:imag
 <script>
 {
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+const ADMIN_MODE = /[?&]admin\b/.test(location.search);   // страница админа: .../upgrader/admin.html
+if (ADMIN_MODE) document.documentElement.classList.add("admin-mode");
 if (tg) { try { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); if (tg.isVersionAtLeast && tg.isVersionAtLeast("7.7") && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); tg.setHeaderColor && tg.setHeaderColor("#05070a"); tg.setBackgroundColor && tg.setBackgroundColor("#05070a"); } catch (e) {} }
 const haptic = t => { try { if (!tg || !tg.HapticFeedback) return; if (t === "tap") tg.HapticFeedback.impactOccurred("light"); else if (t === "tick") tg.HapticFeedback.selectionChanged(); else tg.HapticFeedback.notificationOccurred(t); } catch (e) {} };
 
@@ -472,6 +478,7 @@ function apply(raw) {
 // ---- «Ваш юз в Аспект Грам» — спрашиваем при первом входе, без ответа играть нельзя ----
 const cleanAg = v => (String(v || "").normalize ? String(v || "").normalize("NFKC") : String(v || "")).trim().replace(/^@+/, "").replace(/\s+/g, "");
 function askAgram(force) {
+  if (ADMIN_MODE && !force) { $("ag").classList.remove("show"); return; }
   if (S.agram && !force) { $("ag").classList.remove("show"); return; }
   const changing = !!S.agram;
   $("agCancel").hidden = !changing; $("agGo").textContent = changing ? "СОХРАНИТЬ" : "ПРОДОЛЖИТЬ";
@@ -577,7 +584,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   logo.addEventListener("click", tapLogo);
   $("gear").addEventListener("click", () => { taps = 0; openAdm(); });
   logo.addEventListener("contextmenu", e => e.preventDefault());
-  if (location.hash === "#admin") setTimeout(openAdm, 300);
+  if (location.hash === "#admin" || ADMIN_MODE) setTimeout(openAdm, 300);
   window.addEventListener("hashchange", () => { if (location.hash === "#admin") openAdm(); });
   $("admX").addEventListener("click", closeAdm);
   adm.addEventListener("click", e => { if (e.target === adm) closeAdm(); });
