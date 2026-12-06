@@ -176,6 +176,12 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .drow button{flex:none;height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--ac);color:var(--on);font:800 13px Inter,sans-serif}
 .drow button:disabled{opacity:.4}
 .dmine{padding:12px;border-radius:16px;border:1px dashed #6b3fd1;background:rgba(107,63,209,.12);margin-bottom:10px;font-size:13px;color:#d9c6ff}
+.bdl{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.85);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it.hasbd,.agift.hasbd{border-width:1px}.it.hasbd b,.agift.hasbd b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.it.hasbd .mdl,.agift.hasbd .mdl{color:#fff;opacity:.95}.it.hasbd .num,.agift.hasbd .num{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.it.hasbd.sel{box-shadow:0 0 0 2px var(--ac),0 0 18px color-mix(in srgb,var(--ac) 40%,transparent)}
+.slot.hasbd .smdl,.slot.hasbd b,.slot.hasbd small,.slot.hasbd .num{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.du-bd{display:grid;place-items:center;width:84px;height:84px;border-radius:18px}
 .mdl{display:block;font-size:10.5px;font-weight:700;color:#c8a6ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
 .smdl{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#c8a6ff;min-height:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbtn{height:48px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
@@ -532,21 +538,29 @@ const CAT = window.GIFT_CAT.map(([k, n, v, r, img], i) => ({ id: i, k, n, v, c: 
 CAT.forEach((x, i) => x.id = i);
 const BY_KEY0 = Object.fromEntries(CAT.map(x => [x.k, x.id]));
 // подарок в инвентаре: "ключ" или "ключ#Модель" — поиск по каталогу всегда по ключу без модели
-const baseOf = k => String(k).split("#")[0];
+const baseOf = k => String(k).split(/[#|]/)[0];
 const BY_KEY = new Proxy(BY_KEY0, { get: (o, k) => typeof k === "string" ? o[baseOf(k)] : o[k], has: (o, k) => typeof k === "string" && baseOf(k) in o });
 // ---- Модели (как в Telegram): у каждого подарка свои модели с редкостью ----
 const MODELS = window.GIFT_MODELS || {};
 const MODEL_DIR = /github\.io$/.test(location.hostname) ? "models/" : "https://wuzziwuzzi057-prog.github.io/upgrader/models/";
-const modelOf = k => { const t = String(k), i = t.indexOf("#"); return i < 0 ? "" : t.slice(i + 1); };
+const modelOf = k => { const t = String(k).split("|")[0], i = t.indexOf("#"); return i < 0 ? "" : t.slice(i + 1); };
+// ---- Фоны (backdrop) как в Telegram: название, цвет центра и краёв, редкость в ‰ ----
+const BACKDROPS = [["Amber", "#d9b245", "#bc8e31", 15], ["Aquamarine", "#60b196", "#4cacac", 15], ["Azure Blue", "#5cb0ca", "#4b96b4", 15], ["Battleship Grey", "#8b8b84", "#75756e", 15], ["Black", "#353637", "#000000", 10], ["Burgundy", "#a15d65", "#7e4a53", 15], ["Burnt Sienna", "#d66f3c", "#bf5030", 15], ["Camo Green", "#74934c", "#5e7c45", 15], ["Cappuccino", "#b1907e", "#8c7162", 15], ["Caramel", "#cf9832", "#be7f31", 15], ["Carmine", "#df574a", "#b94240", 15], ["Carrot Juice", "#da9666", "#cc7b55", 15], ["Celtic Blue", "#45b7ed", "#3b93df", 15], ["Chestnut", "#bd6e53", "#a35440", 15], ["Chocolate", "#a36d58", "#825144", 15], ["Cobalt Blue", "#6087ce", "#566dbf", 15], ["Copper", "#cf8656", "#ab6e3b", 15], ["Coral Red", "#d9886a", "#ca6f57", 15], ["Cyberpunk", "#858df2", "#866ddc", 15], ["Dark Lilac", "#b07ca4", "#976285", 15], ["Dark Green", "#506341", "#354d34", 15], ["Deep Cyan", "#30b4a9", "#209e9e", 15], ["Desert Sand", "#b29e81", "#8e8167", 15], ["Electric Indigo", "#a67ff2", "#7169df", 15], ["Electric Purple", "#c970c7", "#a465d0", 15], ["Emerald", "#77c585", "#51ab76", 15], ["English Violet", "#af84b9", "#92689d", 15], ["Fandango", "#e189b5", "#b66798", 15], ["Feldgrau", "#889187", "#6a756c", 15], ["Fire Engine", "#ef5e4f", "#d0434b", 15], ["French Blue", "#5b9ac3", "#427ea5", 15], ["French Violet", "#c160e6", "#9f53dc", 15], ["Grape", "#9c73c0", "#8258a9", 15], ["Gunmetal", "#4b5c62", "#36434b", 15], ["Gunship Green", "#548964", "#44715b", 15], ["Hunter Green", "#8dac77", "#5e8e63", 15], ["Indigo Dye", "#537890", "#466880", 15], ["Ivory White", "#bab6b0", "#a8a59e", 15], ["Jade Green", "#54c39b", "#43a683", 15], ["Khaki Green", "#abae6f", "#7d8b5d", 15], ["Lavender", "#b688e3", "#9766c8", 15], ["Lemongrass", "#acb85a", "#6f9e4b", 15], ["Light Olive", "#c1ae64", "#988c4e", 15], ["Malachite", "#94b457", "#549f54", 15], ["Marine Blue", "#4d679a", "#405384", 15], ["Midnight Blue", "#5b6884", "#414d65", 15], ["Mexican Pink", "#e26591", "#d05182", 15], ["Mint Green", "#7ecb82", "#56ab66", 15], ["Moonstone", "#7db0b3", "#63909a", 15], ["Mystic Pearl", "#d08a6d", "#b9666e", 15], ["Mustard", "#d3970d", "#c98111", 15], ["Navy Blue", "#6b9ddc", "#627bce", 15], ["Neon Blue", "#7494f8", "#6c71ea", 15], ["Onyx Black", "#4c5153", "#393d3f", 12], ["Old Gold", "#b58c38", "#9e7229", 10], ["Orange", "#d0993a", "#c67b44", 15], ["Pacific Cyan", "#59bca6", "#459fb5", 15], ["Pacific Green", "#6dc692", "#4aa888", 15], ["Persimmon", "#e6a55a", "#ce7a5d", 15], ["Pine Green", "#6aa87c", "#4b8574", 15], ["Pistachio", "#96af7b", "#6a8f5a", 15], ["Platinum", "#b0aca5", "#95908a", 10], ["Pure Gold", "#cbaa40", "#a78936", 10], ["Ranger Green", "#5f7849", "#455b40", 15], ["Rifle Green", "#64695c", "#535948", 15], ["Purple", "#ad6bad", "#915191", 15], ["Raspberry", "#de7a85", "#c36381", 15], ["Roman Silver", "#a3a8b5", "#878b96", 15], ["Rosewood", "#b67976", "#90595d", 15], ["Sapphire", "#58a3c8", "#5485c4", 15], ["Seal Brown", "#664d45", "#503c34", 15], ["Satin Gold", "#be9b47", "#9a803d", 10], ["Shamrock Green", "#89b062", "#639c4e", 15], ["Silver Blue", "#7fa3b7", "#69879c", 15], ["Sky Blue", "#58b2c8", "#5497c4", 15], ["Steel Grey", "#96a1ab", "#72808a", 15], ["Strawberry", "#dd8d6f", "#c36865", 15], ["Tactical Pine", "#43816a", "#356c69", 15], ["Tomato", "#e6783e", "#d85b40", 15], ["Turquoise", "#5dbeb6", "#469f9a", 15]];
+const bdOf = k => { const t = String(k), i = t.indexOf("|"); if (i < 0) return null; const n = t.slice(i + 1), b = BACKDROPS.find(x => x[0] === n); return b ? { n: b[0], c1: b[1], c2: b[2], p: b[3] } : null; };
+const BD_TOTAL = BACKDROPS.reduce((a, x) => a + x[3], 0);
+const rollBd = () => { let r = Math.random() * BD_TOTAL; for (const x of BACKDROPS) if ((r -= x[3]) < 0) return x[0]; return BACKDROPS[0][0]; };
+const bdPct = b => (b.p / BD_TOTAL * 100).toFixed(1).replace(/\.0$/, "") + "%";
+const bdBg = b => `radial-gradient(circle at 50% 40%, ${b.c1} 0%, ${b.c2} 100%)`;
 const mslug = b => String(b).replace(/[^A-Za-z0-9]+/g, "_");
 const modelInfo = k => { const b = baseOf(k), m = modelOf(k), L = MODELS[b]; if (!m || !L) return null; const i = L.findIndex(x => x[0] === m); return i < 0 ? null : { n: m, p: L[i][1], i, b }; };
-const rollModel = k => { const b = baseOf(k), L = MODELS[b]; if (!L || !L.length) return b; let r = Math.random() * L.reduce((a, x) => a + x[1], 0);
-  for (const x of L) if ((r -= x[1]) < 0) return b + "#" + x[0]; return b + "#" + L[L.length - 1][0]; };
+const rollModel = k => { const b = baseOf(k), L = MODELS[b]; if (!L || !L.length) return b; let r = Math.random() * L.reduce((a, x) => a + x[1], 0), m = L[L.length - 1][0];
+  for (const x of L) if ((r -= x[1]) < 0) { m = x[0]; break; } return b + "#" + m + "|" + rollBd(); };
 const permText = p => (p / 10).toFixed(p % 10 ? 1 : 0) + "%";
 const giftOf = k => { const b = CAT[BY_KEY[k]]; if (!b) return null; const mi = modelInfo(k);
-  return mi ? Object.assign({}, b, { fk: String(k), mi, img: MODELS[mi.b][mi.i][2] === 0 ? b.img : MODEL_DIR + mslug(mi.b) + "/" + mi.i + ".webp" }) : Object.assign({}, b, { fk: baseOf(k) }); };
+  const bd = bdOf(k); return mi ? Object.assign({}, b, { fk: String(k), mi, bd, img: MODELS[mi.b][mi.i][2] === 0 ? b.img : MODEL_DIR + mslug(mi.b) + "/" + mi.i + ".webp" }) : Object.assign({}, b, { fk: baseOf(k) }); };
 window.__mdl = { rollModel: k => rollModel(k), modelOf: k => modelOf(k), MODELS, inv: () => S.inv };
-const mdlTag = it => it && it.mi ? `<small class="mdl">${esc(it.mi.n)} · ${permText(it.mi.p)}</small>` : "";
+const mdlTag = it => it && it.mi ? `<small class="mdl">${esc(it.mi.n)} · ${permText(it.mi.p)}</small>${it.bd ? `<small class="bdl">${esc(it.bd.n)} · ${bdPct(it.bd)}</small>` : ""}` : "";
+const bdStyle = it => it && it.bd ? `;background:${bdBg(it.bd)};border-color:${it.bd.c1}` : "";
 const MULTS = [1.5, 2, 3, 5, 10];
 let EDGE = 0.95, MAXCH = 0.9;     // шанс = (твой / цель) × 0.95, максимум 90%
 // настройки админа (хранятся только на его устройстве)
@@ -636,13 +650,14 @@ const rankOf = w => { let i = 0; while (i + 1 < RANKS.length && w >= RANKS[i + 1
 function slot(el, key, it, label, ph) {
   if (!it) {
     if (slotAnim[key]) { try { slotAnim[key].destroy(); } catch (e) {} slotAnim[key] = null; }
-    el.className = "slot"; el.style.removeProperty("--c"); el.innerHTML = ph; return;
+    el.className = "slot"; el.style.removeProperty("--c"); el.style.removeProperty("background"); el.style.removeProperty("border-color"); el.innerHTML = ph; return;
   }
-  el.className = "slot full"; el.style.setProperty("--c", it.c);
+  el.className = "slot full" + (it.bd ? " hasbd" : ""); el.style.setProperty("--c", it.c);
+  if (it.bd) { el.style.background = bdBg(it.bd); el.style.borderColor = it.bd.c1; } else { el.style.removeProperty("background"); el.style.removeProperty("border-color"); }
   let art = el.querySelector(".art");
   if (!art) { el.innerHTML = `<small></small><div class="art"></div><b></b><i class="smdl"></i><em class="num"></em>`; art = el.querySelector(".art"); }
   el.querySelector("small").textContent = label; el.querySelector("b").textContent = it.n; el.querySelector("em").textContent = "⭐ " + fmt(it.v);
-  el.querySelector(".smdl").textContent = it.mi ? it.mi.n + " · " + permText(it.mi.p) : (key === "to" && MODELS[it.k] ? "случайная модель" : "");
+  el.querySelector(".smdl").textContent = it.mi ? it.mi.n + " · " + permText(it.mi.p) + (it.bd ? " · " + it.bd.n : "") : (key === "to" && MODELS[it.k] ? "случайная модель" : "");
   setArt(art, key, it, true);
 }
 let animId = 0;
@@ -674,7 +689,7 @@ function render() {
   $("cnt").textContent = S.inv.length + " " + word(S.inv.length) + " · ⭐ " + fmt(S.inv.reduce((a, k) => a + CAT[BY_KEY[k]].v, 0));
   const order = S.inv.map((_, i) => i).sort((a, b) => itemOf(b).v - itemOf(a).v);
   $("inv").innerHTML = S.inv.length
-    ? `<div class="inv">` + order.map(i => { const it = itemOf(i); return `<button class="it${i === sel ? " sel" : ""}" data-i="${i}" style="--c:${it.c}"><img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></button>`; }).join("") + `</div>`
+    ? `<div class="inv">` + order.map(i => { const it = itemOf(i); return `<button class="it${i === sel ? " sel" : ""}${it.bd ? " hasbd" : ""}" data-i="${i}" style="--c:${it.c}${bdStyle(it)}"><img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></button>`; }).join("") + `</div>`
     : `<div class="empty"><b>Инвентарь пуст</b><p>Подарков больше нет. Новые подарки может выдать администратор.</p></div>`;
 }
 
@@ -813,7 +828,7 @@ const markWarn = m => m === "scam" ? '<div class="mk-warn">⚠️ Многие �
   : m === "fake" ? '<div class="mk-warn">⚠️ Этот аккаунт выдаёт себя за другого человека или проект.</div>' : "";
 function save() { netPush(); const d = JSON.stringify(S); if (cloud) { try { tg.CloudStorage.setItem(KEY, d); } catch (e) {} } try { localStorage.setItem(KEY, d); } catch (e) {} }
 function apply(raw) {
-  try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY).map(k => !modelOf(k) && MODELS[k] ? rollModel(k) : k) }); } catch (e) {}
+  try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY).map(k => MODELS[baseOf(k)] ? (!modelOf(k) ? rollModel(k) : (bdOf(k) ? k : String(k).split("|")[0] + "|" + rollBd())) : k) }); } catch (e) {}
   sel = -1; render(); setTimeout(() => askAgram(), 0);
 }
 // ---- «Ваш юз в Аспект Грам» — спрашиваем при первом входе, без ответа играть нельзя ----
@@ -1062,7 +1077,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796583218", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796583736", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1182,6 +1197,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     return { w: r < a.v / (a.v + b.v) ? "a" : "b", r };
   }
   const sideHtml = (p, pct) => { if (!p) return '<span>Ждём соперника…</span>'; const g = gv(p.k);
+    if (g && g.bd) return `<span class="av">${esc(p.av || "🙂")}</span><span class="nm">@${esc(p.name || "игрок")}</span><span class="du-bd" style="background:${bdBg(g.bd)}"><img src="${g.img}" alt=""></span><span class="gn">${esc(g.n)} · ${esc(g.mi.n)} · ${esc(g.bd.n)}</span><span class="gv">⭐ ${fmt(g.v)}</span><span class="ch">${pct}</span>`;
     return `<span class="av">${esc(p.av || "🙂")}</span><span class="nm">@${esc(p.name || "игрок")}</span>${g ? `<img src="${g.img}" alt=""><span class="gn">${esc(g.n)}${g.mi ? " · " + esc(g.mi.n) : ""}</span><span class="gv">⭐ ${fmt(g.v)}</span>` : ""}<span class="ch">${pct}</span>`; };
   function showO(d, opts) {
     const o = $("duelO"), pa = d.b ? chanceA(d) : 1;
@@ -1394,7 +1410,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   $("atabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; view = null; pick = false; $("atabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); });
   window.addEventListener("admready", () => { if (adm.classList.contains("show") && unlocked) draw(); });
 
-  const card = (it, extra) => `<div class="agift" style="--c:${it.c}">${extra || ""}<img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></div>`;
+  const card = (it, extra) => `<div class="agift${it.bd ? " hasbd" : ""}" style="--c:${it.c}${bdStyle(it)}">${extra || ""}<img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></div>`;
   const giftPicker = (onPick, hint) => {
     const list = CAT.slice().reverse().filter(it => !q || it.n.toLowerCase().includes(q));
     body.insertAdjacentHTML("beforeend", `<input class="asearch" id="aq" placeholder="Поиск подарка (${CAT.length})" value="${esc(q)}" autocomplete="off">
