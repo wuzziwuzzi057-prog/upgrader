@@ -95,7 +95,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .to-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <main>
-  <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></div>
+  <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></div>
   <div class="stage" id="stage">
     <div class="wheel">
       <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -149,6 +149,12 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .toncard{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;margin-bottom:10px;min-height:178px;color:#fff;background:radial-gradient(120% 90% at 85% 15%,#3fa0ff 0%,transparent 55%),linear-gradient(135deg,#1e7ff0 0%,#0a64e0 45%,#0b55c8 100%);box-shadow:0 14px 30px rgba(11,85,200,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .toncard.empty{min-height:0}
 .pfhero{position:relative;overflow:hidden;margin-bottom:12px;padding:26px 12px 16px;border-radius:22px;text-align:center;background:radial-gradient(70% 55% at 50% 30%,#2a2f3a 0%,#15181f 70%,#0e1015 100%);border:1px solid var(--line)}
+.mk{display:inline-flex;align-items:center;vertical-align:middle;flex:none;margin-left:5px}
+.mk-v svg{width:1.05em;height:1.05em;min-width:16px;min-height:16px}
+.mk-s{height:18px;padding:0 5px;border:1.5px solid #ff4d4f;color:#ff4d4f;border-radius:5px;font:800 10.5px/1 Inter,sans-serif;letter-spacing:.4px}
+.ph-name .mk-s{height:22px;font-size:12.5px;padding:0 6px;border-width:2px;border-radius:6px}.ph-name .mk-v svg{width:26px;height:26px}
+.mk-warn{position:relative;margin:10px 4px 0;padding:9px 12px;border-radius:12px;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.35);color:#ff8a8c;font-size:12.5px;font-weight:600;line-height:1.35}
+#meMark:empty{display:none}
 .ph-pat{position:absolute;inset:0;pointer-events:none}
 .ph-orbit{position:absolute;left:0;right:0;top:10px;height:235px;pointer-events:none}
 .ph-pat img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:.09;filter:grayscale(1) brightness(1.6)}
@@ -528,7 +534,7 @@ function render() {
   $("bal").textContent = fmt(S.stars);
   const sb = $("sellBtn"); if (!sb.classList.contains("sure")) { sb.disabled = spinning || sel < 0; sb.textContent = sel >= 0 ? "Продать · ⭐ " + fmt(itemOf(sel).v) : "Продать"; }
   $("shopBtn").disabled = spinning;
-  $("agChipT").textContent = S.agram ? "@" + S.agram : "указать";
+  $("agChipT").textContent = S.agram ? "@" + S.agram : "указать"; $("meMark").innerHTML = markHtml(MARKS[myUid()]);
   $("meAv").textContent = S.av || "🙂"; $("meRank").textContent = rankOf(wealthOf(S.stars, invValue())).name;
   $("stN").textContent = S.n; $("stW").textContent = S.w; $("stB").textContent = fmt(S.best);
   $("cnt").textContent = S.inv.length + " " + word(S.inv.length) + " · ⭐ " + fmt(S.inv.reduce((a, k) => a + CAT[BY_KEY[k]].v, 0));
@@ -637,6 +643,14 @@ $("go").addEventListener("click", () => {
 const KEY = "upg_gifts_v3";
 const cloud = !!(tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9"));
 let netPush = () => {};
+// ---- Отметки как в Telegram (ставит только админ): verified / scam / fake ----
+let MARKS = {};
+const myUid = () => { try { return NET.uid; } catch (e) { return null; } };
+const BADGE_PATH = (() => { let d = ""; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 10.2 : 12; d += (i ? "L" : "M") + (12 + r * Math.cos(a)).toFixed(2) + " " + (12 + r * Math.sin(a)).toFixed(2); } return d + "Z"; })();
+const markHtml = m => m === "verified" ? `<span class="mk mk-v" title="Верифицирован"><svg viewBox="0 0 24 24"><path d="${BADGE_PATH}" fill="#2f9bff"/><path d="M7.6 12.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+  : m === "scam" ? '<span class="mk mk-s">SCAM</span>' : m === "fake" ? '<span class="mk mk-s">FAKE</span>' : "";
+const markWarn = m => m === "scam" ? '<div class="mk-warn">⚠️ Многие пользователи сообщили, что этот аккаунт — мошенник. Будьте осторожны, особенно если он просит у вас звёзды или подарки.</div>'
+  : m === "fake" ? '<div class="mk-warn">⚠️ Этот аккаунт выдаёт себя за другого человека или проект.</div>' : "";
 function save() { netPush(); const d = JSON.stringify(S); if (cloud) { try { tg.CloudStorage.setItem(KEY, d); } catch (e) {} } try { localStorage.setItem(KEY, d); } catch (e) {} }
 function apply(raw) {
   try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY) }); } catch (e) {}
@@ -785,8 +799,8 @@ function profileHtml(p, own) {
       <div class="ph-orbit">${top.map((g, n) => `<img class="ph-gift" src="${g.img}" alt="${esc(g.n)}" style="left:${SPOTS[n][0]}%;top:${SPOTS[n][1]}%;animation-delay:${(n * .7).toFixed(1)}s">`).join("")}</div>
       <button class="ph-av" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
       <div class="ph-tag">${esc(tag)}</div>
-      <div class="ph-name"><span>${p.agram ? esc(p.agram) : "без юзернейма"}</span>${best ? `<img src="${best.img}" alt="">` : ""}</div>
-      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>
+      <div class="ph-name"><span>${p.agram ? esc(p.agram) : "без юзернейма"}</span>${markHtml(p.mark)}${best ? `<img src="${best.img}" alt="">` : ""}</div>
+      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${markWarn(p.mark)}
       ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button><button id="pfPlay"><b>⚡</b>Апгрейд</button></div>` : ""}
       <button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
     </div>
@@ -803,7 +817,7 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
@@ -880,7 +894,9 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         NET.ready = true;
         ref.child("firstSeen").once("value").then(s => { if (!s.val()) ref.child("firstSeen").set(TS()).catch(() => {}); }).catch(() => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
-        NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm(); if (!spinning) render(); }, () => {});
+        NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
+          const mk = JSON.stringify(c.marks || {}); if (mk !== JSON.stringify(MARKS)) { MARKS = c.marks || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
+          if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
         setInterval(() => { if (!document.hidden) ref.update({ lastSeen: TS(), online: true }).catch(() => {}); }, 60000);
         document.addEventListener("visibilitychange", () => { ref.update({ online: !document.hidden, lastSeen: TS() }).catch(() => {}); });
@@ -980,7 +996,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     const list = allP.filter(F[pf] || F.all).filter(match).sort(byRecent);
     const row = p => `<button class="prow${isNew(p) ? " isnew" : ""}" data-u="${esc(p.uid)}">
         <span class="pav">${esc(p.av || (p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
-        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
+        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${markHtml(MARKS[p.uid])}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
         <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span></button>`;
     const tabsF = [["all", "Игроки"], ["on", "Онлайн"], ["new", "Новые 24ч"], ["guests", "Гости"]];
     body.innerHTML = `<div class="pstats"><div><b class="num">${counts.on}</b><small>онлайн сейчас</small></div><div><b class="num">${counts.all}</b><small>игроков</small></div><div><b class="num">${counts.new}</b><small>новых за 24ч</small></div></div>
@@ -1006,13 +1022,17 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       $("pcancel").addEventListener("click", () => { pick = false; draw(); });
     } else {
       const order = inv.map((k, i) => i).sort((a, b) => CAT[BY_KEY[inv[b]]].v - CAT[BY_KEY[inv[a]]].v);
-      body.innerHTML = head + `<div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button></span></div>
+      const cm = MARKS[uid] || "";
+      body.innerHTML = head + `<div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
+        <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button></span></div>
         <div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
         <div class="agrid" id="pinv">${order.map(i => card(CAT[BY_KEY[inv[i]]], `<button class="del" data-k="${inv[i]}" aria-label="Забрать">✕</button>`)).join("") || `<p class="ainfo">Инвентарь пуст.</p>`}</div>
         <p class="ainfo">Изменения дойдут до игрока, как только он откроет игру.</p>
-        <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen }), false)}`;
+        <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen, mark: MARKS[uid] }), false)}`;
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
       $("pgive").addEventListener("click", () => { pick = true; q = ""; draw(); });
+      $("pmark").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m, ref = NET.db.ref("config/marks/" + uid);
+        (m ? ref.set(m) : ref.remove()).then(() => { if (m) MARKS[uid] = m; else delete MARKS[uid]; toast(m ? "Отметка поставлена: " + (m === "verified" ? "галочка" : m.toUpperCase()) : "Отметка снята", "w"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); haptic("tap"); });
       $("pstarsGo").addEventListener("click", () => { const raw = String($("pstars").value || "").replace(/[^0-9-]/g, ""); const n = parseInt(raw, 10); if (!n) { toast("Введи число звёзд", "l"); return; } grant(uid, { t: "stars", n }).then(() => { toast((n > 0 ? "Выдано ⭐ " : "Забрано ⭐ ") + fmt(Math.abs(n)) + " → " + who(p), "w"); $("pstars").value = ""; }).catch(err => toast("Ошибка: " + err.message, "l")); });
       const r = $("preset"); r.addEventListener("click", () => { if (r.dataset.sure) { grant(uid, { t: "reset" }).then(() => toast("Прогресс игрока сброшен")).catch(err => toast("Ошибка: " + err.message, "l")); delete r.dataset.sure; r.textContent = "Сбросить"; } else { r.dataset.sure = "1"; r.textContent = "Точно?"; } });
     }
