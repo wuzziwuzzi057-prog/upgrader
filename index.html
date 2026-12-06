@@ -500,7 +500,7 @@ const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const NET = { on: false, ready: false, uid: null, admin: false, db: null, err: "" };
 const SITE_URL = "https://wuzziwuzzi057-prog.github.io/upgrader/";
 // база работает только на настоящем сайте (и в Telegram, который открывает этот сайт); в предпросмотре Claude или из файла — нет
-const ON_SITE = /^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent/i.test(location.hostname);
+const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // работает везде (файл, любой сайт, Telegram), кроме предпросмотра Claude
 {
   const loadJs = src => new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => bad(new Error("load " + src)); document.head.appendChild(s); });
   const TS = () => window.firebase.database.ServerValue.TIMESTAMP;
@@ -611,9 +611,9 @@ const ON_SITE = /^https?:$/.test(location.protocol) && !/claude|anthropic|userco
   const grant = (uid, g) => NET.db.ref("grants/" + uid).push({ ...g, at: window.firebase.database.ServerValue.TIMESTAMP });
 
   function drawPlayers() {
-    if (!ON_SITE) { body.innerHTML = `<div class="empty"><b>Здесь база не работает</b><p>Это предпросмотр (или файл). Игроки и база данных видны только в настоящей игре — на сайте или в Telegram-боте.</p><a class="go" href="${SITE_URL}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;width:auto;height:50px;padding:0 22px;font-size:14px">ОТКРЫТЬ ИГРУ</a><p style="margin-top:10px;font-size:12px;user-select:all;-webkit-user-select:all">${SITE_URL}</p></div>`; return; }
+    if (!ON_SITE) { body.innerHTML = `<div class="empty"><b>Здесь база не работает</b><p>Это предпросмотр Claude — он блокирует интернет. Открой игру как HTML-файл, на сайте или в Telegram-боте — там база работает.</p><a class="go" href="${SITE_URL}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;width:auto;height:50px;padding:0 22px;font-size:14px">ОТКРЫТЬ ИГРУ</a><p style="margin-top:10px;font-size:12px;user-select:all;-webkit-user-select:all">${SITE_URL}</p></div>`; return; }
     if (!NET.on) { body.innerHTML = `<p class="ainfo">База данных не подключена. Вставь настройки Firebase в index.html (строка <b>FIREBASE_CONFIG</b>) — инструкция в файле SETUP.</p>`; return; }
-    if (!NET.ready) { body.innerHTML = NET.err ? `<p class="ainfo"><b>Нет связи с базой данных.</b><br>Так бывает в предпросмотре Claude или если игра открыта как файл. Открой игру по ссылке сайта или в Telegram-боте — там база работает.</p><p class="ainfo" style="opacity:.6">${esc(NET.err)}</p>` : `<p class="ainfo">Подключение к базе…</p>`; return; }
+    if (!NET.ready) { body.innerHTML = NET.err ? `<p class="ainfo"><b>Нет связи с базой данных.</b><br>Проверь интернет и перезапусти игру. Если не помогает — открой игру по ссылке сайта или в Telegram-боте.</p><p class="ainfo" style="opacity:.6">${esc(NET.err)}</p>` : `<p class="ainfo">Подключение к базе…</p>`; return; }
     if (!NET.admin) { body.innerHTML = `<p class="ainfo">Это устройство ещё не администратор базы. Добавь этот ID в раздел <b>admins</b> в Firebase (значение <b>true</b>), потом перезапусти игру:</p>
       <div class="arow"><code class="uid" id="myUid">${esc(NET.uid)}</code><button class="abtn" id="copyUid">Копировать</button></div>`; bindCopy(); return; }
     watch();
