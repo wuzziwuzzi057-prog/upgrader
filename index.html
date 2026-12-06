@@ -325,6 +325,13 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .avup{grid-column:1/-1;display:flex;gap:6px;margin-bottom:4px}.avup button{flex:1;height:44px;border-radius:12px;border:1px dashed var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--tx);font:700 13.5px Inter,sans-serif}
 .avup #avDel{flex:none;padding:0 12px;border-color:var(--line);background:var(--s2)}
 .ph-av .avimg{position:relative;z-index:0}
+.ttl{display:inline-flex;align-items:center;height:18px;padding:0 7px;margin-left:5px;border-radius:99px;background:color-mix(in srgb,var(--tc) 18%,transparent);border:1px solid color-mix(in srgb,var(--tc) 60%,transparent);color:var(--tc);font:800 10.5px/1 Inter,sans-serif;letter-spacing:.3px;vertical-align:middle;white-space:nowrap}
+.ph-title{position:relative;margin-top:6px}.ph-title .ttl{height:24px;font-size:12.5px;padding:0 12px;margin:0;background:color-mix(in srgb,var(--tc) 22%,rgba(0,0,0,.35));box-shadow:0 0 14px color-mix(in srgb,var(--tc) 35%,transparent)}
+.ttled{padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}.ttled .asearch{margin:0 0 8px}
+.ttlq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ttlq button{height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 12.5px Inter,sans-serif}
+.ttlc{display:flex;gap:8px;margin-bottom:8px}.ttlc button{width:28px;height:28px;border-radius:50%;border:2px solid transparent}.ttlc button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ac)}
+.ttlp{min-height:20px;font-size:12.5px;color:var(--mut);margin-bottom:8px}.ttlb{display:flex;gap:8px}
+#meMark .ttl{height:16px;font-size:9.5px;padding:0 5px}
 .ph-pat{position:absolute;inset:0;pointer-events:none}
 .ph-orbit{position:absolute;left:0;right:0;top:10px;height:235px;pointer-events:none}
 .ph-pat img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:.09;filter:grayscale(1) brightness(1.6)}
@@ -830,7 +837,7 @@ function render() {
   $("bal").textContent = fmt(S.stars);
   const sb = $("sellBtn"); if (!sb.classList.contains("sure")) { sb.disabled = spinning || sel < 0; sb.textContent = sel >= 0 ? "Продать · ⭐ " + fmt(itemOf(sel).v) : "Продать"; }
   $("shopBtn").disabled = spinning;
-  $("agChipT").textContent = S.agram ? "@" + S.agram : "указать"; $("meMark").innerHTML = markHtml(MARKS[myUid()]);
+  $("agChipT").textContent = S.agram ? "@" + S.agram : "указать"; $("meMark").innerHTML = markHtml(MARKS[myUid()]) + titleHtml(titleOf(myUid()));
   $("meAv").innerHTML = avHtml(S.avImg, S.av); $("meRank").textContent = rankOf(wealthOf(S.stars, invValue())).name;
   $("stN").textContent = S.n; $("stW").textContent = S.w; $("stB").textContent = fmt(S.best);
   $("cnt").textContent = S.inv.length + " " + word(S.inv.length) + " · ⭐ " + fmt(S.inv.reduce((a, k) => a + CAT[BY_KEY[k]].v, 0));
@@ -966,6 +973,11 @@ const cloud = !!(tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtL
 let netPush = () => {};
 // ---- Отметки как в Telegram (ставит только админ): verified / scam / fake ----
 let MARKS = {};
+// ---- Титулы (выдаёт админ): свой текст и цвет ----
+let TITLES = {};
+const TCOLORS = ["#ffd166", "#ff5d8f", "#5aa7ff", "#b6ff3b", "#c56bff", "#ff8a3d", "#2de2c6", "#ffffff"];
+const titleOf = uid => { const t = TITLES[uid]; return t && typeof t.t === "string" && t.t.trim() ? { t: t.t.slice(0, 24), c: TCOLORS.includes(t.c) ? t.c : TCOLORS[0] } : null; };
+const titleHtml = t => t ? `<span class="ttl" style="--tc:${t.c}">${esc(t.t)}</span>` : "";
 const myUid = () => { try { return NET.uid; } catch (e) { return null; } };
 const BADGE_PATH = (() => { let d = ""; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 10.2 : 12; d += (i ? "L" : "M") + (12 + r * Math.cos(a)).toFixed(2) + " " + (12 + r * Math.sin(a)).toFixed(2); } return d + "Z"; })();
 const markHtml = m => m === "verified" ? `<span class="mk mk-v" title="Верифицирован"><svg viewBox="0 0 24 24"><path d="${BADGE_PATH}" fill="#2f9bff"/><path d="M7.6 12.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
@@ -1224,7 +1236,7 @@ function profileHtml(p, own) {
       <button class="ph-av fr-${esc(p.frame || "none")}" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${avHtml(p.avImg, p.av)}</button>
       <div class="ph-tag">${esc(star ? star.n + (star.mi ? " · " + star.mi.n : "") : tag)}</div>
       <div class="ph-name"><span style="font-family:${fontCss(p.font)}">${p.agram ? esc(p.agram) : "без юзернейма"}</span>${markHtml(p.mark)}${best ? `<img src="${best.img}" alt="">` : ""}</div>
-      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${markWarn(p.mark)}
+      ${p.title ? `<div class="ph-title">${titleHtml(p.title)}</div>` : ""}<div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${markWarn(p.mark)}
       ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button>${p.acc ? '<button id="pfOut"><b>🚪</b>Выйти</button>' : (accOn() ? '<button id="pfAcc"><b>🔐</b>Аккаунт</button>' : '<button id="pfPlay"><b>⚡</b>Апгрейд</button>')}</div>` : ""}
       ${own ? '<button class="ph-style" id="pfStyle" type="button">✨ Оформление профиля</button>' : ""}<button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
     </div>
@@ -1248,7 +1260,7 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)}${best.mi ? " · " + esc(best.mi.n) : ""} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <div class="hist">${histHtml(p.hist)}</div></div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, avImg: S.avImg, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], title: titleOf(myUid()), acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, avImg: S.avImg, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
@@ -1345,7 +1357,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796590787", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796591016", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1426,7 +1438,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         ref.child("firstSeen").once("value").then(s => { if (!s.val()) ref.child("firstSeen").set(TS()).catch(() => {}); }).catch(() => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
-          const mk = JSON.stringify(c.marks || {}); if (mk !== JSON.stringify(MARKS)) { MARKS = c.marks || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
+          const mk = JSON.stringify([c.marks || {}, c.titles || {}]); if (mk !== JSON.stringify([MARKS, TITLES])) { MARKS = c.marks || {}; TITLES = c.titles || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
           if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
         NET.adminChecked = true;
@@ -1761,7 +1773,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     const list = allP.filter(F[pf] || F.all).filter(match).sort(byRecent);
     const row = p => `<button class="prow${isNew(p) ? " isnew" : ""}" data-u="${esc(p.uid)}">
         <span class="pav">${okAvImg(p.avImg) ? avHtml(p.avImg) : esc(p.av || (p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
-        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${markHtml(MARKS[p.uid])}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
+        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${markHtml(MARKS[p.uid])}${titleHtml(titleOf(p.uid))}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
         <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span><span class="pqg" role="button" aria-label="Выдать подарок">🎁</span></button>`;
     const tabsF = [["all", "Игроки"], ["on", "Онлайн"], ["new", "Новые 24ч"], ["guests", "Гости"]];
     body.innerHTML = `<div class="pstats"><div><b class="num">${counts.on}</b><small>онлайн сейчас</small></div><div><b class="num">${counts.all}</b><small>игроков</small></div><div><b class="num">${counts.new}</b><small>новых за 24ч</small></div></div>
@@ -1789,14 +1801,27 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       const order = inv.map((k, i) => i).sort((a, b) => CAT[BY_KEY[inv[b]]].v - CAT[BY_KEY[inv[a]]].v);
       const cm = MARKS[uid] || "";
       body.innerHTML = head + `<div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["admin", "ADMIN"], ["owner", "👑 OWNER"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
+        <div class="arow ttlrow"><div><label>Титул</label><small>${titleOf(uid) ? "Сейчас: " + titleHtml(titleOf(uid)) : "Нет титула"}</small></div></div>
+        <div class="ttled"><input class="asearch" id="ptT" maxlength="24" placeholder="Например: Модератор" value="${esc((titleOf(uid) || {}).t || "")}">
+          <div class="ttlq">${["VIP", "Модератор", "Тестер", "Легенда", "Друг", "Спонсор"].map(x => `<button data-tq="${x}">${x}</button>`).join("")}</div>
+          <div class="ttlc" id="ptC">${TCOLORS.map(c => `<button data-tc="${c}" style="background:${c}" class="${((titleOf(uid) || {}).c || TCOLORS[0]) === c ? "on" : ""}"></button>`).join("")}</div>
+          <div class="ttlp" id="ptPrev"></div>
+          <div class="ttlb"><button class="abtn" id="ptSave">Выдать титул</button>${titleOf(uid) ? '<button class="abtn red" id="ptDel">Убрать</button>' : ""}</div></div>
         ${okAvImg(p.avImg) ? `<div class="arow"><div><label>Фото профиля</label><small>Своё фото игрока</small></div><img src="${p.avImg}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><button class="abtn red" id="pavdel">Убрать</button></div>` : ""}
         <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button></span></div>
         <div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
         <div class="agrid" id="pinv">${order.map(i => card(giftOf(inv[i]), `<button class="del" data-k="${esc(inv[i])}" aria-label="Забрать">✕</button>`)).join("") || `<p class="ainfo">Инвентарь пуст.</p>`}</div>
         <p class="ainfo">Изменения дойдут до игрока, как только он откроет игру.</p>
-        <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen, mark: MARKS[uid] }), false)}`;
+        <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen, mark: MARKS[uid], title: titleOf(uid) }), false)}`;
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
       $("pgive").addEventListener("click", () => { pick = true; q = ""; draw(); });
+      { let tc = (titleOf(uid) || {}).c || TCOLORS[0]; const prev = () => { $("ptPrev").innerHTML = $("ptT").value.trim() ? "Так будет: " + titleHtml({ t: $("ptT").value.trim(), c: tc }) : ""; };
+        $("ptT").addEventListener("input", prev); prev();
+        body.querySelector(".ttlq").addEventListener("click", e => { const b = e.target.closest("[data-tq]"); if (b) { $("ptT").value = b.dataset.tq; prev(); } });
+        $("ptC").addEventListener("click", e => { const b = e.target.closest("[data-tc]"); if (!b) return; tc = b.dataset.tc; [...$("ptC").children].forEach(x => x.classList.toggle("on", x === b)); prev(); });
+        $("ptSave").addEventListener("click", () => { const t = $("ptT").value.trim().slice(0, 24); if (!t) { toast("Напиши титул", "l"); return; }
+          AN.db.ref("config/titles/" + uid).set({ t, c: tc }).then(() => { TITLES[uid] = { t, c: tc }; toast("🏷 Титул выдан: " + t, "w"); haptic("success"); draw(); }).catch(e => toast("Ошибка: " + e.message, "l")); });
+        if ($("ptDel")) $("ptDel").addEventListener("click", () => AN.db.ref("config/titles/" + uid).remove().then(() => { delete TITLES[uid]; toast("Титул убран"); draw(); }).catch(e => toast("Ошибка: " + e.message, "l"))); }
       if ($("pavdel")) $("pavdel").addEventListener("click", () => grant(uid, { t: "resetav" }).then(() => toast("Фото убрано у игрока", "w")).catch(e => toast("Ошибка: " + e.message, "l")));
       $("pmark").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m, ref = AN.db.ref("config/marks/" + uid);
         (m ? ref.set(m) : ref.remove()).then(() => { if (m) MARKS[uid] = m; else delete MARKS[uid]; toast(m ? "Отметка поставлена: " + (m === "verified" ? "галочка" : m === "owner" ? "👑 OWNER" : m.toUpperCase()) : "Отметка снята", "w"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); haptic("tap"); });
