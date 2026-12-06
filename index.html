@@ -60,7 +60,26 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 
 <style>
 main{max-width:520px;margin:0 auto;padding:16px 16px 0}
-.me{display:flex;justify-content:center;margin:0 0 12px}
+.me{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
+.me .lbb{flex:none;background:linear-gradient(135deg,#3a2f12,#1f1a0c);border-color:#6b5520;color:#ffd76a}
+.lbtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;padding:4px;border-radius:14px;background:var(--s2)}
+.lbtabs button{height:38px;border-radius:11px;border:0;background:transparent;color:var(--mut);font:700 13.5px Inter,sans-serif}
+.lbtabs button.on{background:var(--s3,#2a2f3a);color:var(--tx)}
+.lbpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:6px 3px 12px}
+.lbpod>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border-radius:18px;background:var(--s2);border:1px solid var(--line);min-width:0;text-align:center}
+.lbpod .p1{padding-top:18px;background:linear-gradient(180deg,rgba(255,200,60,.22),var(--s2));border-color:rgba(255,200,60,.45)}
+.lbpod .p2{background:linear-gradient(180deg,rgba(200,210,225,.16),var(--s2))}.lbpod .p3{background:linear-gradient(180deg,rgba(205,127,50,.18),var(--s2))}
+.lbpod .md{font-size:24px;line-height:1}.lbpod .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--s3,#2a2f3a)}
+.lbpod .p1 .av{width:62px;height:62px;font-size:34px;box-shadow:0 0 0 2px rgba(255,200,60,.6)}
+.lbpod b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbpod em{font-style:normal;font-weight:800;font-size:12.5px;color:var(--ac)}
+.lbrow{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 3px;border-radius:14px}
+.lbrow:nth-child(odd){background:var(--s2)}
+.lbrow .n{width:26px;text-align:center;font-weight:800;color:var(--mut);font-size:13px}.lbrow .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--s3,#2a2f3a);flex:none}
+.lbrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.lbrow em{font-style:normal;font-weight:800;font-size:13.5px}
+.lbrow.me,.lbpod .me{box-shadow:0 0 0 1.5px var(--ac)}
+.lbme{position:sticky;bottom:0;margin-top:10px;background:var(--s1);padding-top:6px}
+.lbnote{color:var(--mut);font-size:12.5px;text-align:center;margin:12px 0 4px}
+.dot-on{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-left:5px;vertical-align:middle}
 .me button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:var(--s1);border:1px solid var(--line);font-weight:700;font-size:13.5px;color:var(--tx);max-width:100%}
 .me button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .me button small{color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap}
@@ -95,7 +114,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .to-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <main>
-  <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></div>
+  <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><button id="lbBtn" class="lbb" aria-label="Лидерборд">🏆 Топ</button></div>
   <div class="stage" id="stage">
     <div class="wheel">
       <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -272,6 +291,11 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 </main>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
+<div class="adm" id="lb" role="dialog" aria-modal="true" aria-label="Лидерборд"><div class="sheet">
+  <div class="sh-h"><h3>🏆 Лидерборд</h3><button class="x" id="lbX" aria-label="Закрыть">×</button></div>
+  <div class="lbtabs" id="lbTabs"><button data-m="s" class="on">⭐ Звёзды</button><button data-m="w">💰 Всего</button></div>
+  <div class="abody" id="lbBody"></div>
+</div></div>
 <div class="adm" id="profile" role="dialog" aria-modal="true" aria-label="Профиль"><div class="sheet">
   <div class="sh-h"><h3>Профиль</h3><button class="x" id="pfX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="pfBody"></div>
@@ -772,6 +796,36 @@ const endDrag = e => { if (drag && drag.id === e.pointerId) drag = null; };
 cardPop.addEventListener("pointerup", endDrag); cardPop.addEventListener("pointercancel", endDrag);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (stkEdit) finishEdit(false); else closeCard(); } });
 
+// ---- Лидерборд ----
+let lbMode = "s", lbData = null, lbErr = "";
+const lbScore = e => lbMode === "s" ? (+e.s || 0) : (+e.s || 0) + (+e.v || 0);
+function lbMe() { return { uid: NET.uid || "me", a: S.agram, av: S.av, s: +S.stars || 0, v: invValue(), t: Date.now() }; }
+function drawLb() {
+  let list = (lbData || []).filter(e => e && (e.a || e.s || e.v));
+  const myId = NET.uid || "me"; list = list.filter(e => e.uid !== myId); list.push(lbMe());
+  list.sort((a, b) => lbScore(b) - lbScore(a));
+  const myPos = list.findIndex(e => e.uid === myId);
+  const name = e => e.a ? "@" + esc(e.a) : "Игрок";
+  const on = e => Date.now() - (+e.t || 0) < 3 * 60e3 ? '<i class="dot-on"></i>' : "";
+  const val = e => (lbMode === "s" ? "⭐ " : "💰 ") + fmt(lbScore(e));
+  const top3 = list.slice(0, 3), order = [1, 0, 2], md = ["🥇", "🥈", "🥉"];
+  const pod = `<div class="lbpod">${order.map(i => top3[i] ? `<div class="p${i + 1}${top3[i].uid === myId ? " me" : ""}"><span class="md">${md[i]}</span><span class="av">${esc(top3[i].av || "🙂")}</span><b>${name(top3[i])}${on(top3[i])}</b><em>${val(top3[i])}</em></div>` : "<div style=\"visibility:hidden\"></div>").join("")}</div>`;
+  const row = (e, i) => `<div class="lbrow${e.uid === myId ? " me" : ""}"><span class="n">${i + 1}</span><span class="av">${esc(e.av || "🙂")}</span><b>${name(e)}${on(e)}</b><em>${val(e)}</em></div>`;
+  const rest = list.slice(3, 100).map((e, i) => row(e, i + 3)).join("");
+  const note = lbData === null ? (lbErr ? `<div class="lbnote">${lbErr}</div>` : '<div class="lbnote">Загрузка…</div>') : `<div class="lbnote">Игроков в таблице: ${list.length}</div>`;
+  $("lbBody").innerHTML = pod + `<div>${rest}</div>` + (myPos >= 100 ? `<div class="lbme">${row(list[myPos], myPos)}</div>` : "") + note;
+}
+async function loadLb() {
+  if (!NET.ready) { lbData = null; lbErr = NET.on ? "Подключение к базе…" : "Лидерборд работает в игре на сайте или в Telegram"; drawLb(); return; }
+  try { const snap = await NET.db.ref("board").once("value"); const v = snap.val() || {}; lbData = Object.keys(v).map(k => Object.assign({ uid: k }, v[k])); lbErr = ""; }
+  catch (e) { lbData = null; lbErr = "Не удалось загрузить таблицу"; }
+  drawLb();
+}
+$("lbBtn").addEventListener("click", () => { if (spinning) return; lbData = null; lbErr = ""; drawLb(); $("lb").classList.add("show"); haptic("tap"); netPush(); setTimeout(loadLb, 900); });
+$("lbTabs").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; lbMode = b.dataset.m; [...$("lbTabs").children].forEach(x => x.classList.toggle("on", x === b)); drawLb(); haptic("tick"); });
+$("lbX").addEventListener("click", () => $("lb").classList.remove("show"));
+$("lb").addEventListener("click", e => { if (e.target === $("lb")) $("lb").classList.remove("show"); });
+
 function profileHtml(p, own) {
   const w = wealthOf(p.stars, p.value), r = rankOf(w), pct = r.next ? Math.min(100, Math.round((w - r.from) / (r.next[1] - r.from) * 100)) : 100;
   const best = CAT[BY_KEY[p.bestK]];
@@ -848,7 +902,8 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
   });
-  netPush = () => { if (!NET.ready) return; clearTimeout(pushT); pushT = setTimeout(() => { try { NET.db.ref("players/" + NET.uid).update(snapshotOf()); } catch (e) {} }, 700); };
+  netPush = () => { if (!NET.ready) return; clearTimeout(pushT); pushT = setTimeout(() => { try { const sn = snapshotOf(); NET.db.ref("players/" + NET.uid).update(sn);
+    NET.db.ref("board/" + NET.uid).set({ a: sn.agram, av: sn.av, s: sn.stars, v: sn.value, t: Date.now() }).catch(() => {}); } catch (e) {} }, 700); };
 
   function applyGrant(g) {
     if (!g || typeof g !== "object") return;
@@ -878,11 +933,12 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
           setTimeout(() => { if (!document.hidden) ref.update({ online: true, lastSeen: TS() }).catch(() => {}); }, 4000);
         });
         NET.ready = true;
+        netPush();
         ref.child("firstSeen").once("value").then(s => { if (!s.val()) ref.child("firstSeen").set(TS()).catch(() => {}); }).catch(() => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm(); if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
-        setInterval(() => { if (!document.hidden) ref.update({ lastSeen: TS(), online: true }).catch(() => {}); }, 60000);
+        setInterval(() => { if (!document.hidden) { ref.update({ lastSeen: TS(), online: true }).catch(() => {}); NET.db.ref("board/" + u.uid + "/t").set(Date.now()).catch(() => {}); } }, 60000);
         document.addEventListener("visibilitychange", () => { ref.update({ online: !document.hidden, lastSeen: TS() }).catch(() => {}); });
         window.dispatchEvent(new Event("netready"));
       });
