@@ -61,7 +61,11 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 
 <style>
 main{max-width:520px;margin:0 auto;padding:16px 16px 0}
-.me{display:flex;justify-content:center;margin:0 0 12px}
+.me{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.onl{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;background:var(--s1);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--mut);white-space:nowrap;flex:none}
+.onl[hidden]{display:none}.onl b{color:var(--tx);font-variant-numeric:tabular-nums}
+.onl i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:onlP 1.8s infinite}
+@keyframes onlP{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 .me button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:var(--s1);border:1px solid var(--line);font-weight:700;font-size:13.5px;color:var(--tx);max-width:100%}
 .me button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .me button small{color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap}
@@ -96,7 +100,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .to-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <main>
-  <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></div>
+  <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><span class="onl" id="onl" hidden><i></i><b id="onlN">0</b> онлайн</span></div>
   <div class="stage" id="stage">
     <div class="wheel">
       <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -986,7 +990,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796572500", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796573055", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1058,6 +1062,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         NET.db.ref(".info/connected").on("value", s => {
           if (s.val() !== true) return;
           ref.onDisconnect().update({ online: false, lastSeen: TS() }).then(() => ref.update(snapshotOf())).catch(() => {});
+          const pr = NET.db.ref("online/" + u.uid); pr.onDisconnect().remove().then(() => { if (!document.hidden) pr.set(true); }).catch(() => {});
           // повторно отметиться онлайн: если старая сессия (после перезагрузки) отключилась позже новой
           setTimeout(() => { if (!document.hidden) ref.update({ online: true, lastSeen: TS() }).catch(() => {}); }, 4000);
         });
@@ -1070,7 +1075,10 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
         NET.adminChecked = true;
         setInterval(() => { if (!document.hidden) ref.update({ lastSeen: TS(), online: true }).catch(() => {}); }, 60000);
-        document.addEventListener("visibilitychange", () => { ref.update({ online: !document.hidden, lastSeen: TS() }).catch(() => {}); });
+        document.addEventListener("visibilitychange", () => { ref.update({ online: !document.hidden, lastSeen: TS() }).catch(() => {});
+          const pr = NET.db.ref("online/" + u.uid); (document.hidden ? pr.remove() : pr.set(true)).catch(() => {}); });
+        // счётчик игроков онлайн (виден всем)
+        NET.db.ref("online").on("value", s => { const n = Object.keys(s.val() || {}).length; $("onlN").textContent = fmt(Math.max(1, n)); $("onl").hidden = false; }, () => { $("onl").hidden = true; });
         window.dispatchEvent(new Event("netready"));
       });
     } catch (e) { NET.err = String(e && e.message || e); NET.adminChecked = true; window.dispatchEvent(new Event("netready")); }
