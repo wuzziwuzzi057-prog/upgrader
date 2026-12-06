@@ -302,6 +302,12 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .ag-in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tx);font:700 17px Inter,sans-serif}
 .ag-err{color:var(--bad);font-size:13px;min-height:18px;margin:8px 0 6px}
 .ag-box .go{height:52px;font-size:15px;width:100%}
+.acc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:4px 0 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.acc-tabs button{height:38px;border-radius:11px;border:0;background:transparent;color:var(--mut);font:800 14px Inter,sans-serif}
+.acc-tabs button.on{background:var(--s2);color:var(--tx)}
+.acc-pw{margin-top:8px}.acc-ic{font-size:30px}
+.acc-eye{border:0;background:none;font-size:18px;opacity:.6;padding:0 2px}
+.ph-acc{position:relative;margin-top:6px;color:#7d8696;font-size:12.5px;font-weight:600}
 .ag-cancel{margin-top:10px;width:100%;height:44px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-weight:700;color:var(--mut)}
 </style>
 <div class="ag" id="ag" role="dialog" aria-modal="true" aria-labelledby="agT"><div class="ag-box" id="agForm">
@@ -312,6 +318,17 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="ag-err" id="agErr"></div>
   <button type="button" class="go" id="agGo">ПРОДОЛЖИТЬ</button>
   <button type="button" class="ag-cancel" id="agCancel" hidden>Отмена</button>
+</div></div>
+<div class="ag" id="acc" role="dialog" aria-modal="true" aria-labelledby="accT"><div class="ag-box">
+  <div class="ag-ic acc-ic">🔐</div>
+  <h3 id="accT">Вход в аккаунт</h3>
+  <div class="acc-tabs" id="accTabs"><button type="button" data-t="in" class="on">Вход</button><button type="button" data-t="up">Регистрация</button></div>
+  <p id="accP">Введи юз и пароль своего аккаунта</p>
+  <label class="ag-in"><span>@</span><input id="accU" maxlength="24" placeholder="юз (латиница)" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" aria-label="Юз"></label>
+  <label class="ag-in acc-pw"><span>🔑</span><input id="accPw" type="password" maxlength="64" placeholder="пароль" autocomplete="current-password" enterkeyhint="go" aria-label="Пароль"><button type="button" class="acc-eye" id="accEye" aria-label="Показать пароль">👁</button></label>
+  <div class="ag-err" id="accErr"></div>
+  <button type="button" class="go" id="accGo">ВОЙТИ</button>
+  <button type="button" class="ag-cancel" id="accX" hidden>Отмена</button>
 </div></div>
 <style>
 .adm{position:fixed;inset:0;z-index:50;background:rgba(3,4,6,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
@@ -654,11 +671,12 @@ const markWarn = m => m === "scam" ? '<div class="mk-warn">⚠️ Многие �
 function save() { netPush(); const d = JSON.stringify(S); if (cloud) { try { tg.CloudStorage.setItem(KEY, d); } catch (e) {} } try { localStorage.setItem(KEY, d); } catch (e) {} }
 function apply(raw) {
   try { const d = JSON.parse(raw); if (d && Array.isArray(d.inv)) S = Object.assign(fresh(), d, { inv: d.inv.filter(k => typeof k === "string" && k in BY_KEY) }); } catch (e) {}
-  sel = -1; render(); askAgram();
+  sel = -1; render(); setTimeout(() => askAgram(), 0);
 }
 // ---- «Ваш юз в Аспект Грам» — спрашиваем при первом входе, без ответа играть нельзя ----
 const cleanAg = v => (String(v || "").normalize ? String(v || "").normalize("NFKC") : String(v || "")).trim().replace(/^@+/, "").replace(/\s+/g, "");
 function askAgram(force) {
+  if (!force && accOn()) return;
   if (ADMIN_MODE && !force) { $("ag").classList.remove("show"); return; }
   if (S.agram && !force) { $("ag").classList.remove("show"); return; }
   const changing = !!S.agram;
@@ -678,6 +696,70 @@ $("agGo").addEventListener("click", submitAg);
 $("agIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitAg(); } });
 $("agCancel").addEventListener("click", () => { if (S.agram) $("ag").classList.remove("show"); });
 $("agChip").addEventListener("click", () => { if (!spinning) openProfile(); });
+// ================= АККАУНТЫ (юз + пароль, прогресс хранится в базе и открывается на любом устройстве) =================
+const ACC = { mode: "in", busy: false, switching: false };
+const accEmail = u => u + "@upgrader-game.app";
+const accName = () => { try { return NET.acc || ""; } catch (e) { return ""; } };
+const accOn = () => { try { return !ADMIN_MODE && !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) && ON_SITE && !NET.err; } catch (e) { return false; } };
+const hasProgress = () => (+S.n || 0) > 0 || (+S.stars || 0) > 0 || S.inv.length !== 1 || S.inv[0] !== START_GIFT;
+function accSet(m) {
+  ACC.mode = m; [...$("accTabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === m));
+  $("accT").textContent = m === "in" ? "Вход в аккаунт" : "Создать аккаунт";
+  $("accP").textContent = m === "in" ? "Введи юз и пароль своего аккаунта" : (hasProgress() ? "Придумай юз и пароль — твой текущий прогресс сохранится в аккаунт" : "Придумай юз и пароль — с ними можно войти на любом телефоне или ПК");
+  $("accGo").textContent = m === "in" ? "ВОЙТИ" : "СОЗДАТЬ АККАУНТ";
+  $("accPw").setAttribute("autocomplete", m === "in" ? "current-password" : "new-password"); $("accErr").textContent = "";
+}
+function showAcc(mode, closable) {
+  if (ADMIN_MODE) return;
+  $("ag").classList.remove("show"); accSet(mode || (hasProgress() ? "up" : "in"));
+  if (!$("accU").value) $("accU").value = String(S.agram || "").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 24);
+  $("accPw").value = ""; $("accX").hidden = !closable; $("acc").classList.add("show");
+}
+const accErrText = c => ({ "auth/email-already-in-use": "Этот юз уже занят — выбери другой или войди", "auth/credential-already-in-use": "Этот юз уже занят — выбери другой или войди",
+  "auth/invalid-credential": "Неверный юз или пароль", "auth/wrong-password": "Неверный юз или пароль", "auth/user-not-found": "Неверный юз или пароль", "auth/invalid-email": "Неверный юз или пароль", "auth/invalid-login-credentials": "Неверный юз или пароль",
+  "auth/weak-password": "Пароль минимум 6 символов", "auth/too-many-requests": "Слишком много попыток — подожди немного", "auth/operation-not-allowed": "Вход по паролю ещё не включён в базе",
+  "auth/network-request-failed": "Нет интернета — проверь подключение", "auth/provider-already-linked": "Этот аккаунт уже зарегистрирован", "no-net": "Нет связи с базой — попробуй ещё раз" })[c] || ("Ошибка: " + (c || "неизвестная"));
+const pickAcc = d => { const o = {};
+  if (Array.isArray(d.inv)) o.inv = d.inv.filter(k => typeof k === "string" && k in BY_KEY);
+  for (const k of ["stars", "n", "w", "best", "joined"]) if (isFinite(+d[k])) o[k] = +d[k];
+  for (const k of ["agram", "av", "bestK"]) if (typeof d[k] === "string") o[k] = d[k];
+  if (Array.isArray(d.hist)) o.hist = d.hist; if (Array.isArray(d.stk)) o.stk = d.stk; return o; };
+async function accSubmit() {
+  if (ACC.busy) return;
+  const u = $("accU").value.trim().replace(/^@/, "").toLowerCase(), pw = $("accPw").value, err = t => { $("accErr").textContent = t; haptic("error"); };
+  if (!/^[a-z0-9_]{3,24}$/.test(u)) return err("Юз: 3–24 символа — латинские буквы, цифры и _");
+  if (pw.length < 6) return err("Пароль минимум 6 символов");
+  const A = window.firebase && window.firebase.auth ? window.firebase.auth() : null;
+  if (!A || !NET.db) return err(accErrText("no-net"));
+  ACC.busy = true; const btn = $("accGo"), old = btn.textContent; btn.disabled = true; btn.textContent = "…"; $("accErr").textContent = "";
+  try {
+    if (ACC.mode === "up") {
+      const cur = A.currentUser; if (!cur) throw { code: "no-net" }; if (!cur.isAnonymous) throw { code: "auth/provider-already-linked" };
+      await cur.linkWithCredential(window.firebase.auth.EmailAuthProvider.credential(accEmail(u), pw));
+      NET.acc = u; S.agram = u; save(); $("acc").classList.remove("show"); haptic("success"); toast("Аккаунт @" + u + " создан — прогресс сохранён", "w"); render();
+      if ($("profile").classList.contains("show")) openProfile();
+    } else {
+      ACC.switching = true;
+      const res = await A.signInWithEmailAndPassword(accEmail(u), pw);
+      let d = {}; try { d = (await NET.db.ref("players/" + res.user.uid).once("value")).val() || {}; } catch (e) {}
+      S = Object.assign(fresh(), pickAcc(d)); if (!S.agram) S.agram = u; sel = -1; save();
+      haptic("success"); toast("Вход выполнен: @" + u, "w"); btn.textContent = "ВХОД…";
+      setTimeout(() => location.reload(), 900); return;
+    }
+  } catch (e) { ACC.switching = false; err(accErrText(e && e.code)); }
+  ACC.busy = false; btn.disabled = false; btn.textContent = old;
+}
+async function accLogout() {
+  ACC.switching = true; try { await window.firebase.auth().signOut(); } catch (e) {}
+  S = fresh(); sel = -1; save(); toast("Ты вышел из аккаунта"); setTimeout(() => location.reload(), 700);
+}
+$("accTabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { accSet(b.dataset.t); haptic("tick"); } });
+$("accGo").addEventListener("click", accSubmit);
+$("accPw").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); accSubmit(); } });
+$("accU").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("accPw").focus(); } });
+$("accEye").addEventListener("click", () => { const i = $("accPw"); i.type = i.type === "password" ? "text" : "password"; });
+$("accX").addEventListener("click", () => $("acc").classList.remove("show"));
+window.addEventListener("netready", () => { if (NET.err && !S.agram) askAgram(true); });
 // ---- Окно профиля ----
 const fmtDate = t => t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : "—";
 const histHtml = h => (Array.isArray(h) && h.length) ? h.slice().reverse().map(x => { const a = CAT[BY_KEY[x.f]], b = CAT[BY_KEY[x.t]]; if (!a || !b) return "";
@@ -800,8 +882,8 @@ function profileHtml(p, own) {
       <button class="ph-av" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${esc(p.av || "🙂")}</button>
       <div class="ph-tag">${esc(tag)}</div>
       <div class="ph-name"><span>${p.agram ? esc(p.agram) : "без юзернейма"}</span>${markHtml(p.mark)}${best ? `<img src="${best.img}" alt="">` : ""}</div>
-      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${markWarn(p.mark)}
-      ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button><button id="pfPlay"><b>⚡</b>Апгрейд</button></div>` : ""}
+      <div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${own ? (p.acc ? `<div class="ph-acc">🔐 Аккаунт @${esc(p.acc)} · сохранён</div>` : (accOn() ? '<div class="ph-acc">⚠️ Прогресс не сохранён в аккаунт</div>' : "")) : ""}${markWarn(p.mark)}
+      ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>🛒</b>Магазин</button>${p.acc ? '<button id="pfOut"><b>🚪</b>Выйти</button>' : (accOn() ? '<button id="pfAcc"><b>🔐</b>Аккаунт</button>' : '<button id="pfPlay"><b>⚡</b>Апгрейд</button>')}</div>` : ""}
       <button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
     </div>
     ${own ? `<div class="avpick" id="avPick" hidden>${AVATARS.map(a => `<button data-a="${a}">${a}</button>`).join("")}</div>` : ""}
@@ -817,13 +899,15 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <h4 class="pfh">Последние апгрейды</h4><div class="hist">${histHtml(p.hist)}</div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], acc: accName(), n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
   const avT = () => { $("avPick").hidden = !$("avPick").hidden; }; $("pfAvBtn").addEventListener("click", avT); $("pfAvBtn2").addEventListener("click", avT);
   $("pfShop").addEventListener("click", () => { $("profile").classList.remove("show"); $("shopBtn").click(); });
-  $("pfPlay").addEventListener("click", () => $("profile").classList.remove("show"));
+  if ($("pfPlay")) $("pfPlay").addEventListener("click", () => $("profile").classList.remove("show"));
+  if ($("pfAcc")) $("pfAcc").addEventListener("click", () => { $("profile").classList.remove("show"); showAcc(null, true); });
+  const po = $("pfOut"); if (po) po.addEventListener("click", () => { if (po.dataset.sure) accLogout(); else { po.dataset.sure = "1"; po.innerHTML = "<b>❓</b>Точно?"; haptic("tap"); setTimeout(() => { if (po.isConnected) { delete po.dataset.sure; po.innerHTML = "<b>🚪</b>Выйти"; } }, 3000); } });
   $("avPick").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; S.av = b.dataset.a; save(); render(); openProfile(); haptic("tap"); });
 }
 $("pfX").addEventListener("click", () => $("profile").classList.remove("show"));
@@ -832,7 +916,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796567101", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796567491", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -847,7 +931,7 @@ if (cloud) { try { tg.CloudStorage.getItem(KEY, (err, v) => apply(!err && v ? v 
 // Вставь сюда настройки своего проекта Firebase (см. инструкцию). Пока apiKey пустой — игра работает без базы.
 const FIREBASE_CONFIG = {"apiKey": "AIzaSyA1bZ2giQeCvMP9oPJRiKdEIyo2BwdlVLQ", "authDomain": "upgrader-8dcfe.firebaseapp.com", "databaseURL": "https://upgrader-8dcfe-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "upgrader-8dcfe", "appId": "1:663449499450:web:d87e1dca2fa0ea1e654203"};
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
-const NET = { on: false, ready: false, uid: null, admin: false, db: null, err: "" };
+const NET = { on: false, ready: false, uid: null, admin: false, db: null, err: "", acc: "" };
 const SITE_URL = "https://wuzziwuzzi057-prog.github.io/upgrader/";
 // база работает только на настоящем сайте (и в Telegram, который открывает этот сайт); в предпросмотре Claude или из файла — нет
 const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // работает везде (файл, любой сайт, Telegram), кроме предпросмотра Claude
@@ -874,7 +958,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
   });
-  netPush = () => { if (!NET.ready) return; clearTimeout(pushT); pushT = setTimeout(() => { try { NET.db.ref("players/" + NET.uid).update(snapshotOf()); } catch (e) {} }, 700); };
+  netPush = () => { if (!NET.ready) return; clearTimeout(pushT); pushT = setTimeout(() => { try { if (!ACC.switching) NET.db.ref("players/" + NET.uid).update(snapshotOf()).catch(() => {}); } catch (e) {} }, 700); };
 
   function applyGrant(g) {
     if (!g || typeof g !== "object") return;
@@ -894,7 +978,11 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       window.firebase.initializeApp(FIREBASE_CONFIG);
       NET.db = window.firebase.database();
       window.firebase.auth().onAuthStateChanged(async u => {
-        if (!u || NET.uid === u.uid) return;
+        if (ACC.switching) return;
+        if (!u) { window.firebase.auth().signInAnonymously().catch(e => { NET.err = String(e && e.message || e); window.dispatchEvent(new Event("netready")); }); return; }
+        if (NET.uid === u.uid) return;
+        NET.acc = u.isAnonymous ? "" : String(u.email || "").split("@")[0];
+        if (NET.acc) $("acc").classList.remove("show"); else if (!ADMIN_MODE) showAcc();
         NET.uid = u.uid;
         const ref = NET.db.ref("players/" + u.uid);
         NET.db.ref(".info/connected").on("value", s => {
@@ -914,7 +1002,6 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         document.addEventListener("visibilitychange", () => { ref.update({ online: !document.hidden, lastSeen: TS() }).catch(() => {}); });
         window.dispatchEvent(new Event("netready"));
       });
-      await window.firebase.auth().signInAnonymously();
     } catch (e) { NET.err = String(e && e.message || e); window.dispatchEvent(new Event("netready")); }
   }
   start();
