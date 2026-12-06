@@ -297,6 +297,15 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="sh-h"><h3>Профиль</h3><button class="x" id="pfX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="pfBody"></div>
 </div></div>
+<div class="ag" id="areq" role="alertdialog" aria-modal="true" aria-labelledby="areqT"><div class="ag-box">
+  <div class="ag-ic acc-ic">🛡️</div>
+  <h3 id="areqT">Запрос доступа</h3>
+  <p id="areqTxt"></p>
+  <label class="ag-in"><input id="areqIn" maxlength="10" placeholder="напиши YES" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Подтверждение"></label>
+  <div class="ag-err" id="areqErr"></div>
+  <button type="button" class="go" id="areqGo">ДАТЬ ДОСТУП</button>
+  <button type="button" class="ag-cancel" id="areqNo">Отклонить</button>
+</div></div>
 <div class="adm" id="tpick" role="dialog" aria-modal="true" aria-label="Выбор цели"><div class="sheet">
   <div class="sh-h"><h3>🎯 Выбери цель</h3><button class="x" id="tpX" aria-label="Закрыть">×</button></div>
   <div class="tp-from" id="tpFrom"></div>
@@ -313,6 +322,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 <style>
 .ag{position:fixed;inset:0;z-index:70;background:rgba(3,4,6,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
 .ag.show{display:flex}
+#areq{z-index:200}
 .ag-box{width:100%;max-width:380px;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .ag-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 0 24px var(--glow)}
 .ag-ic svg{width:28px;height:28px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -968,7 +978,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796569585", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796569967", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1050,7 +1060,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
           const mk = JSON.stringify(c.marks || {}); if (mk !== JSON.stringify(MARKS)) { MARKS = c.marks || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
           if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
-        NET.adminChecked = true; document.documentElement.classList.toggle("is-admin", NET.admin);
+        NET.adminChecked = true;
         setInterval(() => { if (!document.hidden) ref.update({ lastSeen: TS(), online: true }).catch(() => {}); }, 60000);
         document.addEventListener("visibilitychange", () => { ref.update({ online: !document.hidden, lastSeen: TS() }).catch(() => {}); });
         window.dispatchEvent(new Event("netready"));
@@ -1067,7 +1077,64 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   const ADMIN_PIN = "474103";   // ← поменяй PIN здесь
   let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {}, pf = "all";
   const adm = $("adm"), body = $("abody");
-  const openAdm = () => { adm.classList.add("show"); if (!unlocked) { $("admPin").hidden = false; $("admMain").hidden = true; body.hidden = true; $("pinIn").value = ""; $("pinErr").textContent = ""; setTimeout(() => $("pinIn").focus(), 50); } else draw(); };
+  // ---- отдельный вход админ-панели: своё «устройство» (анонимный вход только в этом браузере), не зависит от аккаунта игры ----
+  const AN = { ready: false, uid: null, admin: false, owner: false, db: null, err: "", checked: false, started: false, requested: false };
+  const devName = () => (/iPhone|iPad/i.test(navigator.userAgent) ? "iPhone" : /Android/i.test(navigator.userAgent) ? "Android" : /Windows/i.test(navigator.userAgent) ? "Windows ПК" : /Mac/i.test(navigator.userAgent) ? "Mac" : "устройство");
+  async function admStart() {
+    if (AN.started) return; AN.started = true;
+    if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey || !ON_SITE) { AN.checked = true; window.dispatchEvent(new Event("admready")); return; }
+    try { localStorage.setItem("upg_admdev", "1"); } catch (e) {}
+    for (let i = 0; i < 200 && !(window.firebase && window.firebase.initializeApp && NET.db); i++) await new Promise(r => setTimeout(r, 100));
+    if (!window.firebase) { AN.err = "нет связи"; AN.checked = true; window.dispatchEvent(new Event("admready")); return; }
+    const app = window.firebase.initializeApp(FIREBASE_CONFIG, "upgAdmin"), A = app.auth(); AN.db = app.database();
+    A.onAuthStateChanged(async u => {
+      if (!u) { A.signInAnonymously().catch(e => { AN.err = String(e && e.message || e); AN.checked = true; window.dispatchEvent(new Event("admready")); }); return; }
+      if (AN.uid === u.uid) return; AN.uid = u.uid; AN.ready = true;
+      try { AN.admin = (await AN.db.ref("admins/" + u.uid).once("value")).val() === true; } catch (e) { AN.admin = false; }
+      try { AN.owner = (await AN.db.ref("owner/" + u.uid).once("value")).val() === true; } catch (e) { AN.owner = false; }
+      // первый запуск после обновления: старый админ (этот ПК) делает это устройство владельцем; потом доступ — только через YES
+      if (!AN.owner) { for (let i = 0; i < 100 && !NET.adminChecked; i++) await new Promise(r => setTimeout(r, 100));
+        if (NET.admin && NET.db) { try { await NET.db.ref().update({ ["owner/" + u.uid]: true, ["admins/" + u.uid]: true, ["admins/" + NET.uid]: null }); AN.owner = AN.admin = true; NET.admin = false; toast("👑 Этот ПК теперь владелец админ-панели", "w"); } catch (e) {} } }
+      AN.checked = true; document.documentElement.classList.toggle("is-admin", AN.admin);
+      if (AN.owner) watchReq();
+      window.dispatchEvent(new Event("admready"));
+    });
+  }
+  // устройство, где уже открывали панель (например ПК владельца), подключается сразу — чтобы приходили запросы доступа
+  try { if (localStorage.getItem("upg_admdev") === "1") admStart(); } catch (e) {}
+  // ---- запрос доступа с чужого устройства ----
+  function requestAccess() {
+    if (AN.requested) { $("pinErr").textContent = "📨 Запрос отправлен владельцу. Ждём, пока он напишет YES…"; return; }
+    AN.requested = true;
+    AN.db.ref("adminRequests/" + AN.uid).set({ at: window.firebase.database.ServerValue.TIMESTAMP, dev: devName(), name: String(S.agram || "").slice(0, 40), acc: accName() })
+      .then(() => { $("pinErr").textContent = "📨 Запрос отправлен владельцу. Ждём, пока он напишет YES…"; haptic("tap"); })
+      .catch(() => { AN.requested = false; $("pinErr").textContent = "Не удалось отправить запрос — проверь интернет"; });
+    let seen = false;
+    AN.db.ref("adminRequests/" + AN.uid).on("value", s => { if (s.exists()) { seen = true; return; } if (!seen || AN.admin) return;
+      setTimeout(async () => { let ok = false; try { ok = (await AN.db.ref("admins/" + AN.uid).once("value")).val() === true; } catch (e) {}
+        if (ok) { AN.admin = true; document.documentElement.classList.add("is-admin"); AN.db.ref("adminRequests/" + AN.uid).off(); toast("✅ Владелец дал доступ к админ-панели", "w"); unlock(); }
+        else { AN.requested = false; seen = false; $("pinErr").textContent = "⛔ Владелец отказал в доступе"; haptic("error"); } }, 600); }, () => {});
+  }
+  // ---- владелец: всплывающее окно «напиши YES» ----
+  let reqQ = [], reqCur = null;
+  function watchReq() {
+    AN.db.ref("adminRequests").on("value", s => { const v = s.val() || {}; reqQ = Object.keys(v).map(k => ({ uid: k, ...v[k] })).sort((a, b) => (a.at || 0) - (b.at || 0)); showReq(); }, () => {});
+  }
+  function showReq() {
+    const box = $("areq");
+    if (reqCur && !reqQ.find(r => r.uid === reqCur.uid)) reqCur = null;
+    if (!reqCur) reqCur = reqQ[0] || null;
+    if (!reqCur) { box.classList.remove("show"); return; }
+    const r = reqCur, when = r.at ? new Date(r.at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
+    $("areqTxt").innerHTML = `Кто-то пытается открыть <b>админ-панель</b>:<br><b>${esc(r.dev || "устройство")}</b>${r.acc ? " · аккаунт @" + esc(r.acc) : r.name ? " · @" + esc(r.name) : ""}${when ? " · " + when : ""}<br><small>ID: ${esc(r.uid)}</small>${reqQ.length > 1 ? `<br><small>Ещё запросов: ${reqQ.length - 1}</small>` : ""}`;
+    if (!box.classList.contains("show")) { $("areqIn").value = ""; $("areqErr").textContent = ""; box.classList.add("show"); haptic("warning"); toast("⚠️ Запрос доступа к админ-панели"); }
+  }
+  $("areqGo").addEventListener("click", () => { const r = reqCur; if (!r) return;
+    if ($("areqIn").value.trim().toUpperCase() !== "YES") { $("areqErr").textContent = "Чтобы дать доступ, напиши YES"; haptic("error"); return; }
+    AN.db.ref().update({ ["admins/" + r.uid]: true, ["adminRequests/" + r.uid]: null }).then(() => { toast("✅ Доступ выдан: " + (r.dev || "устройство"), "w"); reqCur = null; $("areq").classList.remove("show"); }).catch(e => { $("areqErr").textContent = "Ошибка: " + e.message; }); });
+  $("areqNo").addEventListener("click", () => { const r = reqCur; if (!r) return; AN.db.ref("adminRequests/" + r.uid).remove().then(() => { toast("Запрос отклонён"); reqCur = null; $("areq").classList.remove("show"); }).catch(() => {}); });
+  $("areqIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("areqGo").click(); } });
+  const openAdm = () => { admStart(); adm.classList.add("show"); if (!unlocked) { $("admPin").hidden = false; $("admMain").hidden = true; body.hidden = true; $("pinIn").value = ""; $("pinErr").textContent = ""; setTimeout(() => $("pinIn").focus(), 50); } else draw(); };
   const closeAdm = () => { adm.classList.remove("show"); };   // наблюдение за игроками продолжается — чтобы приходили уведомления «зашёл»
   // вход: 5 нажатий на логотип (паузы до 1 сек) ИЛИ удержать логотип 1 секунду ИЛИ ссылка с #admin
   const logo = $("logo"); let pressT = 0, lastUp = 0;
@@ -1085,15 +1152,15 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   const digits = v => { let out = ""; const str = String(v || ""); const t = str.normalize ? str.normalize("NFKC") : str; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); let d = -1; for (const z of [0x30, 0x660, 0x6F0, 0x7C0, 0x966, 0x9E6, 0xFF10]) if (c >= z && c <= z + 9) d = c - z; if (d >= 0) out += d; } return out; };
   const unlock = () => {
     // настоящая защита — в базе: панель открывается только если этот аккаунт записан в admins
-    if (!NET.adminChecked) { $("pinErr").textContent = NET.on ? "Проверяю права админа…" : "Админ-панель работает только с базой (на сайте или в Telegram)"; if (NET.on) window.addEventListener("netready", () => { if (digits($("pinIn").value) === digits(ADMIN_PIN)) unlock(); }, { once: true }); return; }
-    if (!NET.admin) { $("pinErr").textContent = "⛔ Нет прав админа. Войди в аккаунт админа."; haptic("error"); return; }
+    if (!AN.checked) { $("pinErr").textContent = NET.on ? "Проверяю права админа…" : "Админ-панель работает только с базой (на сайте или в Telegram)"; if (NET.on) window.addEventListener("admready", () => { if (digits($("pinIn").value) === digits(ADMIN_PIN)) unlock(); }, { once: true }); return; }
+    if (!AN.admin) { if (AN.ready) requestAccess(); else { $("pinErr").textContent = "Нет связи с базой — проверь интернет"; haptic("error"); } return; }
     unlocked = true; $("admPin").hidden = true; $("admMain").hidden = false; body.hidden = false; haptic("success"); draw(); };
   const tryPin = final => { const v = digits($("pinIn").value); if (v === digits(ADMIN_PIN)) { unlock(); return; } if (final) { $("pinErr").textContent = v ? "Неверный PIN (введено " + v.length + " цифр)" : "Введи PIN"; haptic("error"); } else $("pinErr").textContent = ""; };
   $("pinIn").addEventListener("input", () => tryPin(false));
   $("pinGo").addEventListener("click", () => tryPin(true));
   $("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); tryPin(true); } });
   $("atabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; view = null; pick = false; $("atabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); });
-  window.addEventListener("netready", () => { if (adm.classList.contains("show") && unlocked) draw(); });
+  window.addEventListener("admready", () => { if (adm.classList.contains("show") && unlocked) draw(); });
 
   const card = (it, extra) => `<div class="agift" style="--c:${it.c}">${extra || ""}<img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b><em class="num">⭐ ${fmt(it.v)}</em></div>`;
   const giftPicker = (onPick, hint) => {
@@ -1120,26 +1187,26 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   }
   setInterval(flushJoins, 2000);
   function watch() {
-    if (playersRef || !NET.ready || !NET.admin) return;
-    playersRef = NET.db.ref("players");
+    if (playersRef || !AN.ready || !AN.admin) return;
+    playersRef = AN.db.ref("players");
     playersRef.on("value", s => {
       players = s.val() || {};
       const nowOn = new Set(Object.keys(players).filter(u => isOn(players[u])));
-      if (seenOnline) for (const u of nowOn) if (!seenOnline.has(u) && u !== NET.uid) pendingJoin[u] = Date.now();
+      if (seenOnline) for (const u of nowOn) if (!seenOnline.has(u) && u !== AN.uid) pendingJoin[u] = Date.now();
       seenOnline = nowOn;
       flushJoins();
       if (tab === "players" && adm.classList.contains("show")) draw();
-    }, err => { NET.err = String(err && err.message || err); players = {}; draw(); });
+    }, err => { AN.err = String(err && err.message || err); players = {}; draw(); });
   }
   function unwatch() { if (playersRef) { playersRef.off(); playersRef = null; } }
-  const grant = (uid, g) => NET.db.ref("grants/" + uid).push({ ...g, at: window.firebase.database.ServerValue.TIMESTAMP });
+  const grant = (uid, g) => AN.db.ref("grants/" + uid).push({ ...g, at: window.firebase.database.ServerValue.TIMESTAMP });
 
   function drawPlayers() {
     if (!ON_SITE) { body.innerHTML = `<div class="empty"><b>Здесь база не работает</b><p>Это предпросмотр Claude — он блокирует интернет. Открой игру как HTML-файл, на сайте или в Telegram-боте — там база работает.</p><a class="go" href="${SITE_URL}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;width:auto;height:50px;padding:0 22px;font-size:14px">ОТКРЫТЬ ИГРУ</a><p style="margin-top:10px;font-size:12px;user-select:all;-webkit-user-select:all">${SITE_URL}</p></div>`; return; }
     if (!NET.on) { body.innerHTML = `<p class="ainfo">База данных не подключена. Вставь настройки Firebase в index.html (строка <b>FIREBASE_CONFIG</b>) — инструкция в файле SETUP.</p>`; return; }
-    if (!NET.ready) { body.innerHTML = NET.err ? `<p class="ainfo"><b>Нет связи с базой данных.</b><br>Проверь интернет и перезапусти игру. Если не помогает — открой игру по ссылке сайта или в Telegram-боте.</p><p class="ainfo" style="opacity:.6">${esc(NET.err)}</p>` : `<p class="ainfo">Подключение к базе…</p>`; return; }
-    if (!NET.admin) { body.innerHTML = `<p class="ainfo">Это устройство ещё не администратор базы. Добавь этот ID в раздел <b>admins</b> в Firebase (значение <b>true</b>), потом перезапусти игру:</p>
-      <div class="arow"><code class="uid" id="myUid">${esc(NET.uid)}</code><button class="abtn" id="copyUid">Копировать</button></div>`; bindCopy(); return; }
+    if (!AN.ready) { body.innerHTML = AN.err ? `<p class="ainfo"><b>Нет связи с базой данных.</b><br>Проверь интернет и перезапусти игру. Если не помогает — открой игру по ссылке сайта или в Telegram-боте.</p><p class="ainfo" style="opacity:.6">${esc(AN.err)}</p>` : `<p class="ainfo">Подключение к базе…</p>`; return; }
+    if (!AN.admin) { body.innerHTML = `<p class="ainfo">Это устройство не админ. Доступ даёт только владелец (написав YES). ID устройства:</p>
+      <div class="arow"><code class="uid" id="myUid">${esc(AN.uid)}</code><button class="abtn" id="copyUid">Копировать</button></div>`; bindCopy(); return; }
     watch();
     if (view) return drawPlayer(view);
     const DAY = 24 * 3600 * 1000;
@@ -1188,14 +1255,14 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen, mark: MARKS[uid] }), false)}`;
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
       $("pgive").addEventListener("click", () => { pick = true; q = ""; draw(); });
-      $("pmark").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m, ref = NET.db.ref("config/marks/" + uid);
+      $("pmark").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m, ref = AN.db.ref("config/marks/" + uid);
         (m ? ref.set(m) : ref.remove()).then(() => { if (m) MARKS[uid] = m; else delete MARKS[uid]; toast(m ? "Отметка поставлена: " + (m === "verified" ? "галочка" : m.toUpperCase()) : "Отметка снята", "w"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); haptic("tap"); });
       $("pstarsGo").addEventListener("click", () => { const raw = String($("pstars").value || "").replace(/[^0-9-]/g, ""); const n = parseInt(raw, 10); if (!n) { toast("Введи число звёзд", "l"); return; } grant(uid, { t: "stars", n }).then(() => { toast((n > 0 ? "Выдано ⭐ " : "Забрано ⭐ ") + fmt(Math.abs(n)) + " → " + who(p), "w"); $("pstars").value = ""; }).catch(err => toast("Ошибка: " + err.message, "l")); });
       const r = $("preset"); r.addEventListener("click", () => { if (r.dataset.sure) { grant(uid, { t: "reset" }).then(() => toast("Прогресс игрока сброшен")).catch(err => toast("Ошибка: " + err.message, "l")); delete r.dataset.sure; r.textContent = "Сбросить"; } else { r.dataset.sure = "1"; r.textContent = "Точно?"; } });
     }
     $("pback").addEventListener("click", () => { view = null; pick = false; draw(); });
   }
-  function bindCopy() { const b = $("copyUid"); if (b) b.addEventListener("click", () => { try { navigator.clipboard.writeText(NET.uid).then(() => toast("ID скопирован", "w"), () => toast("Выдели ID и скопируй вручную")); } catch (e) { toast("Выдели ID и скопируй вручную"); } }); }
+  function bindCopy() { const b = $("copyUid"); if (b) b.addEventListener("click", () => { try { navigator.clipboard.writeText(AN.uid).then(() => toast("ID скопирован", "w"), () => toast("Выдели ID и скопируй вручную")); } catch (e) { toast("Выдели ID и скопируй вручную"); } }); }
 
   function draw() {
     if (tab === "players") { drawPlayers(); return; }
@@ -1211,7 +1278,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       const g = $("ainvGrid"); if (g) g.addEventListener("click", e => { const b = e.target.closest(".del"); if (!b || spinning) return; S.inv.splice(+b.dataset.i, 1); sel = -1; save(); render(); draw(); });
       const c = $("aclear"); if (c) c.addEventListener("click", () => { if (spinning) return; S.inv = []; sel = -1; save(); render(); draw(); toast("Инвентарь очищен"); });
     } else {
-      const global = NET.ready && NET.admin;
+      const global = AN.ready && AN.admin;
       body.innerHTML = `
         <div class="arow"><div><label>Результат апгрейдов</label><small>Только на этом устройстве, для проверки</small></div>
           <div class="seg" id="aforce">${[["fair","Честно"],["win","Победа"],["lose","Проигрыш"]].map(([v, l]) => `<button data-v="${v}" class="${ADM.force === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
@@ -1223,10 +1290,16 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         <div class="arow"><div><label>Мои звёзды: ⭐ ${fmt(S.stars || 0)}</label><small>Добавить себе звёзды</small></div><span class="rng"><input id="mystars" type="tel" inputmode="numeric" placeholder="1000" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="mystarsGo">+ ⭐</button></span></div>
         <div class="arow"><div><label>Моя статистика</label><small>Апгрейды ${S.n} · победы ${S.w} · лучший ⭐ ${fmt(S.best)}</small></div><button class="abtn" id="astats">Обнулить</button></div>
         <div class="arow"><div><label>Начать заново</label><small>Только мишка, всё остальное удалится</small></div><button class="abtn red" id="areset">Сбросить</button></div>
-        ${NET.uid ? `<div class="arow"><div><label>ID этого устройства</label><small><code class="uid" id="myUid">${esc(NET.uid)}</code></small></div><button class="abtn" id="copyUid">Копировать</button></div>` : ""}`;
+        ${AN.uid ? `<div class="arow"><div><label>ID этого устройства</label><small><code class="uid" id="myUid">${esc(AN.uid)}</code></small></div><button class="abtn" id="copyUid">Копировать</button></div>` : ""}
+        ${AN.owner ? `<h4 class="pfh" style="margin-top:16px">👑 Устройства с доступом</h4><div id="admList"><p class="ainfo">Загрузка…</p></div>` : ""}`;
+      if (AN.owner) AN.db.ref("admins").once("value").then(sn => { const v = sn.val() || {}, el = $("admList"); if (!el) return;
+        const ids = Object.keys(v).filter(k => v[k] === true);
+        el.innerHTML = ids.map(k => `<div class="arow"><div><label>${k === AN.uid ? "👑 Этот ПК (владелец)" : "Устройство"}</label><small><code class="uid">${esc(k)}</code></small></div>${k === AN.uid ? "" : `<button class="abtn red" data-rm="${esc(k)}">Убрать доступ</button>`}</div>`).join("") || '<p class="ainfo">Нет</p>';
+        el.addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; AN.db.ref("admins/" + b.dataset.rm).remove().then(() => { toast("Доступ убран"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); });
+      }).catch(() => {});
       $("aforce").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ADM.force = b.dataset.v; saveAdm(); draw(); });
       const rng = (id, key) => { const r = $(id); r.addEventListener("input", () => { ADM[key] = +r.value / 100; $(id + "O").textContent = r.value + "%"; applyAdm(); saveAdm(); if (!spinning) render(); });
-        r.addEventListener("change", () => { if (NET.ready && NET.admin) NET.db.ref("config").update({ [key]: ADM[key] }).then(() => toast("Сохранено для всех игроков", "w")).catch(e => toast("Ошибка: " + e.message, "l")); }); };
+        r.addEventListener("change", () => { if (AN.ready && AN.admin) AN.db.ref("config").update({ [key]: ADM[key] }).then(() => toast("Сохранено для всех игроков", "w")).catch(e => toast("Ошибка: " + e.message, "l")); }); };
       rng("aedge", "edge"); rng("amax", "max");
       $("aagram").addEventListener("click", () => { closeAdm(); askAgram(true); });
       $("mystarsGo").addEventListener("click", () => { const n = parseInt(String($("mystars").value || "").replace(/[^0-9-]/g, ""), 10); if (!n) { toast("Введи число звёзд", "l"); return; } S.stars = Math.max(0, (+S.stars || 0) + n); save(); render(); draw(); toast("Твой баланс: ⭐ " + fmt(S.stars), "w"); });
