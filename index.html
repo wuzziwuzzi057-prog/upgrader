@@ -150,6 +150,32 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .go:active{transform:scale(.98)}
 .go:disabled{opacity:.4;cursor:default;transform:none}.go:disabled::after{display:none}
 .trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.duelb{display:block;width:100%;margin-top:8px;background:linear-gradient(135deg,#2a1240,#141a33);border-color:#6b3fd1;color:#d9c6ff}
+.duelo{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,4,10,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.duelo[hidden]{display:none}
+.du-box{width:100%;max-width:440px;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.du-h{font:900 18px Unbounded,Inter,sans-serif;margin-bottom:12px}
+.du-sides{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.du-side{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border-radius:18px;background:var(--s2);border:1px solid var(--line);min-width:0;transition:transform .3s,box-shadow .3s,opacity .3s}
+.du-side.a{--dc:#b6ff3b}.du-side.b{--dc:#5aa7ff}
+.du-side .av{font-size:22px}.du-side .nm{font-weight:800;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-side img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.du-side .gn{font-size:12px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.du-side .gv{font-weight:800;font-size:13px}
+.du-side .ch{font:900 18px Unbounded,Inter,sans-serif;color:var(--dc)}
+.du-side.win{transform:scale(1.06);box-shadow:0 0 0 2px var(--dc),0 0 26px color-mix(in srgb,var(--dc) 55%,transparent)}.du-side.lose{opacity:.4}
+.du-side.empty{justify-content:center;min-height:170px;color:var(--mut);font-size:13px;border-style:dashed}
+.du-vs{font:900 16px Unbounded,Inter,sans-serif;color:#ff5d8f}
+.du-bar{position:relative;display:flex;height:16px;border-radius:99px;overflow:visible;margin:18px 4px 8px;background:var(--s2)}
+.du-bar i{display:block;height:100%}.du-bar i:first-child{background:#b6ff3b;border-radius:99px 0 0 99px}.du-bar i:nth-child(2){background:#5aa7ff;border-radius:0 99px 99px 0}
+.du-bar b{position:absolute;top:-7px;width:4px;height:30px;margin-left:-2px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff;left:0}
+.du-msg{min-height:22px;font-weight:800;margin:6px 0 12px;color:var(--mut)}
+.du-msg.w{color:var(--ac)}.du-msg.l{color:var(--bad)}
+.du-btns{display:grid;gap:8px}
+.drow{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:8px}
+.drow img{width:46px;height:46px;object-fit:contain}.drow .dm{flex:1;min-width:0}.drow .dm b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drow .dm small{display:block;color:var(--mut);font-size:12px}
+.drow button{flex:none;height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--ac);color:var(--on);font:800 13px Inter,sans-serif}
+.drow button:disabled{opacity:.4}
+.dmine{padding:12px;border-radius:16px;border:1px dashed #6b3fd1;background:rgba(107,63,209,.12);margin-bottom:10px;font-size:13px;color:#d9c6ff}
 .tbtn{height:48px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
 .tbtn:disabled{opacity:.4;cursor:default}
 .tbtn.sure{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -267,6 +293,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <button class="go" id="go" disabled>АПГРЕЙД</button>
   <button type="button" class="fastsw" id="fastSw" aria-pressed="false"><i></i><span>⚡ Быстрый спин</span></button>
   <div class="trade"><button class="tbtn" id="sellBtn" disabled>Продать</button><button class="tbtn shopb" id="shopBtn">🛒 Магазин</button></div>
+  <button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль 1v1</button>
   <div class="stats">
     <div class="stat"><small>Апгрейдов</small><b class="num" id="stN">0</b></div>
     <div class="stat"><small>Побед</small><b class="num" id="stW">0</b></div>
@@ -312,6 +339,17 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="ag-err" id="areqErr"></div>
   <button type="button" class="go" id="areqGo">ДАТЬ ДОСТУП</button>
   <button type="button" class="ag-cancel" id="areqNo">Отклонить</button>
+</div></div>
+<div class="adm" id="duels" role="dialog" aria-modal="true" aria-label="Дуэли"><div class="sheet">
+  <div class="sh-h"><h3>⚔️ Дуэли 1v1</h3><button class="x" id="duX" aria-label="Закрыть">×</button></div>
+  <div class="abody" id="duBody"></div>
+</div></div>
+<div class="duelo" id="duelO" hidden><div class="du-box">
+  <div class="du-h" id="duH">⚔️ Дуэль</div>
+  <div class="du-sides"><div class="du-side a" id="duA"></div><div class="du-vs">VS</div><div class="du-side b" id="duB"></div></div>
+  <div class="du-bar" id="duBar"><i id="duBarA"></i><i id="duBarB"></i><b id="duPtr"></b></div>
+  <div class="du-msg" id="duMsg"></div>
+  <div class="du-btns"><button type="button" class="go" id="duBtnOk" hidden>OK</button><button type="button" class="ag-cancel" id="duBtnCancel" hidden>Отменить дуэль</button><button type="button" class="ag-cancel" id="duBtnHide" hidden>Свернуть</button></div>
 </div></div>
 <div class="adm" id="tpick" role="dialog" aria-modal="true" aria-label="Выбор цели"><div class="sheet">
   <div class="sh-h"><h3>🎯 Выбери цель</h3><button class="x" id="tpX" aria-label="Закрыть">×</button></div>
@@ -538,7 +576,7 @@ $("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * 
 // ---- Состояние (подарки хранятся по названию) ----
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const START_GIFT = "5170233102089322756";   // стартовый подарок: Teddy Bear
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [] });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null });
 let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
@@ -990,7 +1028,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796573055", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796573829", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1085,6 +1123,136 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   }
   if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey || !ON_SITE) NET.adminChecked = true;
   start();
+}
+
+// ================= ДУЭЛИ 1v1 =================
+// Оба ставят по подарку. Шанс = цена твоего подарка / сумма двух. Победитель забирает оба подарка.
+// Честный жребий без сервера: создатель заранее публикует хэш секрета, соперник добавляет своё случайное число,
+// потом создатель раскрывает секрет. Результат = хэш(секрет + число) — заранее его не знает никто.
+{
+  const DU = { all: {}, shown: {}, anim: false, ready: false };
+  const sha = async t => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); };
+  const rnd = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2, "0")).join(""); };
+  const gv = k => (k in BY_KEY ? CAT[BY_KEY[k]] : null);
+  const TS = () => window.firebase.database.ServerValue.TIMESTAMP;
+  const me = () => ({ uid: NET.uid, name: String(S.agram || "Игрок").slice(0, 40), av: String(S.av || "🙂").slice(0, 8) });
+  const chanceA = d => { const a = gv(d.a && d.a.k), b = gv(d.b && d.b.k); if (!a || !b) return 0.5; return a.v / (a.v + b.v); };
+  async function result(d) {
+    if (!d || !d.a || !d.b) return null;
+    if (d.forfeit) return { w: "b", r: null };
+    if (!d.reveal) return null;
+    const a = gv(d.a.k), b = gv(d.b.k);
+    if ((await sha(d.reveal)) !== d.a.commit || !a) return { w: "b", r: null };
+    if (!b) return { w: "a", r: null };
+    const h = await sha(d.reveal + "|" + d.b.rand), r = parseInt(h.slice(0, 8), 16) / 4294967296;
+    return { w: r < a.v / (a.v + b.v) ? "a" : "b", r };
+  }
+  const sideHtml = (p, pct) => { if (!p) return '<span>Ждём соперника…</span>'; const g = gv(p.k);
+    return `<span class="av">${esc(p.av || "🙂")}</span><span class="nm">@${esc(p.name || "игрок")}</span>${g ? `<img src="${g.img}" alt=""><span class="gn">${esc(g.n)}</span><span class="gv">⭐ ${fmt(g.v)}</span>` : ""}<span class="ch">${pct}</span>`; };
+  function showO(d, opts) {
+    const o = $("duelO"), pa = d.b ? chanceA(d) : 1;
+    $("duA").className = "du-side a"; $("duB").className = "du-side b" + (d.b ? "" : " empty");
+    $("duA").innerHTML = sideHtml(d.a, d.b ? pctText(pa) : ""); $("duB").innerHTML = sideHtml(d.b, d.b ? pctText(1 - pa) : "");
+    $("duBarA").style.width = (pa * 100) + "%"; $("duBarB").style.width = ((1 - pa) * 100) + "%"; $("duBar").style.visibility = d.b ? "visible" : "hidden";
+    $("duPtr").style.transition = "none"; $("duPtr").style.left = "50%";
+    $("duMsg").className = "du-msg"; $("duMsg").textContent = opts.msg || "";
+    $("duBtnOk").hidden = !opts.ok; $("duBtnCancel").hidden = !opts.cancel; $("duBtnHide").hidden = !opts.hide;
+    o.hidden = false;
+  }
+  function animate(d, res, mine) {
+    return new Promise(done => {
+      const ptr = $("duPtr"), pa = chanceA(d), dur = FAST ? 1100 : 3600;
+      const target = res.r != null ? res.r : (res.w === "a" ? pa / 2 : pa + (1 - pa) / 2);
+      ptr.style.transition = "none"; ptr.style.left = "0%"; void ptr.offsetWidth;
+      // стрелка несколько раз пробегает полосу и останавливается на выпавшем числе
+      const sweeps = FAST ? 1 : 3; let i = 0;
+      const step = () => { if (i < sweeps) { ptr.style.transition = `left ${dur / (sweeps + 1) / 1000}s ease-in-out`; ptr.style.left = (i % 2 ? "0%" : "100%"); i++; haptic("tick"); setTimeout(step, dur / (sweeps + 1)); }
+        else { ptr.style.transition = `left ${dur / (sweeps + 1) / 1000}s cubic-bezier(.2,.8,.2,1)`; ptr.style.left = (target * 100) + "%"; setTimeout(fin, dur / (sweeps + 1) + 150); } };
+      const fin = () => { const winA = res.w === "a"; $("duA").classList.add(winA ? "win" : "lose"); $("duB").classList.add(winA ? "lose" : "win");
+        const iWon = (mine === "a") === winA, wg = gv(winA ? d.b.k : d.a.k);
+        $("duMsg").className = "du-msg " + (iWon ? "w" : "l");
+        $("duMsg").textContent = d.forfeit ? (iWon ? "🏆 Соперник вышел — победа твоя!" : "Ты не успел — поражение") : iWon ? "🏆 ПОБЕДА! +" + (wg ? wg.n : "подарок") : "💀 Поражение — подарок ушёл сопернику";
+        haptic(iWon ? "success" : "error"); if (iWon) burst((gv(winA ? d.a.k : d.b.k) || {}).c || "#b6ff3b");
+        $("duBtnOk").hidden = false; $("duBtnCancel").hidden = true; $("duBtnHide").hidden = true; done(); };
+      setTimeout(step, 250);
+    });
+  }
+  async function settle(id, d, mine) {
+    if (DU.shown[id]) return; const res = await result(d); if (!res) return; DU.shown[id] = 1;
+    DU.anim = true; showO(d, { msg: "Крутим…" }); await animate(d, res, mine); DU.anim = false;
+    const iWon = res.w === mine;
+    if (S.esc && S.esc.id === id) { if (iWon) { S.inv.push(d.a.k, d.b.k); } S.esc = null; S.hist = (Array.isArray(S.hist) ? S.hist : []).slice(-19); save(); render(); }
+    toast(iWon ? "⚔️ Ты выиграл дуэль!" : "⚔️ Дуэль проиграна", iWon ? "w" : "l");
+    try { await NET.db.ref("duels/" + id + "/claimed/" + NET.uid).set(true); } catch (e) {}
+    const other = mine === "a" ? d.b.uid : d.a.uid;
+    if (d.claimed && d.claimed[other]) NET.db.ref("duels/" + id).remove().catch(() => {});
+  }
+  async function tick() {
+    if (!NET.ready || !DU.ready) return;
+    const e = S.esc;
+    if (e) {
+      const d = DU.all[e.id];
+      if (!d || !d.a) { if (!DU.shown[e.id]) { S.inv.push(e.k); S.esc = null; save(); render(); toast("Дуэль отменена — подарок вернулся"); $("duelO").hidden = true; } return; }
+      if (e.role === "a" && d.b && !d.reveal && !d.forfeit && !DU.revealing) { DU.revealing = 1;
+        try { NET.db.ref("duels/" + e.id).onDisconnect().cancel(); } catch (x) {}
+        NET.db.ref("duels/" + e.id + "/reveal").set(e.secret).catch(() => {}).finally(() => { DU.revealing = 0; }); }
+      if (e.role === "b" && d.b && !d.reveal && !d.forfeit && Date.now() - (+d.b.at || Date.now()) > 26000) NET.db.ref("duels/" + e.id + "/forfeit").set(true).catch(() => {});
+      if (!DU.anim && (d.reveal || d.forfeit)) { settle(e.id, d, e.role); return; }
+      if (!DU.anim && !$("duelO").hidden && !DU.shown[e.id]) showO(d, e.role === "a" ? (d.b ? { msg: "Соперник найден!" } : { msg: "Ждём соперника… Не закрывай игру", cancel: true, hide: true }) : { msg: "Ждём, пока соперник крутанёт…" });
+    }
+    // убрать за собой завершённые дуэли
+    for (const [id, d] of Object.entries(DU.all)) if (d && d.a && d.b && d.claimed && d.claimed[d.a.uid] && d.claimed[d.b.uid] && (d.a.uid === NET.uid || d.b.uid === NET.uid)) NET.db.ref("duels/" + id).remove().catch(() => {});
+  }
+  function drawList() {
+    if (!$("duels").classList.contains("show")) return;
+    const body = $("duBody");
+    if (!NET.ready) { body.innerHTML = '<p class="ainfo">Дуэли работают онлайн — подключение к базе…</p>'; return; }
+    const my = sel >= 0 ? itemOf(sel) : null, now = Date.now();
+    const open = Object.entries(DU.all).filter(([id, d]) => d && d.a && !d.b && d.a.uid !== NET.uid && gv(d.a.k) && now - (+d.a.at || now) < 30 * 60e3).sort((x, y) => gv(y[1].a.k).v - gv(x[1].a.k).v);
+    const mine = S.esc ? DU.all[S.esc.id] : null;
+    body.innerHTML = (mine ? `<div class="dmine">⚔️ У тебя идёт дуэль (${esc((gv(S.esc.k) || {}).n || "")}). <button class="abtn" id="duOpenMine">Открыть</button></div>` :
+      `<div class="dmine">${my ? `Твоя ставка: <b>${esc(my.n)}</b> · ⭐ ${fmt(my.v)}` : "Выбери подарок в инвентаре — это будет твоя ставка"}<br><small>Шанс = цена твоего подарка ÷ сумма двух подарков. Победитель забирает оба.</small>
+        <div style="margin-top:8px"><button class="go" id="duCreate" ${my ? "" : "disabled"} style="height:44px;font-size:14px">⚔️ Создать дуэль</button></div></div>`) +
+      `<h4 class="pfh">Открытые дуэли (${open.length})</h4>` +
+      (open.map(([id, d]) => { const g = gv(d.a.k), c = my ? my.v / (my.v + g.v) : 0;
+        return `<div class="drow"><img src="${g.img}" alt=""><div class="dm"><b>${esc(d.a.av || "🙂")} @${esc(d.a.name || "игрок")}</b><small>${esc(g.n)} · ⭐ ${fmt(g.v)}</small></div><button data-join="${esc(id)}" ${my && !mine ? "" : "disabled"}>${my ? "Принять · " + pctText(c) : "Принять"}</button></div>`; }).join("")
+        || '<p class="ainfo">Пока никто не создал дуэль. Создай свою — другие игроки увидят её здесь.</p>');
+  }
+  async function create() {
+    if (sel < 0 || S.esc || spinning) return; const g = itemOf(sel), id = Date.now().toString(36) + rnd().slice(0, 6), secret = rnd();
+    const b = $("duCreate"); if (b) { b.disabled = true; b.textContent = "…"; }
+    try {
+      await NET.db.ref().update({ ["duels/" + id + "/a"]: { ...me(), k: g.k, commit: await sha(secret), at: TS() }, ["duels/" + id + "/at"]: TS() });
+      const i = S.inv.indexOf(g.k); if (i >= 0) S.inv.splice(i, 1); sel = -1; S.esc = { id, k: g.k, role: "a", secret }; save(); render();
+      NET.db.ref("duels/" + id).onDisconnect().remove().catch(() => {});
+      $("duels").classList.remove("show"); haptic("success"); showO({ a: DU.all[id] ? DU.all[id].a : { ...me(), k: g.k } }, { msg: "Ждём соперника… Не закрывай игру", cancel: true, hide: true });
+    } catch (e) { toast("Не удалось создать дуэль: " + (e.message || e), "l"); drawList(); }
+  }
+  async function join(id) {
+    const d = DU.all[id]; if (sel < 0 || S.esc || spinning || !d || d.b) return; const g = itemOf(sel);
+    try {
+      await NET.db.ref("duels/" + id + "/b").set({ ...me(), k: g.k, rand: rnd(), at: TS() });
+      const i = S.inv.indexOf(g.k); if (i >= 0) S.inv.splice(i, 1); sel = -1; S.esc = { id, k: g.k, role: "b" }; save(); render();
+      $("duels").classList.remove("show"); haptic("success"); showO({ a: d.a, b: { ...me(), k: g.k } }, { msg: "Соперник найден! Крутим…" });
+    } catch (e) { toast("Эту дуэль уже кто-то принял", "l"); drawList(); }
+  }
+  $("duelBtn").addEventListener("click", () => { if (spinning) return; if (S.esc && DU.all[S.esc.id]) { $("duelO").hidden = false; tick(); return; } $("duels").classList.add("show"); drawList(); haptic("tap"); });
+  $("duX").addEventListener("click", () => $("duels").classList.remove("show"));
+  $("duels").addEventListener("click", e => { if (e.target === $("duels")) { $("duels").classList.remove("show"); return; }
+    if (e.target.closest("#duCreate")) return create();
+    if (e.target.closest("#duOpenMine")) { $("duels").classList.remove("show"); $("duelO").hidden = false; tick(); return; }
+    const j = e.target.closest("[data-join]"); if (j) join(j.dataset.join); });
+  $("duBtnOk").addEventListener("click", () => { $("duelO").hidden = true; });
+  $("duBtnHide").addEventListener("click", () => { $("duelO").hidden = true; toast("Дуэль ждёт соперника — кнопка «Дуэль 1v1», чтобы открыть"); });
+  $("duBtnCancel").addEventListener("click", () => { if (!S.esc || S.esc.role !== "a") return; const id = S.esc.id;
+    NET.db.ref("duels/" + id).remove().then(() => { $("duelO").hidden = true; }).catch(() => toast("Соперник уже принял дуэль", "l")); });
+  // подписка на дуэли, когда база подключена
+  const startDuels = () => { if (!NET.ready || DU.started) return; DU.started = 1;
+    NET.db.ref("duels").on("value", s => { DU.all = s.val() || {}; DU.ready = true; drawList(); tick(); }, () => {});
+    setInterval(tick, 3000); };
+  window.addEventListener("netready", startDuels); setTimeout(startDuels, 1500);
+  // если игра открылась и у тебя незавершённая дуэль — показать её
+  window.addEventListener("netready", () => { if (S.esc) setTimeout(() => { $("duelO").hidden = false; tick(); }, 1200); });
 }
 
 // ================= АДМИН-ПАНЕЛЬ =================
