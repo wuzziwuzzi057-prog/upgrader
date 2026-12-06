@@ -182,6 +182,12 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .it.hasbd.sel{box-shadow:0 0 0 2px var(--ac),0 0 18px color-mix(in srgb,var(--ac) 40%,transparent)}
 .slot.hasbd .smdl,.slot.hasbd b,.slot.hasbd small,.slot.hasbd .num{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .du-bd{display:grid;place-items:center;width:84px;height:84px;border-radius:18px}
+.mv-box{max-width:380px}
+.mv-prev{width:140px;height:140px;margin:6px auto 8px;border-radius:24px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);transition:background .25s}
+.mv-prev img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.mv-name{font-weight:800;margin-bottom:8px}
+.mv-l{display:block;text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;margin:8px 2px 4px}
+.mv-sel{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:600 15px Inter,sans-serif;padding:0 12px;margin-bottom:4px}
 .mdl{display:block;font-size:10.5px;font-weight:700;color:#c8a6ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
 .smdl{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#c8a6ff;min-height:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbtn{height:48px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
@@ -339,6 +345,15 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="sh-h"><h3>Профиль</h3><button class="x" id="pfX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="pfBody"></div>
 </div></div>
+<div class="ag" id="mvar" role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="ag-box mv-box">
+  <h3 id="mvT">Модель и фон</h3>
+  <div class="mv-prev" id="mvPrev"><img id="mvImg" alt=""></div>
+  <div class="mv-name" id="mvName"></div>
+  <label class="mv-l">Модель</label><select id="mvModel" class="mv-sel"></select>
+  <label class="mv-l">Фон</label><select id="mvBd" class="mv-sel"></select>
+  <button type="button" class="go" id="mvGo">ВЫДАТЬ</button>
+  <button type="button" class="ag-cancel" id="mvX">Отмена</button>
+</div></div>
 <div class="ag" id="areq" role="alertdialog" aria-modal="true" aria-labelledby="areqT"><div class="ag-box">
   <div class="ag-ic acc-ic">🛡️</div>
   <h3 id="areqT">Запрос доступа</h3>
@@ -376,6 +391,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .ag{position:fixed;inset:0;z-index:70;background:rgba(3,4,6,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
 .ag.show{display:flex}
 #areq{z-index:200}
+#mvar{z-index:210}
 .ag-box{width:100%;max-width:380px;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .ag-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 0 24px var(--glow)}
 .ag-ic svg{width:28px;height:28px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1077,7 +1093,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796583736", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796583901", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1123,7 +1139,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
 
   function applyGrant(g) {
     if (!g || typeof g !== "object") return;
-    if (g.t === "give" && g.k in BY_KEY) { S.inv.push(modelOf(g.k) ? g.k : rollModel(g.k)); toast("🎁 Админ выдал тебе: " + CAT[BY_KEY[g.k]].n, "w"); haptic("success"); }
+    if (g.t === "give" && g.k in BY_KEY) { const gk = modelOf(g.k) ? (bdOf(g.k) ? g.k : String(g.k).split("|")[0] + "|" + rollBd()) : rollModel(g.k); S.inv.push(gk); const gg = giftOf(gk); toast("🎁 Админ выдал тебе: " + gg.n + (gg.mi ? " · " + gg.mi.n : "") + (gg.bd ? " · " + gg.bd.n : ""), "w"); haptic("success"); }
     else if (g.t === "remove" && typeof g.k === "string") { const i = S.inv.indexOf(g.k); if (i >= 0) { S.inv.splice(i, 1); if (sel === i) sel = -1; else if (sel > i) sel--; } }
     else if (g.t === "stars" && isFinite(+g.n)) { const n = Math.trunc(+g.n); S.stars = Math.max(0, (+S.stars || 0) + n); toast((n >= 0 ? "⭐ Админ выдал тебе " : "⭐ Админ забрал ") + fmt(Math.abs(n)) + " звёзд", n >= 0 ? "w" : ""); haptic("success"); }
     else if (g.t === "reset") { S = Object.assign(fresh(), { agram: S.agram }); sel = -1; toast("Админ сбросил твой прогресс"); }
@@ -1411,13 +1427,30 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   window.addEventListener("admready", () => { if (adm.classList.contains("show") && unlocked) draw(); });
 
   const card = (it, extra) => `<div class="agift${it.bd ? " hasbd" : ""}" style="--c:${it.c}${bdStyle(it)}">${extra || ""}<img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></div>`;
+  // выбор модели и фона перед выдачей (🎲 = случайно)
+  const chooseVariant = (it, cb) => {
+    const L = MODELS[it.k]; if (!L || !L.length) { cb(it.k, it.n); return; }
+    const ms = $("mvModel"), bs = $("mvBd");
+    ms.innerHTML = '<option value="">🎲 Случайная модель</option>' + L.map((x, i) => `<option value="${i}">${esc(x[0])} · ${permText(x[1])}</option>`).join("");
+    bs.innerHTML = '<option value="">🎲 Случайный фон</option>' + BACKDROPS.map((x, i) => `<option value="${i}">${esc(x[0])} · ${bdPct({ p: x[3] })}</option>`).join("");
+    const upd = () => { const mi = ms.value === "" ? null : +ms.value, bi = bs.value === "" ? null : +bs.value;
+      $("mvImg").src = mi == null || L[mi][2] === 0 ? it.img : MODEL_DIR + mslug(it.k) + "/" + mi + ".webp";
+      $("mvPrev").style.background = bi == null ? "" : bdBg({ c1: BACKDROPS[bi][1], c2: BACKDROPS[bi][2] });
+      $("mvName").textContent = it.n + " · " + (mi == null ? "случайная модель" : L[mi][0]) + " · " + (bi == null ? "случайный фон" : BACKDROPS[bi][0]); };
+    ms.onchange = upd; bs.onchange = upd; upd();
+    $("mvGo").onclick = () => { const mi = ms.value === "" ? null : +ms.value, bi = bs.value === "" ? null : +bs.value;
+      let k = rollModel(it.k); const m = mi == null ? modelOf(k) : L[mi][0], b = bi == null ? (bdOf(k) || {}).n || rollBd() : BACKDROPS[bi][0];
+      k = it.k + "#" + m + "|" + b; $("mvar").classList.remove("show"); cb(k, it.n + " · " + m + " · " + b); };
+    $("mvX").onclick = () => $("mvar").classList.remove("show");
+    $("mvar").classList.add("show");
+  };
   const giftPicker = (onPick, hint) => {
     const list = CAT.slice().reverse().filter(it => !q || it.n.toLowerCase().includes(q));
     body.insertAdjacentHTML("beforeend", `<input class="asearch" id="aq" placeholder="Поиск подарка (${CAT.length})" value="${esc(q)}" autocomplete="off">
       <div class="agrid" id="apick">${list.map(it => `<button data-k="${it.k}" class="apickb">${card(it)}</button>`).join("") || `<p class="ainfo">Ничего не найдено</p>`}</div>
       <p class="ainfo">${hint}</p>`);
     const aq = $("aq"); aq.addEventListener("input", () => { q = aq.value.trim().toLowerCase(); const pos = aq.selectionStart; draw(); const n = $("aq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } });
-    $("apick").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) onPick(CAT[BY_KEY[b.dataset.k]]); });
+    $("apick").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { const it = CAT[BY_KEY[b.dataset.k]]; chooseVariant(it, (gk, label) => onPick(Object.assign({}, it, { gk, label }))); } });
   };
   const ago = t => { if (!t) return "давно"; const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return "только что"; if (s < 3600) return Math.floor(s / 60) + " мин назад"; if (s < 86400) return Math.floor(s / 3600) + " ч назад"; return Math.floor(s / 86400) + " дн назад"; };
   const isOn = p => p && p.online === true && (!p.lastSeen || Date.now() - p.lastSeen < 5 * 60 * 1000);
@@ -1490,7 +1523,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       <small>Апгрейдов ${+p.n || 0} · побед ${+p.w || 0} · лучший ⭐ ${fmt(+p.best || 0)}</small></div></div>`;
     if (pick) {
       body.innerHTML = head + `<div class="arow"><label>Выдать подарок</label><button class="abtn" id="pcancel">Отмена</button></div>`;
-      giftPicker(it => { grant(uid, { t: "give", k: it.k }).then(() => toast("Отправлено: " + it.n + " → " + (p.name || "игрок"), "w")).catch(e => toast("Ошибка: " + e.message, "l")); haptic("tap"); }, "Подарок появится у игрока, как только он откроет игру (сразу, если он онлайн).");
+      giftPicker(it => { grant(uid, { t: "give", k: it.gk }).then(() => toast("Отправлено: " + it.label + " → " + (p.name || "игрок"), "w")).catch(e => toast("Ошибка: " + e.message, "l")); haptic("tap"); }, "Подарок появится у игрока, как только он откроет игру (сразу, если он онлайн).");
       $("pcancel").addEventListener("click", () => { pick = false; draw(); });
     } else {
       const order = inv.map((k, i) => i).sort((a, b) => CAT[BY_KEY[inv[b]]].v - CAT[BY_KEY[inv[a]]].v);
@@ -1516,7 +1549,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "give") {
       body.innerHTML = "";
-      giftPicker(it => { S.inv.push(rollModel(it.k)); save(); render(); haptic("tap"); toast("Выдан тебе: " + it.n, "w"); }, "Нажми на подарок, чтобы добавить его в свой инвентарь.");
+      giftPicker(it => { S.inv.push(it.gk); save(); render(); haptic("tap"); toast("Выдан тебе: " + it.label, "w"); }, "Нажми на подарок, чтобы добавить его в свой инвентарь.");
     } else if (tab === "inv") {
       const order = S.inv.map((_, i) => i).sort((a, b) => itemOf(b).v - itemOf(a).v);
       body.innerHTML = S.inv.length
