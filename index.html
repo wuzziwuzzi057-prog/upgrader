@@ -150,7 +150,9 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .go:active{transform:scale(.98)}
 .go:disabled{opacity:.4;cursor:default;transform:none}.go:disabled::after{display:none}
 .trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
-.duelb{display:block;width:100%;margin-top:8px;background:linear-gradient(135deg,#2a1240,#141a33);border-color:#6b3fd1;color:#d9c6ff}
+.trade2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.promob{background:linear-gradient(135deg,#123326,#0f1d2a);border-color:#2f9e6e;color:#b8ffd9}
+.duelb{display:block;width:100%;background:linear-gradient(135deg,#2a1240,#141a33);border-color:#6b3fd1;color:#d9c6ff}
 .duelo{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,4,10,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .duelo[hidden]{display:none}
 .du-box{width:100%;max-width:440px;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -425,7 +427,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <button class="go" id="go" disabled>АПГРЕЙД</button>
   <button type="button" class="fastsw" id="fastSw" aria-pressed="false"><i></i><span>⚡ Быстрый спин</span></button>
   <div class="trade"><button class="tbtn" id="sellBtn" disabled>Продать</button><button class="tbtn shopb" id="shopBtn">🛒 Магазин</button></div>
-  <button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль 1v1</button>
+  <div class="trade2"><button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль 1v1</button><button type="button" class="tbtn promob" id="promoBtn">🎟 Промокод</button></div>
   <div class="stats">
     <div class="stat"><small>Апгрейдов</small><b class="num" id="stN">0</b></div>
     <div class="stat"><small>Побед</small><b class="num" id="stW">0</b></div>
@@ -1321,6 +1323,7 @@ async function redeemPromo() {
   } finally { $("prGo").disabled = false; }
 }
 $("prGo").addEventListener("click", redeemPromo);
+$("promoBtn").addEventListener("click", () => { if (spinning) return; $("prIn").value = ""; $("prErr").textContent = ""; $("promo").classList.add("show"); haptic("tap"); setTimeout(() => $("prIn").focus(), 100); });
 $("prIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); redeemPromo(); } });
 $("prX").addEventListener("click", () => $("promo").classList.remove("show"));
 // ---- Карточка подарка как в Telegram ----
@@ -1358,7 +1361,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796591143", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796591219", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
