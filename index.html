@@ -830,6 +830,18 @@ $("pfX").addEventListener("click", () => $("profile").classList.remove("show"));
 $("profile").addEventListener("click", e => { if (e.target === $("profile")) $("profile").classList.remove("show"); });
 let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
+// ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
+(function () {
+  const BUILD = "1796567101", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
+  const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
+    v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
+    if (location.href.startsWith(SITE)) { const k = "upg_upd_" + v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+      const u = new URL(location.href); u.searchParams.set("v", v); location.replace(u.toString()); }
+    else toast("Вышла новая версия игры — открой её по ссылке или скачай новый файл");
+  }).catch(() => {});
+  check(); document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+})();
 if (cloud) { try { tg.CloudStorage.getItem(KEY, (err, v) => apply(!err && v ? v : local)); } catch (e) { apply(local); } } else apply(local);
 // ================= БАЗА ДАННЫХ (Firebase) =================
 // Вставь сюда настройки своего проекта Firebase (см. инструкцию). Пока apiKey пустой — игра работает без базы.
