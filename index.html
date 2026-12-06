@@ -164,6 +164,9 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .pfhero{position:relative;overflow:hidden;margin-bottom:12px;padding:26px 12px 16px;border-radius:22px;text-align:center;background:radial-gradient(70% 55% at 50% 30%,#2a2f3a 0%,#15181f 70%,#0e1015 100%);border:1px solid var(--line)}
 .mk{display:inline-flex;align-items:center;vertical-align:middle;flex:none;margin-left:5px}
 .mk-v svg{width:1.05em;height:1.05em;min-width:16px;min-height:16px}
+.mk-a{height:18px;padding:0 6px;border-radius:5px;background:linear-gradient(135deg,#7b5cff,#3d7bff);color:#fff;font:900 10.5px/1 Inter,sans-serif;letter-spacing:.5px;box-shadow:0 0 10px rgba(110,90,255,.45)}
+.mk-o{height:18px;padding:0 6px;border-radius:5px;background:linear-gradient(135deg,#ffe27a,#f5a623 55%,#d4800f);color:#3a2400;font:900 10.5px/1 Inter,sans-serif;letter-spacing:.5px;box-shadow:0 0 12px rgba(245,166,35,.55);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.ph-name .mk-a,.ph-name .mk-o{height:22px;font-size:12.5px;padding:0 7px;border-radius:6px}
 .mk-s{height:18px;padding:0 5px;border:1.5px solid #ff4d4f;color:#ff4d4f;border-radius:5px;font:800 10.5px/1 Inter,sans-serif;letter-spacing:.4px}
 .ph-name .mk-s{height:22px;font-size:12.5px;padding:0 6px;border-width:2px;border-radius:6px}.ph-name .mk-v svg{width:26px;height:26px}
 .mk-warn{position:relative;margin:10px 4px 0;padding:9px 12px;border-radius:12px;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.35);color:#ff8a8c;font-size:12.5px;font-weight:600;line-height:1.35}
@@ -385,6 +388,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .arow:last-child{border:0}
 .arow label{font-weight:700;font-size:14px}.arow small{display:block;color:var(--mut);font-size:12px;font-weight:500;margin-top:2px}
 .seg{display:flex;gap:4px;flex:none}
+#pmark{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
 .seg button{height:36px;padding:0 10px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
 .seg button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .rng{display:flex;align-items:center;gap:10px;flex:none}
@@ -727,7 +731,8 @@ let MARKS = {};
 const myUid = () => { try { return NET.uid; } catch (e) { return null; } };
 const BADGE_PATH = (() => { let d = ""; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 10.2 : 12; d += (i ? "L" : "M") + (12 + r * Math.cos(a)).toFixed(2) + " " + (12 + r * Math.sin(a)).toFixed(2); } return d + "Z"; })();
 const markHtml = m => m === "verified" ? `<span class="mk mk-v" title="Верифицирован"><svg viewBox="0 0 24 24"><path d="${BADGE_PATH}" fill="#2f9bff"/><path d="M7.6 12.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
-  : m === "scam" ? '<span class="mk mk-s">SCAM</span>' : m === "fake" ? '<span class="mk mk-s">FAKE</span>' : "";
+  : m === "scam" ? '<span class="mk mk-s">SCAM</span>' : m === "fake" ? '<span class="mk mk-s">FAKE</span>'
+  : m === "admin" ? '<span class="mk mk-a" title="Администратор">ADMIN</span>' : m === "owner" ? '<span class="mk mk-o" title="Владелец">👑 OWNER</span>' : "";
 const markWarn = m => m === "scam" ? '<div class="mk-warn">⚠️ Многие пользователи сообщили, что этот аккаунт — мошенник. Будьте осторожны, особенно если он просит у вас звёзды или подарки.</div>'
   : m === "fake" ? '<div class="mk-warn">⚠️ Этот аккаунт выдаёт себя за другого человека или проект.</div>' : "";
 function save() { netPush(); const d = JSON.stringify(S); if (cloud) { try { tg.CloudStorage.setItem(KEY, d); } catch (e) {} } try { localStorage.setItem(KEY, d); } catch (e) {} }
@@ -978,7 +983,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796571575", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796572039", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1261,7 +1266,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     } else {
       const order = inv.map((k, i) => i).sort((a, b) => CAT[BY_KEY[inv[b]]].v - CAT[BY_KEY[inv[a]]].v);
       const cm = MARKS[uid] || "";
-      body.innerHTML = head + `<div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
+      body.innerHTML = head + `<div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["admin", "ADMIN"], ["owner", "👑 OWNER"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
         <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button></span></div>
         <div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
         <div class="agrid" id="pinv">${order.map(i => card(CAT[BY_KEY[inv[i]]], `<button class="del" data-k="${inv[i]}" aria-label="Забрать">✕</button>`)).join("") || `<p class="ainfo">Инвентарь пуст.</p>`}</div>
@@ -1270,7 +1275,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
       $("pgive").addEventListener("click", () => { pick = true; q = ""; draw(); });
       $("pmark").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m, ref = AN.db.ref("config/marks/" + uid);
-        (m ? ref.set(m) : ref.remove()).then(() => { if (m) MARKS[uid] = m; else delete MARKS[uid]; toast(m ? "Отметка поставлена: " + (m === "verified" ? "галочка" : m.toUpperCase()) : "Отметка снята", "w"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); haptic("tap"); });
+        (m ? ref.set(m) : ref.remove()).then(() => { if (m) MARKS[uid] = m; else delete MARKS[uid]; toast(m ? "Отметка поставлена: " + (m === "verified" ? "галочка" : m === "owner" ? "👑 OWNER" : m.toUpperCase()) : "Отметка снята", "w"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); haptic("tap"); });
       $("pstarsGo").addEventListener("click", () => { const raw = String($("pstars").value || "").replace(/[^0-9-]/g, ""); const n = parseInt(raw, 10); if (!n) { toast("Введи число звёзд", "l"); return; } grant(uid, { t: "stars", n }).then(() => { toast((n > 0 ? "Выдано ⭐ " : "Забрано ⭐ ") + fmt(Math.abs(n)) + " → " + who(p), "w"); $("pstars").value = ""; }).catch(err => toast("Ошибка: " + err.message, "l")); });
       const r = $("preset"); r.addEventListener("click", () => { if (r.dataset.sure) { grant(uid, { t: "reset" }).then(() => toast("Прогресс игрока сброшен")).catch(err => toast("Ошибка: " + err.message, "l")); delete r.dataset.sure; r.textContent = "Сбросить"; } else { r.dataset.sure = "1"; r.textContent = "Точно?"; } });
     }
