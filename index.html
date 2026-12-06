@@ -183,6 +183,14 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .slot.hasbd .smdl,.slot.hasbd b,.slot.hasbd small,.slot.hasbd .num{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .du-bd{display:grid;place-items:center;width:84px;height:84px;border-radius:18px}
 .mv-box{max-width:380px}
+.mv-amt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.mv-amt button{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:800 15px Inter,sans-serif}.mv-amt button.on{border-color:var(--ac);color:var(--ac)}
+.mv-rnd{width:100%;height:44px;margin-top:8px;border-radius:14px;border:1px dashed #6b3fd1;background:rgba(107,63,209,.14);color:#d9c6ff;font:800 14px Inter,sans-serif}
+.pqg{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:18px}
+.pqg:active{transform:scale(.92)}
+.recent{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:4px}
+.recent button{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 4px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 12.5px Inter,sans-serif;white-space:nowrap}
+.recent img{width:32px;height:32px;object-fit:contain}
 .mv-prev{width:140px;height:140px;margin:6px auto 8px;border-radius:24px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);transition:background .25s}
 .mv-prev img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 .mv-name{font-weight:800;margin-bottom:8px}
@@ -349,9 +357,11 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <h3 id="mvT">Модель и фон</h3>
   <div class="mv-prev" id="mvPrev"><img id="mvImg" alt=""></div>
   <div class="mv-name" id="mvName"></div>
-  <label class="mv-l">Модель</label><select id="mvModel" class="mv-sel"></select>
-  <label class="mv-l">Фон</label><select id="mvBd" class="mv-sel"></select>
+  <div id="mvSel"><label class="mv-l">Модель</label><select id="mvModel" class="mv-sel"></select>
+  <label class="mv-l">Фон</label><select id="mvBd" class="mv-sel"></select></div>
+  <label class="mv-l">Сколько штук</label><div class="mv-amt" id="mvAmt"><button data-n="1" class="on">1</button><button data-n="3">3</button><button data-n="5">5</button><button data-n="10">10</button></div>
   <button type="button" class="go" id="mvGo">ВЫДАТЬ</button>
+  <button type="button" class="mv-rnd" id="mvRnd">🎲 Выдать случайную модель и фон</button>
   <button type="button" class="ag-cancel" id="mvX">Отмена</button>
 </div></div>
 <div class="ag" id="areq" role="alertdialog" aria-modal="true" aria-labelledby="areqT"><div class="ag-box">
@@ -474,7 +484,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .pfilt button b{color:var(--tx);margin-left:2px}.pfilt button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.pfilt button.on b{color:var(--on)}
 .newtag{display:inline-block;font:800 9.5px Inter,sans-serif;letter-spacing:.4px;padding:2px 6px;border-radius:6px;background:var(--ac2);color:#002a24;vertical-align:2px;margin-left:4px}
 .prow.isnew{border-color:color-mix(in srgb,var(--ac2) 55%,var(--line))}
-.prow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
+.prow{display:grid;grid-template-columns:44px minmax(0,1fr) auto 40px;align-items:center;gap:10px;width:100%;text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
 .pav{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);font:800 18px Unbounded,Inter,sans-serif}
 .pav.big{width:56px;height:56px;font-size:22px;flex:none}
 .pav i{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#59656a;border:3px solid var(--s2)}
@@ -1093,7 +1103,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796583901", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796584780", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1429,28 +1439,35 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   const card = (it, extra) => `<div class="agift${it.bd ? " hasbd" : ""}" style="--c:${it.c}${bdStyle(it)}">${extra || ""}<img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></div>`;
   // выбор модели и фона перед выдачей (🎲 = случайно)
   const chooseVariant = (it, cb) => {
-    const L = MODELS[it.k]; if (!L || !L.length) { cb(it.k, it.n); return; }
-    const ms = $("mvModel"), bs = $("mvBd");
+    const L = MODELS[it.k] || [], has = L.length > 0, ms = $("mvModel"), bs = $("mvBd"); let amt = 1;
+    $("mvSel").hidden = !has; $("mvRnd").hidden = !has;
     ms.innerHTML = '<option value="">🎲 Случайная модель</option>' + L.map((x, i) => `<option value="${i}">${esc(x[0])} · ${permText(x[1])}</option>`).join("");
     bs.innerHTML = '<option value="">🎲 Случайный фон</option>' + BACKDROPS.map((x, i) => `<option value="${i}">${esc(x[0])} · ${bdPct({ p: x[3] })}</option>`).join("");
+    [...$("mvAmt").children].forEach(b => b.classList.toggle("on", b.dataset.n === "1"));
+    $("mvAmt").onclick = e => { const b = e.target.closest("[data-n]"); if (!b) return; amt = +b.dataset.n; [...$("mvAmt").children].forEach(x => x.classList.toggle("on", x === b)); };
     const upd = () => { const mi = ms.value === "" ? null : +ms.value, bi = bs.value === "" ? null : +bs.value;
-      $("mvImg").src = mi == null || L[mi][2] === 0 ? it.img : MODEL_DIR + mslug(it.k) + "/" + mi + ".webp";
+      $("mvImg").src = !has || mi == null || L[mi][2] === 0 ? it.img : MODEL_DIR + mslug(it.k) + "/" + mi + ".webp";
       $("mvPrev").style.background = bi == null ? "" : bdBg({ c1: BACKDROPS[bi][1], c2: BACKDROPS[bi][2] });
-      $("mvName").textContent = it.n + " · " + (mi == null ? "случайная модель" : L[mi][0]) + " · " + (bi == null ? "случайный фон" : BACKDROPS[bi][0]); };
+      $("mvName").textContent = has ? it.n + " · " + (mi == null ? "случайная модель" : L[mi][0]) + " · " + (bi == null ? "случайный фон" : BACKDROPS[bi][0]) : it.n + " · ⭐ " + fmt(it.v); };
     ms.onchange = upd; bs.onchange = upd; upd();
-    $("mvGo").onclick = () => { const mi = ms.value === "" ? null : +ms.value, bi = bs.value === "" ? null : +bs.value;
-      let k = rollModel(it.k); const m = mi == null ? modelOf(k) : L[mi][0], b = bi == null ? (bdOf(k) || {}).n || rollBd() : BACKDROPS[bi][0];
-      k = it.k + "#" + m + "|" + b; $("mvar").classList.remove("show"); cb(k, it.n + " · " + m + " · " + b); };
+    const make = (mi, bi) => { if (!has) return it.k; const k = rollModel(it.k), m = mi == null ? modelOf(k) : L[mi][0], b = bi == null ? (bdOf(k) || {}).n || rollBd() : BACKDROPS[bi][0]; return it.k + "#" + m + "|" + b; };
+    const fin = (mi, bi) => { const keys = Array.from({ length: amt }, () => make(mi, bi)); $("mvar").classList.remove("show");
+      try { const r = JSON.parse(localStorage.getItem("upg_recent") || "[]").filter(x => x !== it.k); r.unshift(it.k); localStorage.setItem("upg_recent", JSON.stringify(r.slice(0, 8))); } catch (e) {}
+      const g = giftOf(keys[0]); cb(keys, (amt > 1 ? amt + "× " : "") + it.n + (g && g.mi && amt === 1 ? " · " + g.mi.n + " · " + g.bd.n : "")); };
+    $("mvGo").onclick = () => fin(ms.value === "" ? null : +ms.value, bs.value === "" ? null : +bs.value);
+    $("mvRnd").onclick = () => fin(null, null);
     $("mvX").onclick = () => $("mvar").classList.remove("show");
     $("mvar").classList.add("show");
   };
   const giftPicker = (onPick, hint) => {
     const list = CAT.slice().reverse().filter(it => !q || it.n.toLowerCase().includes(q));
-    body.insertAdjacentHTML("beforeend", `<input class="asearch" id="aq" placeholder="Поиск подарка (${CAT.length})" value="${esc(q)}" autocomplete="off">
+    let rec = []; try { rec = JSON.parse(localStorage.getItem("upg_recent") || "[]").filter(k => k in BY_KEY); } catch (e) {}
+    body.insertAdjacentHTML("beforeend", `${rec.length && !q ? `<label class="mv-l">Недавние</label><div class="recent" id="arec">${rec.map(k => { const it = CAT[BY_KEY[k]]; return `<button data-k="${esc(k)}"><img src="${it.img}" alt="">${esc(it.n)}</button>`; }).join("")}</div>` : ""}<input class="asearch" id="aq" placeholder="Поиск подарка (${CAT.length})" value="${esc(q)}" autocomplete="off">
       <div class="agrid" id="apick">${list.map(it => `<button data-k="${it.k}" class="apickb">${card(it)}</button>`).join("") || `<p class="ainfo">Ничего не найдено</p>`}</div>
       <p class="ainfo">${hint}</p>`);
     const aq = $("aq"); aq.addEventListener("input", () => { q = aq.value.trim().toLowerCase(); const pos = aq.selectionStart; draw(); const n = $("aq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } });
-    $("apick").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { const it = CAT[BY_KEY[b.dataset.k]]; chooseVariant(it, (gk, label) => onPick(Object.assign({}, it, { gk, label }))); } });
+    $("apick").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { const it = CAT[BY_KEY[b.dataset.k]]; chooseVariant(it, (keys, label) => onPick(Object.assign({}, it, { keys, label }))); } });
+    const ar = $("arec"); if (ar) ar.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { const it = CAT[BY_KEY[b.dataset.k]]; chooseVariant(it, (keys, label) => onPick(Object.assign({}, it, { keys, label }))); } });
   };
   const ago = t => { if (!t) return "давно"; const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return "только что"; if (s < 3600) return Math.floor(s / 60) + " мин назад"; if (s < 86400) return Math.floor(s / 3600) + " ч назад"; return Math.floor(s / 86400) + " дн назад"; };
   const isOn = p => p && p.online === true && (!p.lastSeen || Date.now() - p.lastSeen < 5 * 60 * 1000);
@@ -1502,7 +1519,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     const row = p => `<button class="prow${isNew(p) ? " isnew" : ""}" data-u="${esc(p.uid)}">
         <span class="pav">${esc(p.av || (p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
         <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${markHtml(MARKS[p.uid])}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
-        <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span></button>`;
+        <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span><span class="pqg" role="button" aria-label="Выдать подарок">🎁</span></button>`;
     const tabsF = [["all", "Игроки"], ["on", "Онлайн"], ["new", "Новые 24ч"], ["guests", "Гости"]];
     body.innerHTML = `<div class="pstats"><div><b class="num">${counts.on}</b><small>онлайн сейчас</small></div><div><b class="num">${counts.all}</b><small>игроков</small></div><div><b class="num">${counts.new}</b><small>новых за 24ч</small></div></div>
       <div class="pfilt" id="pfilt">${tabsF.map(([k, l]) => `<button data-f="${k}" class="${pf === k ? "on" : ""}">${l} <b>${counts[k]}</b></button>`).join("")}</div>
@@ -1511,7 +1528,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       ${pf === "all" && counts.guests ? `<p class="ainfo">Ещё ${counts.guests} ${counts.guests === 1 ? "гость" : "гостей"} без юзернейма — во вкладке «Гости» (открыли игру, но не ввели юз).</p>` : ""}`;
     $("pfilt").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { pf = b.dataset.f; draw(); } });
     const apq = $("apq"); apq.addEventListener("input", () => { pq = apq.value.trim().toLowerCase(); const pos = apq.selectionStart; draw(); const n = $("apq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } });
-    $("plist").addEventListener("click", e => { const b = e.target.closest(".prow"); if (b) { view = b.dataset.u; pick = false; q = ""; draw(); } });
+    $("plist").addEventListener("click", e => { const b = e.target.closest(".prow"); if (b) { view = b.dataset.u; pick = !!e.target.closest(".pqg"); q = ""; draw(); } });
   }
   function drawPlayer(uid) {
     const p = players[uid];
@@ -1523,7 +1540,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
       <small>Апгрейдов ${+p.n || 0} · побед ${+p.w || 0} · лучший ⭐ ${fmt(+p.best || 0)}</small></div></div>`;
     if (pick) {
       body.innerHTML = head + `<div class="arow"><label>Выдать подарок</label><button class="abtn" id="pcancel">Отмена</button></div>`;
-      giftPicker(it => { grant(uid, { t: "give", k: it.gk }).then(() => toast("Отправлено: " + it.label + " → " + (p.name || "игрок"), "w")).catch(e => toast("Ошибка: " + e.message, "l")); haptic("tap"); }, "Подарок появится у игрока, как только он откроет игру (сразу, если он онлайн).");
+      giftPicker(it => { Promise.all(it.keys.map(k => grant(uid, { t: "give", k }))).then(() => toast("Отправлено: " + it.label + " → " + (p.name || "игрок"), "w")).catch(e => toast("Ошибка: " + e.message, "l")); haptic("tap"); }, "Подарок появится у игрока, как только он откроет игру (сразу, если он онлайн).");
       $("pcancel").addEventListener("click", () => { pick = false; draw(); });
     } else {
       const order = inv.map((k, i) => i).sort((a, b) => CAT[BY_KEY[inv[b]]].v - CAT[BY_KEY[inv[a]]].v);
@@ -1549,7 +1566,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "give") {
       body.innerHTML = "";
-      giftPicker(it => { S.inv.push(it.gk); save(); render(); haptic("tap"); toast("Выдан тебе: " + it.label, "w"); }, "Нажми на подарок, чтобы добавить его в свой инвентарь.");
+      giftPicker(it => { S.inv.push(...it.keys); save(); render(); haptic("tap"); toast("Выдано тебе: " + it.label, "w"); }, "Нажми на подарок, чтобы добавить его в свой инвентарь.");
     } else if (tab === "inv") {
       const order = S.inv.map((_, i) => i).sort((a, b) => itemOf(b).v - itemOf(a).v);
       body.innerHTML = S.inv.length
