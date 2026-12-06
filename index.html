@@ -521,7 +521,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // Ñ
   const snapshotOf = () => ({
     ...profile(),
     agram: String(S.agram || "").slice(0, 40),
-    src: location.protocol === "file:" ? "file" : (tg && tg.initData ? "telegram" : "site"),
+    src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
     inv: S.inv.slice(0, 500),
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),

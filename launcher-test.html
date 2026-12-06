@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>UPGRADER</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070a; overflow: hidden; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #msg { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; color: #eef4f2; font: 600 16px/1.5 system-ui, sans-serif; }
+  #msg.show { display: grid; }
+  #msg b { display: block; font-size: 20px; margin-bottom: 8px; }
+  #msg button { margin-top: 18px; height: 50px; padding: 0 26px; border: 0; border-radius: 14px; font: 800 15px system-ui; color: #0b1200; background: linear-gradient(135deg, #b6ff3c, #2ee6c8); cursor: pointer; }
+  #load { position: fixed; inset: 0; display: grid; place-items: center; color: #7d8c88; font: 600 15px system-ui; pointer-events: none; }
+</style>
+</head>
+<body>
+<!-- Этот файл открывает игру с сайта, чтобы работала база данных (игроки видны в админ-панели) -->
+<div id="load">Загрузка UPGRADER…</div>
+<iframe id="game" title="UPGRADER" allow="clipboard-write; fullscreen"></iframe>
+<div id="msg"><div><b>Нет интернета</b>Для игры нужно подключение к интернету.<br><button id="retry">Повторить</button></div></div>
+<script>
+  var GAME_URL = "https://wuzziwuzzi057-prog.github.io/upgrader/?src=file";
+  var frame = document.getElementById("game"), msg = document.getElementById("msg"), load = document.getElementById("load"), timer;
+  function start() {
+    msg.classList.remove("show"); load.style.display = "grid";
+    if (navigator.onLine === false) { fail(); return; }
+    clearTimeout(timer); timer = setTimeout(fail, 25000);
+    frame.onload = function () { clearTimeout(timer); load.style.display = "none"; };
+    frame.src = GAME_URL + "&t=" + Date.now();
+  }
+  function fail() { load.style.display = "none"; msg.classList.add("show"); }
+  document.getElementById("retry").onclick = start;
+  window.addEventListener("online", function () { if (msg.classList.contains("show")) start(); });
+  start();
+</script>
+</body>
+</html>
