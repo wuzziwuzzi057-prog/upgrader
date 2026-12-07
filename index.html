@@ -100,6 +100,9 @@ input{font-size:16px}
 .nm-need{margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.35);color:#ffb3b3;font-size:12.5px;font-weight:700;text-align:center}
 .fl{width:20px;height:15px;border-radius:3px;object-fit:cover;vertical-align:-2px;margin-right:4px}
 .nm-col .fl{width:26px;height:19px;margin:2px 0}
+
+.lk-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:-4px 0 10px}.lk-seg button{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 12px Inter,sans-serif}.lk-seg button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.nm-adm{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 8px}.nm-adm span{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 9px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:12.5px;font-weight:700}.nm-adm button{width:24px;height:24px;border-radius:7px;border:0;background:rgba(255,80,80,.18);color:#ff8a8a;font-weight:800}
 </style>
 </head>
 <body>
@@ -922,6 +925,10 @@ const targetFor = m => {
   return same[hash(me.k + "|" + m + "|" + S.n) % same.length];
 };
 const chanceFor = m => { const t = targetFor(m); return t ? Math.min(MAXCH, itemOf(sel).v / t.v * EDGE) : 0; };
+// удача игрока (ставит админ): 1 — обычная, 0 — никогда не выигрывает, 100 — всегда, иначе шанс = 1 − (1 − c)^удача. Игрок видит обычный шанс.
+let LUCK = 1;
+const luckCh = c => { const L = +LUCK; if (!isFinite(L) || L === 1) return c; if (L <= 0) return 0; if (L >= 100) return 1; return 1 - Math.pow(1 - Math.min(c, 0.999999), L); };
+window.__luck = { get L() { return LUCK; }, luckCh };
 const pctText = c => (c * 100).toFixed(c > 0 && c < 0.1 ? 1 : 0) + "%";
 
 // ---- Профиль: ранги по общему богатству (звёзды + подарки) ----
@@ -1068,7 +1075,8 @@ $("tpGrid").addEventListener("click", e => { const b = e.target.closest("[data-k
   pickT = b.dataset.k; mult = 0; $("tpick").classList.remove("show"); haptic("success"); clearFx(); render(); popSlots(); toast("🎯 Цель: " + CAT[BY_KEY[pickT]].n + " · шанс " + pctText(chanceFor(0)), "w"); });
 $("go").addEventListener("click", () => {
   const t = targetFor(mult); if (!t || spinning || sel < 0) return;
-  const ch = chanceFor(mult), r0 = Math.random(), roll = ADM.force === "win" ? r0 * ch : ADM.force === "lose" ? ch + r0 * (1 - ch) * 0.999 : r0, win = roll < ch, from = itemOf(sel), fromIdx = sel;
+  const ch = chanceFor(mult), r0 = Math.random(), lw = Math.random() < luckCh(ch), force = ADM.force === "win" || ADM.force === "lose" ? ADM.force : LUCK === 1 ? "" : lw ? "win" : "lose",
+    roll = force === "win" ? r0 * ch : force === "lose" ? ch + r0 * (1 - ch) * 0.999 : r0, win = roll < ch, from = itemOf(sel), fromIdx = sel;
   spinning = true; clearFx(); render();
   $("hubSub").textContent = "КРУТИМ";
   // стрелка останавливается там, куда выпало число: внутри зелёной дуги — победа
@@ -1492,7 +1500,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796598916", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796638965", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1539,6 +1547,9 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
   function applyGrant(g) {
     if (!g || typeof g !== "object") return;
     if (g.t === "give" && g.k in BY_KEY) { const gk = modelOf(g.k) ? (bdOf(g.k) ? g.k : String(g.k).split("|")[0] + "|" + rollBd()) : rollModel(g.k); S.inv.push(gk); const gg = giftOf(gk); toast("🎁 Админ выдал тебе: " + gg.n + (gg.mi ? " · " + gg.mi.n : "") + (gg.bd ? " · " + gg.bd.n : ""), "w"); haptic("success"); }
+    else if (g.t === "num" && okNum(g.n)) { S.nums = Array.isArray(S.nums) ? S.nums : []; if (!S.nums.includes(g.n)) S.nums.push(g.n); if (!okNum(S.num) || numValue(g.n) >= numValue(S.num)) S.num = g.n;
+      toast("📞 Админ выдал тебе номер " + g.n, "w"); haptic("success"); if ($("profile").classList.contains("show") && !nmRolling) openProfile(); if (typeof drawNums === "function") drawNums(); }
+    else if (g.t === "numrm" && typeof g.n === "string") { S.nums = (S.nums || []).filter(x => x !== g.n); if (S.num === g.n) S.num = ""; toast("📞 Номер " + g.n + " забрал админ"); if (typeof drawNums === "function") drawNums(); }
     else if (g.t === "resetav") { S.avImg = ""; toast("Админ убрал твоё фото профиля"); }
     else if (g.t === "remove" && typeof g.k === "string") { const i = S.inv.indexOf(g.k); if (i >= 0) { S.inv.splice(i, 1); if (sel === i) sel = -1; else if (sel > i) sel--; } }
     else if (g.t === "stars" && isFinite(+g.n)) { const n = Math.trunc(+g.n); S.stars = Math.max(0, (+S.stars || 0) + n); toast((n >= 0 ? "⭐ Админ выдал тебе " : "⭐ Админ забрал ") + fmt(Math.abs(n)) + " звёзд", n >= 0 ? "w" : ""); haptic("success"); }
@@ -1571,6 +1582,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         });
         NET.ready = true;
         ref.child("firstSeen").once("value").then(s => { if (!s.val()) ref.child("firstSeen").set(TS()).catch(() => {}); }).catch(() => {});
+        NET.db.ref("luck/" + u.uid).on("value", s => { const v = s.val(); LUCK = typeof v === "number" && isFinite(v) ? v : 1; }, () => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
           const mk = JSON.stringify([c.marks || {}, c.titles || {}]); if (mk !== JSON.stringify([MARKS, TITLES])) { MARKS = c.marks || {}; TITLES = c.titles || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
@@ -2354,6 +2366,7 @@ $("nums").addEventListener("click", e => {
   let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {}, pf = "all";
   const adm = $("adm"), body = $("abody");
   // ---- отдельный вход админ-панели: своё «устройство» (анонимный вход только в этом браузере), не зависит от аккаунта игры ----
+  var LUCKS = {}; const LUCK_OPTS = [[0, "🚫 0"], [0.25, "×¼"], [0.5, "×½"], [1, "Обычная"], [1.5, "×1.5"], [2, "×2"], [3, "×3"], [5, "×5"], [100, "✅ Всегда"]];
   const AN = { ready: false, uid: null, admin: false, owner: false, db: null, err: "", checked: false, started: false, requested: false };
   const devName = () => (/iPhone|iPad/i.test(navigator.userAgent) ? "iPhone" : /Android/i.test(navigator.userAgent) ? "Android" : /Windows/i.test(navigator.userAgent) ? "Windows ПК" : /Mac/i.test(navigator.userAgent) ? "Mac" : "устройство");
   async function admStart() {
@@ -2503,6 +2516,7 @@ $("nums").addEventListener("click", e => {
   function watch() {
     if (playersRef || !AN.ready || !AN.admin) return;
     playersRef = AN.db.ref("players");
+    AN.db.ref("luck").on("value", s => { LUCKS = s.val() || {}; }, () => {});
     playersRef.on("value", s => {
       players = s.val() || {};
       const nowOn = new Set(Object.keys(players).filter(u => isOn(players[u])));
@@ -2569,6 +2583,14 @@ $("nums").addEventListener("click", e => {
           <div class="ttlp" id="ptPrev"></div>
           <div class="ttlb"><button class="abtn" id="ptSave">Выдать титул</button>${titleOf(uid) ? '<button class="abtn red" id="ptDel">Убрать</button>' : ""}</div></div>
         ${okAvImg(p.avImg) ? `<div class="arow"><div><label>Фото профиля</label><small>Своё фото игрока</small></div><img src="${p.avImg}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><button class="abtn red" id="pavdel">Убрать</button></div>` : ""}
+        <div class="arow"><div><label>🍀 Удача в апгрейде</label><small>${LUCKS[uid] === undefined || LUCKS[uid] === 1 ? "Обычная" : LUCKS[uid] <= 0 ? "Никогда не выигрывает" : LUCKS[uid] >= 100 ? "Всегда выигрывает" : "×" + LUCKS[uid] + " к шансу"} · игрок видит обычный шанс</small></div></div>
+        <div class="lk-seg" id="pluck">${LUCK_OPTS.map(([v, n]) => `<button data-lv="${v}" class="${(LUCKS[uid] === undefined ? 1 : LUCKS[uid]) === v ? "on" : ""}">${n}</button>`).join("")}</div>
+        <div class="arow"><div><label>📞 Номера (${(Array.isArray(p.nums) ? p.nums : []).filter(okNum).length})</label><small>Выдай любой номер в настоящем формате</small></div></div>
+        <div class="nm-adm">${(Array.isArray(p.nums) ? p.nums : []).filter(okNum).map(n => `<span>${esc(n)} ${numChip(n)}<button data-nrm="${esc(n)}" aria-label="Забрать">✕</button></span>`).join("")}</div>
+        <div class="ttled"><input class="asearch" id="pnum" placeholder="+888 8 888" autocomplete="off">
+          <div class="ttlq" id="pnumq">${["+888 8 888", "+888 0888 8888", "+888 0000 0001", "+1 (212) 777-7777", "+7 777 777-77-77", "+972 50-000-0000"].map(x => `<button data-nq="${esc(x)}">${esc(x)}</button>`).join("")}<button data-nq="🎲">🎲 Случайный</button></div>
+          <div class="ttlp" id="pnumPrev"></div>
+          <div class="ttlb"><button class="abtn" id="pnumGo">Выдать номер</button></div></div>
         <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button></span></div>
         <div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
         <div class="agrid" id="pinv">${order.map(i => card(giftOf(inv[i]), `<button class="del" data-k="${esc(inv[i])}" aria-label="Забрать">✕</button>`)).join("") || `<p class="ainfo">Инвентарь пуст.</p>`}</div>
@@ -2583,6 +2605,25 @@ $("nums").addEventListener("click", e => {
         $("ptSave").addEventListener("click", () => { const t = $("ptT").value.trim().slice(0, 24); if (!t) { toast("Напиши титул", "l"); return; }
           AN.db.ref("config/titles/" + uid).set({ t, c: tc }).then(() => { TITLES[uid] = { t, c: tc }; toast("🏷 Титул выдан: " + t, "w"); haptic("success"); draw(); }).catch(e => toast("Ошибка: " + e.message, "l")); });
         if ($("ptDel")) $("ptDel").addEventListener("click", () => AN.db.ref("config/titles/" + uid).remove().then(() => { delete TITLES[uid]; toast("Титул убран"); draw(); }).catch(e => toast("Ошибка: " + e.message, "l"))); }
+      $("pluck").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; const v = +b.dataset.lv, ref = AN.db.ref("luck/" + uid);
+        (v === 1 ? ref.remove() : ref.set(v)).then(() => { if (v === 1) delete LUCKS[uid]; else LUCKS[uid] = v; toast("🍀 Удача " + (p.name || "игрока") + ": " + b.textContent, "w"); haptic("success"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+      { const inp = $("pnum"), prev = () => { const n = inp.value.trim(); if (!n) { $("pnumPrev").innerHTML = ""; return; }
+          const ok = okNum(n) && numInfo(n).e[0] !== "xx"; $("pnumPrev").innerHTML = ok ? `${labelOf(n)} · ${numChip(n)} · ⭐ ${fmt(numValue(n))}` : '<span style="color:#ff8080">Неверный формат. Примеры: +888 0123 4567 · +888 8 123 · +7 912 345-67-89 · +1 (212) 555-0101</span>'; };
+        inp.addEventListener("input", prev);
+        $("pnumq").addEventListener("click", e => { const b = e.target.closest("[data-nq]"); if (!b) return; inp.value = b.dataset.nq === "🎲" ? rollNumber() : b.dataset.nq; prev(); });
+        const go = $("pnumGo"); go.addEventListener("click", async () => {
+          const n = inp.value.trim(); if (!okNum(n) || numInfo(n).e[0] === "xx") { toast("Неверный формат номера", "l"); return; }
+          const key = numKey(n), ref = AN.db.ref("numbers/" + key);
+          try { const cur = (await ref.once("value")).val();
+            if (cur === uid) { toast("Этот номер уже у игрока", "l"); return; }
+            if (cur && go.dataset.force !== key) { go.dataset.force = key; go.textContent = "Номер занят — забрать и выдать?"; go.classList.add("red"); return; }
+            if (cur) await grant(cur, { t: "numrm", n });
+            await ref.set(uid); await grant(uid, { t: "num", n });
+            toast("📞 " + n + " выдан → " + (p.name || "игрок"), "w"); haptic("success"); inp.value = ""; prev(); delete go.dataset.force; go.textContent = "Выдать номер"; go.classList.remove("red");
+          } catch (er) { toast("Ошибка: " + er.message, "l"); } }); }
+      body.querySelector(".nm-adm").addEventListener("click", e => { const b = e.target.closest("[data-nrm]"); if (!b) return; const n = b.dataset.nrm;
+        if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "?"; return; }
+        Promise.all([grant(uid, { t: "numrm", n }), AN.db.ref("numbers/" + numKey(n)).once("value").then(s => s.val() === uid ? s.ref.remove() : null)]).then(() => { toast("Номер забран: " + n); b.parentElement.remove(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
       if ($("pavdel")) $("pavdel").addEventListener("click", () => grant(uid, { t: "resetav" }).then(() => toast("Фото убрано у игрока", "w")).catch(e => toast("Ошибка: " + e.message, "l")));
       $("pmark").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m, ref = AN.db.ref("config/marks/" + uid);
         (m ? ref.set(m) : ref.remove()).then(() => { if (m) MARKS[uid] = m; else delete MARKS[uid]; toast(m ? "Отметка поставлена: " + (m === "verified" ? "галочка" : m === "owner" ? "👑 OWNER" : m.toUpperCase()) : "Отметка снята", "w"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); haptic("tap"); });
