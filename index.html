@@ -157,6 +157,12 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .wheel{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:0 auto}
 .wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #arc{transition:stroke-dasharray .45s cubic-bezier(.3,.8,.3,1)}
+#bz{animation:bzGlow 1.6s ease-in-out infinite}.bz-t{font:900 10px Unbounded,Inter,sans-serif;fill:#ffd84a;letter-spacing:.02em;animation:bzGlow 1.6s ease-in-out infinite}
+@keyframes bzGlow{50%{opacity:.55}}
+.hub.res-b{box-shadow:0 0 0 3px #ffd84a,0 0 60px #ffb80099}.hub.res-b #pct{color:#ffd84a;font-size:1.25em}
+#stage.bonus .wheel{animation:bzShake .5s}@keyframes bzShake{20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.bz-pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);z-index:260;font:900 64px Unbounded,Inter,sans-serif;color:#ffd84a;text-shadow:0 0 30px #ffb800,0 4px 0 #a06a00;pointer-events:none;opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.bz-pop.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .needle{position:absolute;inset:0;will-change:transform}
 .hub{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--s3),var(--s1) 70%);border:1px solid var(--line);display:grid;place-items:center;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.6)}
 .hub b{display:block;font:900 clamp(26px,9vw,36px)/1 Unbounded,Inter,sans-serif;letter-spacing:-1px}
@@ -189,6 +195,9 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
         <g id="ticks"></g>
         <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,77,106,.16)" stroke-width="14"/>
         <circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="url(#ga)" stroke-width="14" stroke-dasharray="0 999" transform="rotate(-90 100 100)" filter="url(#gl)"/>
+        <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb800"/><stop offset=".5" stop-color="#fff3a0"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
+        <circle id="bz" cx="100" cy="100" r="80" fill="none" stroke="url(#gb)" stroke-width="17" transform="rotate(-90 100 100)" filter="url(#gl)"/>
+        <text x="100" y="166" text-anchor="middle" class="bz-t">БОНУС</text>
       </svg>
       <div class="needle" id="needle"><svg viewBox="0 0 200 200" aria-hidden="true">
         <path d="M100 4 L108 26 L100 22 L92 26 Z" fill="#fff" filter="url(#gl)"/>
@@ -927,6 +936,13 @@ const targetFor = m => {
 const chanceFor = m => { const t = targetFor(m); return t ? Math.min(MAXCH, itemOf(sel).v / t.v * EDGE) : 0; };
 // удача игрока (ставит админ): 1 — обычная, 0 — никогда не выигрывает, 100 — всегда, иначе шанс = 1 − (1 − c)^удача. Игрок видит обычный шанс.
 let LUCK = 1;
+// БОНУС внизу колеса: если стрелка остановилась там — победа, и подарок умножается
+const BZ = 0.025, BZ_MULTS = [[2, 55], [3, 28], [5, 13], [10, 4]];
+const inBZ = r => r >= 0.5 - BZ / 2 && r <= 0.5 + BZ / 2;
+const rollBZ = () => { let r = Math.random() * 100; for (const [m, w] of BZ_MULTS) { r -= w; if (r < 0) return m; } return 2; };
+// проигрышная точка вне зелёной дуги и вне бонуса
+const loseRoll = (ch, r) => { const a = 0.5 - BZ / 2, b = 0.5 + BZ / 2, segs = [[ch, 1]].flatMap(([x, y]) => (y <= a || x >= b) ? [[x, y]] : [[x, Math.max(x, a)], [Math.min(y, b), y]]).filter(([x, y]) => y - x > 1e-6);
+  const tot = segs.reduce((t, [x, y]) => t + (y - x), 0); let v = r * tot * 0.999; for (const [x, y] of segs) { if (v < y - x) return x + v; v -= y - x; } return ch; };
 const luckCh = c => { const L = +LUCK; if (!isFinite(L) || L === 1) return c; if (L <= 0) return 0; if (L >= 100) return 1; return 1 - Math.pow(1 - Math.min(c, 0.999999), L); };
 window.__luck = { get L() { return LUCK; }, luckCh };
 const pctText = c => (c * 100).toFixed(c > 0 && c < 0.1 ? 1 : 0) + "%";
@@ -966,6 +982,7 @@ function render() {
   $("pickBtn").innerHTML = mult === 0 && t ? `🎯 Цель: <b>${esc(t.n)}</b> · сменить` : "🎯 Выбрать цель самому";
   if (!spinning) { $("hub").className = "hub"; $("hubSub").textContent = "ШАНС"; animatePct(ch); }
   const L = 2 * Math.PI * 80; $("arc").style.strokeDasharray = (L * ch) + " " + L;
+  $("bz").style.strokeDasharray = `0 ${L * (0.5 - BZ / 2)} ${L * BZ} ${L}`;
   $("chips").innerHTML = MULTS.map(m => { const c = chanceFor(m), ok = sel < 0 || targetFor(m);
     return `<button data-m="${m}" class="${m === mult ? "on" : ""}" ${spinning || !ok ? "disabled" : ""}><b>x${m}</b><small>${sel >= 0 && ok ? pctText(c) : "—"}</small></button>`; }).join("");
   $("go").disabled = spinning || sel < 0 || !t;
@@ -1034,7 +1051,7 @@ function tick() {
 }
 
 // ---- События ----
-const clearFx = () => { $("stage").classList.remove("win", "lose"); $("from").classList.remove("burn", "pop"); $("to").classList.remove("pop"); };
+const clearFx = () => { $("stage").classList.remove("win", "lose", "bonus"); $("from").classList.remove("burn", "pop"); $("to").classList.remove("pop"); };
 const popSlots = () => { for (const id of ["from", "to"]) { const e = $(id); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); } };
 $("inv").addEventListener("click", e => {
   const b = e.target.closest(".it"); if (!b || spinning) return;
@@ -1076,7 +1093,7 @@ $("tpGrid").addEventListener("click", e => { const b = e.target.closest("[data-k
 $("go").addEventListener("click", () => {
   const t = targetFor(mult); if (!t || spinning || sel < 0) return;
   const ch = chanceFor(mult), r0 = Math.random(), lw = Math.random() < luckCh(ch), force = ADM.force === "win" || ADM.force === "lose" ? ADM.force : LUCK === 1 ? "" : lw ? "win" : "lose",
-    roll = force === "win" ? r0 * ch : force === "lose" ? ch + r0 * (1 - ch) * 0.999 : r0, win = roll < ch, from = itemOf(sel), fromIdx = sel;
+    roll = force === "win" ? r0 * ch : force === "lose" ? loseRoll(ch, r0) : r0, bonus = inBZ(roll), win = roll < ch || bonus, bm = bonus ? rollBZ() : 1, from = itemOf(sel), fromIdx = sel;
   spinning = true; clearFx(); render();
   $("hubSub").textContent = "КРУТИМ";
   // стрелка останавливается там, куда выпало число: внутри зелёной дуги — победа
@@ -1088,8 +1105,22 @@ $("go").addEventListener("click", () => {
   setTimeout(() => {
     clearInterval(ti);
     S.inv.splice(fromIdx, 1); S.n++;
-    S.hist = (Array.isArray(S.hist) ? S.hist : []).concat([{ f: from.k, t: t.k, c: Math.round(ch * 1000) / 10, w: win ? 1 : 0, at: Date.now() }]).slice(-20);
+    S.hist = (Array.isArray(S.hist) ? S.hist : []).concat([{ f: from.k, t: t.k, c: Math.round(ch * 1000) / 10, w: win ? 1 : 0, ...(bonus ? { m: bm } : {}), at: Date.now() }]).slice(-20);
     const hub = $("hub");
+    if (bonus) {
+      // выдаём сразу (чтобы ничего не потерялось), а потом показываем, как множитель растёт
+      const got = []; for (let i = 0; i < bm; i++) { const wk = rollModel(t.k); S.inv.push(wk); got.push(wk); }
+      S.w++; if (t.v >= (S.best || 0)) S.bestK = got[0]; S.best = Math.max(S.best, t.v); sel = S.inv.length - 1; save();
+      spinning = true; render(); hub.className = "hub res-b"; $("stage").classList.add("bonus"); $("hubSub").textContent = "БОНУС";
+      const pop = document.createElement("div"); pop.className = "bz-pop"; document.body.appendChild(pop);
+      const steps = BZ_MULTS.map(x => x[0]).filter(m => m <= bm); let i = 0;
+      const step = () => { const m = steps[i]; $("pct").textContent = "×" + m; pop.textContent = "×" + m; pop.classList.remove("on"); void pop.offsetWidth; pop.classList.add("on"); haptic(i === steps.length - 1 ? "success" : "tick"); burst(i === steps.length - 1 ? "#ffd84a" : t.c);
+        if (++i < steps.length) setTimeout(step, FAST ? 260 : 520);
+        else setTimeout(() => { pop.classList.remove("on"); setTimeout(() => pop.remove(), 300); spinning = false; render(); animId++; hub.className = "hub res-b"; $("pct").textContent = "×" + bm; $("hubSub").textContent = "+" + fmt(t.v * bm - from.v);
+          $("stage").classList.add("win"); toast("💥 БОНУС ×" + bm + "! " + from.n + " → " + bm + " × " + t.n, "w"); }, FAST ? 500 : 1100); };
+      setTimeout(step, 150);
+      shownPct = 0; return;
+    }
     if (win) {
       const wk = rollModel(t.k); S.inv.push(wk); S.w++; if (t.v >= (S.best || 0)) S.bestK = wk; { const wg = giftOf(wk); if (wg && wg.mi) setTimeout(() => toast("✨ Модель: " + wg.mi.n + " · " + permText(wg.mi.p), "w"), 1400); } S.best = Math.max(S.best, t.v); sel = S.inv.length - 1;
       spinning = false; render(); animId++;
@@ -1500,7 +1531,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796638965", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796978535", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
