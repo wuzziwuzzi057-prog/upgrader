@@ -103,6 +103,9 @@ input{font-size:16px}
 
 .lk-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:-4px 0 10px}.lk-seg button{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 12px Inter,sans-serif}.lk-seg button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .nm-adm{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 8px}.nm-adm span{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 9px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:12.5px;font-weight:700}.nm-adm button{width:24px;height:24px;border-radius:7px;border:0;background:rgba(255,80,80,.18);color:#ff8a8a;font-weight:800}
+
+.bz-ev{margin:0 auto 6px;max-width:330px;padding:7px 12px;border-radius:12px;text-align:center;font:800 12.5px Inter,sans-serif;color:#2a1a00;background:linear-gradient(90deg,#ffb800,#fff3a0,#ffb800);background-size:200% 100%;animation:nmsh 2s linear infinite;box-shadow:0 0 22px #ffb80066}
+#stage.bzall #bz{stroke-width:21}
 </style>
 </head>
 <body>
@@ -186,6 +189,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 <main>
   <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><span class="onl" id="onl" hidden><i></i><b id="onlN">0</b> онлайн</span></div>
   <div class="stage" id="stage">
+    <div class="bz-ev" id="bzEv" hidden>💥 БОНУС-ИВЕНТ — каждый апгрейд попадает в бонус!</div>
     <div class="wheel">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <defs>
@@ -857,7 +861,7 @@ const bdStyle = it => it && it.bd ? `;background:${bdBg(it.bd)};border-color:${i
 const MULTS = [1.5, 2, 3, 5, 10];
 let EDGE = 0.95, MAXCH = 0.9;     // шанс = (твой / цель) × 0.95, максимум 90%
 // настройки админа (хранятся только на его устройстве)
-const ADM = { force: "fair", edge: 0.95, max: 0.9 };
+const ADM = { force: "fair", edge: 0.95, max: 0.9, bonusAll: false };
 try { Object.assign(ADM, JSON.parse(localStorage.getItem("upg_admin") || "{}")); } catch (e) {}
 const applyAdm = () => { EDGE = Math.min(1, Math.max(0.5, +ADM.edge || 0.95)); MAXCH = Math.min(1, Math.max(0.5, +ADM.max || 0.9)); };
 const saveAdm = () => { try { localStorage.setItem("upg_admin", JSON.stringify(ADM)); } catch (e) {} };
@@ -1093,7 +1097,7 @@ $("tpGrid").addEventListener("click", e => { const b = e.target.closest("[data-k
 $("go").addEventListener("click", () => {
   const t = targetFor(mult); if (!t || spinning || sel < 0) return;
   const ch = chanceFor(mult), r0 = Math.random(), lw = Math.random() < luckCh(ch), force = ADM.force === "win" || ADM.force === "lose" ? ADM.force : LUCK === 1 ? "" : lw ? "win" : "lose",
-    roll = force === "win" ? r0 * ch : force === "lose" ? loseRoll(ch, r0) : r0, bonus = inBZ(roll), win = roll < ch || bonus, bm = bonus ? rollBZ() : 1, from = itemOf(sel), fromIdx = sel;
+    roll = ADM.bonusAll ? 0.5 - BZ * 0.45 + r0 * BZ * 0.9 : force === "win" ? r0 * ch : force === "lose" ? loseRoll(ch, r0) : r0, bonus = inBZ(roll), win = roll < ch || bonus, bm = bonus ? rollBZ() : 1, from = itemOf(sel), fromIdx = sel;
   spinning = true; clearFx(); render();
   $("hubSub").textContent = "КРУТИМ";
   // стрелка останавливается там, куда выпало число: внутри зелёной дуги — победа
@@ -1531,7 +1535,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796978535", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1796978716", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1616,6 +1620,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         NET.db.ref("luck/" + u.uid).on("value", s => { const v = s.val(); LUCK = typeof v === "number" && isFinite(v) ? v : 1; }, () => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
+          { const was = ADM.bonusAll; ADM.bonusAll = c.bonusAll === true; $("bzEv").hidden = !ADM.bonusAll; $("stage").classList.toggle("bzall", ADM.bonusAll); if (ADM.bonusAll && !was) toast("💥 Бонус-ивент! Каждый апгрейд попадает в бонус", "w"); }
           const mk = JSON.stringify([c.marks || {}, c.titles || {}]); if (mk !== JSON.stringify([MARKS, TITLES])) { MARKS = c.marks || {}; TITLES = c.titles || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
           if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
@@ -2762,6 +2767,8 @@ $("nums").addEventListener("click", e => {
       body.innerHTML = `
         <div class="arow"><div><label>Результат апгрейдов</label><small>Только на этом устройстве, для проверки</small></div>
           <div class="seg" id="aforce">${[["fair","Честно"],["win","Победа"],["lose","Проигрыш"]].map(([v, l]) => `<button data-v="${v}" class="${ADM.force === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+        <div class="arow"><div><label>💥 Бонус всем</label><small>${global ? "Каждый апгрейд у всех игроков попадает в золотой бонус внизу" : "Нужен доступ админа"}</small></div>
+          <div class="seg" id="abzall"><button data-v="0" class="${ADM.bonusAll ? "" : "on"}">Выкл</button><button data-v="1" class="${ADM.bonusAll ? "on red" : ""}">Вкл</button></div></div>
         <div class="arow"><div><label>Множитель шанса</label><small>${global ? "Для всех игроков" : "Только на этом устройстве"} · шанс = твой / цель × число</small></div>
           <div class="rng"><input type="range" id="aedge" min="50" max="100" step="1" value="${Math.round(ADM.edge * 100)}"><output id="aedgeO">${Math.round(ADM.edge * 100)}%</output></div></div>
         <div class="arow"><div><label>Максимальный шанс</label><small>${global ? "Для всех игроков" : "Только на этом устройстве"}</small></div>
@@ -2778,6 +2785,9 @@ $("nums").addEventListener("click", e => {
         el.addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; AN.db.ref("admins/" + b.dataset.rm).remove().then(() => { toast("Доступ убран"); draw(); }).catch(err => toast("Ошибка: " + err.message, "l")); });
       }).catch(() => {});
       $("aforce").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ADM.force = b.dataset.v; saveAdm(); draw(); });
+      $("abzall").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (!(AN.ready && AN.admin)) { toast("Нужен доступ админа", "l"); return; }
+        const on = b.dataset.v === "1", ref = AN.db.ref("config/bonusAll");
+        (on ? ref.set(true) : ref.remove()).then(() => { ADM.bonusAll = on; toast(on ? "💥 Бонус всем включён" : "Бонус всем выключен", on ? "w" : ""); haptic("success"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
       const rng = (id, key) => { const r = $(id); r.addEventListener("input", () => { ADM[key] = +r.value / 100; $(id + "O").textContent = r.value + "%"; applyAdm(); saveAdm(); if (!spinning) render(); });
         r.addEventListener("change", () => { if (AN.ready && AN.admin) AN.db.ref("config").update({ [key]: ADM[key] }).then(() => toast("Сохранено для всех игроков", "w")).catch(e => toast("Ошибка: " + e.message, "l")); }); };
       rng("aedge", "edge"); rng("amax", "max");
