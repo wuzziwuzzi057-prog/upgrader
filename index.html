@@ -187,6 +187,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .to-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <main>
+<div class="colL">
   <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><span class="onl" id="onl" hidden><i></i><b id="onlN">0</b> онлайн</span></div>
   <div class="stage" id="stage">
     <div class="bz-ev" id="bzEv" hidden>💥 БОНУС-ИВЕНТ — каждый апгрейд попадает в бонус!</div>
@@ -544,6 +545,8 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="trade"><button class="tbtn" id="sellBtn" disabled>Продать</button><button class="tbtn shopb" id="shopBtn">🛒 Магазин</button></div>
   <div class="trade2"><button type="button" class="tbtn duelb" id="duelBtn">⚔️ Дуэль</button><button type="button" class="tbtn crashb" id="crashBtn">📈 Краш</button><button type="button" class="tbtn promob" id="promoBtn">🎟 Промо</button></div>
   <div class="trade3"><button type="button" class="tbtn mktb" id="mktBtn">🏪 Маркет</button><button type="button" class="tbtn trdb" id="trdBtn">🔄 Обмены<i class="mk-badge" id="trdBadge" hidden>0</i></button></div>
+</div>
+<div class="colR">
   <div class="stats">
     <div class="stat"><small>Апгрейдов</small><b class="num" id="stN">0</b></div>
     <div class="stat"><small>Побед</small><b class="num" id="stW">0</b></div>
@@ -574,6 +577,31 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
   <div class="ih"><h2>Инвентарь</h2><span id="cnt">0 подарков</span></div>
   <div id="inv"></div>
   <div class="note">Цены в звёздах — как в Telegram. Это игра: подарки и звёзды здесь не настоящие и не выводятся.</div>
+</div>
+<style>
+/* ---- iPad / планшеты ---- */
+button,a,.it,.slot{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+@media (min-width:700px){
+  main{max-width:700px;padding:20px 24px 0}
+  .wheel{width:min(46vw,340px)}
+  .slot{height:170px}.slot .art{width:88px;height:88px}
+  .inv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .it img{width:76px;height:76px}
+  .chips button{height:60px}
+  .adm .sheet,.ag .sheet{max-width:600px}
+}
+@media (min-width:980px){
+  main{max-width:1240px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start;padding:20px 28px 0}
+  .colL{min-width:0}
+  .colR{min-width:0;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;-webkit-overflow-scrolling:touch;padding-right:4px;padding-bottom:20px}
+  .colR .stats{margin-top:0}
+  .wheel{width:min(30vw,330px)}
+  .inv{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+@media (min-width:980px) and (max-height:900px){ .wheel{width:min(30vw,280px)} .slot{height:150px} }
+
+</style>
 </main>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
@@ -1535,7 +1563,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1796978716", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1797537142", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
