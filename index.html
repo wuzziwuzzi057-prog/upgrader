@@ -106,6 +106,24 @@ input{font-size:16px}
 
 .bz-ev{margin:0 auto 6px;max-width:330px;padding:7px 12px;border-radius:12px;text-align:center;font:800 12.5px Inter,sans-serif;color:#2a1a00;background:linear-gradient(90deg,#ffb800,#fff3a0,#ffb800);background-size:200% 100%;animation:nmsh 2s linear infinite;box-shadow:0 0 22px #ffb80066}
 #stage.bzall #bz{stroke-width:21}
+
+.bantag{display:inline-block;padding:0 5px;border-radius:5px;background:#ff4d6a;color:#fff;font:800 10px/16px Inter,sans-serif;vertical-align:1px}
+.psort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:-2px 0 10px}.psort button{height:32px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--mut);font:700 11.5px Inter,sans-serif;white-space:nowrap;overflow:hidden}.psort button.on{color:var(--tx);border-color:var(--ac)}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.dgrid div{padding:9px 10px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}.dgrid b{display:block;font:800 15px Unbounded,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dgrid small{color:var(--mut);font-size:11px;font-weight:700}
+.dbox{padding:12px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:8px;display:grid;gap:8px}.dbox .asearch{margin:0}
+.dbh{display:flex;align-items:center;justify-content:space-between;gap:8px}.dbh b{font-size:14px}
+.pbadge.red{background:rgba(255,77,106,.18);color:#ff8a8a}
+.lk-seg button.gold{border-color:#ffb800;color:#ffd84a}.lk-seg button.red{border-color:#ff4d6a;color:#ff8a8a}
+.annprev{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid var(--ac);color:var(--ac);font-weight:700;font-size:13px}
+.dlist{display:grid;gap:5px;margin-bottom:12px}
+.dtop{display:grid;grid-template-columns:20px 32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:var(--s2);border:1px solid var(--line);text-align:left;color:var(--tx)}
+.dtop i{font-style:normal;font-weight:800;color:var(--mut)}.dtop span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--s1);overflow:hidden;font-size:17px}.dtop span img{width:100%;height:100%;object-fit:cover}
+.dtop b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dtop small{color:var(--mut);font-size:12px;font-weight:700;white-space:nowrap}.dtop .dot{display:inline-block;width:7px;height:7px;border-radius:4px;background:#3ddc84;vertical-align:middle}
+
+.annbar{position:relative;z-index:19;display:flex;align-items:center;gap:8px;margin:0;padding:9px 12px 9px 16px;background:color-mix(in srgb,var(--ac) 16%,#05070a);border-bottom:1px solid var(--ac);color:var(--ac);font-weight:700;font-size:13.5px}
+.annbar[hidden]{display:none}.annbar span{flex:1;min-width:0}.annbar button{flex:none;width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);color:var(--tx);font-size:18px}
+.lockO{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:24px;background:rgba(3,4,10,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:center}
+.lockO[hidden]{display:none}.lockO>div{max-width:340px}.lockO h2{font:900 22px Unbounded,Inter,sans-serif;margin:8px 0}.lockO p{color:var(--tx);margin:0 0 10px}.lockO small{color:var(--mut)}.lk-ic{font-size:60px}
 </style>
 </head>
 <body>
@@ -186,6 +204,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 .to-arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--ac)}
 .to-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<div class="annbar" id="annBar" hidden><span id="annT"></span><button id="annX" aria-label="Скрыть">×</button></div>
 <main>
 <div class="colL">
   <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><span class="onl" id="onl" hidden><i></i><b id="onlN">0</b> онлайн</span></div>
@@ -630,6 +649,8 @@ html{-webkit-text-size-adjust:100%}
     <p class="ainfo">Один общий раунд для всех: сначала 8 секунд на ставки, потом ракета взлетает. Множитель растёт, пока ракета не взорвётся — успей нажать «Забрать», получишь ставку × множитель.</p>
   </div>
 </div></div>
+<div class="lockO" id="blockO" hidden><div><div class="lk-ic">🚫</div><h2>Ты заблокирован</h2><p id="blockT"></p><small>Если это ошибка — напиши администратору.</small></div></div>
+<div class="lockO" id="maintO" hidden><div><div class="lk-ic">🔧</div><h2>Технические работы</h2><p id="maintT">Скоро вернёмся — игра обновляется.</p><small>Прогресс сохранён.</small></div></div>
 <div class="adm" id="nums" role="dialog" aria-modal="true" aria-label="Номера"><div class="sheet">
   <div class="sh-h"><h3>📞 Анонимные номера</h3><button class="x" id="nmX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="nmBody"></div>
@@ -743,7 +764,7 @@ html{-webkit-text-size-adjust:100%}
 .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .sh-h h3{margin:0;font:900 18px Unbounded,Inter,sans-serif}.sh-h h3 span{color:var(--ac)}
 .x{width:40px;height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:20px;line-height:1;color:var(--mut)}
-.atabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.atabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .atabs button{height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:12.5px;color:var(--mut);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atabs button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .abody{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:200px;flex:1}
@@ -811,7 +832,7 @@ html{-webkit-text-size-adjust:100%}
     <div class="err" id="pinErr"></div>
   </div>
   <div id="admMain" hidden>
-    <div class="atabs" id="atabs"><button data-t="players" class="on">Игроки</button><button data-t="give">Себе</button><button data-t="inv">Мой инв.</button><button data-t="crashv">Краш</button><button data-t="titles">Титулы</button><button data-t="promo">Промо</button><button data-t="set">Настройки</button></div>
+    <div class="atabs" id="atabs"><button data-t="dash" class="on">📊 Обзор</button><button data-t="players">👥 Игроки</button><button data-t="mkt">🏪 Маркет</button><button data-t="give">🎁 Себе</button><button data-t="inv">🎒 Мой инв.</button><button data-t="crashv">🚀 Краш</button><button data-t="titles">🏷 Титулы</button><button data-t="promo">🎟 Промо</button><button data-t="set">⚙️ Настройки</button></div>
   </div>
   <div class="abody" id="abody" hidden></div>
 </div></div>
@@ -968,6 +989,21 @@ const targetFor = m => {
 const chanceFor = m => { const t = targetFor(m); return t ? Math.min(MAXCH, itemOf(sel).v / t.v * EDGE) : 0; };
 // удача игрока (ставит админ): 1 — обычная, 0 — никогда не выигрывает, 100 — всегда, иначе шанс = 1 − (1 − c)^удача. Игрок видит обычный шанс.
 let LUCK = 1;
+// объявления, бан, техработы, бонус по таймеру (ставит админ)
+let MYBLOCK = null, IS_ADM = false, GCFG = {};
+function annShow() { const a = GCFG.announce, bar = $("annBar"); let hid = ""; try { hid = localStorage.getItem("upg_ann_x") || ""; } catch (e) {}
+  if (!a || !a.t || hid === a.id) { bar.hidden = true; return; } $("annT").textContent = "📢 " + a.t; bar.style.setProperty("--ac", /^#[0-9a-f]{3,8}$/i.test(a.c || "") ? a.c : "#b6ff3c"); bar.hidden = false; }
+function lockCheck() {
+  const b = MYBLOCK, banned = !!b && (!b.until || b.until > Date.now());
+  $("blockO").hidden = !banned; if (banned) $("blockT").textContent = (b.until ? "До " + new Date(b.until).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "Навсегда") + (b.r ? " · Причина: " + b.r : "");
+  const m = GCFG.maint === true && !IS_ADM && !ADMIN_MODE; $("maintO").hidden = !m || banned; if (m) $("maintT").textContent = GCFG.maintMsg || "Скоро вернёмся — игра обновляется.";
+  // бонус по таймеру закончился
+  const bz = GCFG.bonusAll === true && (!GCFG.bonusUntil || Date.now() < GCFG.bonusUntil);
+  if (bz !== ADM.bonusAll) { ADM.bonusAll = bz; $("bzEv").hidden = !bz; $("stage").classList.toggle("bzall", bz); }
+  if (bz && GCFG.bonusUntil) { const left = Math.max(0, Math.ceil((GCFG.bonusUntil - Date.now()) / 60000)); $("bzEv").textContent = "💥 БОНУС-ИВЕНТ — каждый апгрейд в бонус! Ещё " + left + " мин"; }
+  else $("bzEv").textContent = "💥 БОНУС-ИВЕНТ — каждый апгрейд попадает в бонус!";
+}
+setInterval(() => { try { lockCheck(); } catch (e) {} }, 5000);
 // БОНУС внизу колеса: если стрелка остановилась там — победа, и подарок умножается
 const BZ = 0.025, BZ_MULTS = [[2, 55], [3, 28], [5, 13], [10, 4]];
 const inBZ = r => r >= 0.5 - BZ / 2 && r <= 0.5 + BZ / 2;
@@ -1563,7 +1599,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1797537142", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1797624833", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -1613,6 +1649,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     else if (g.t === "num" && okNum(g.n)) { S.nums = Array.isArray(S.nums) ? S.nums : []; if (!S.nums.includes(g.n)) S.nums.push(g.n); if (!okNum(S.num) || numValue(g.n) >= numValue(S.num)) S.num = g.n;
       toast("📞 Админ выдал тебе номер " + g.n, "w"); haptic("success"); if ($("profile").classList.contains("show") && !nmRolling) openProfile(); if (typeof drawNums === "function") drawNums(); }
     else if (g.t === "numrm" && typeof g.n === "string") { S.nums = (S.nums || []).filter(x => x !== g.n); if (S.num === g.n) S.num = ""; toast("📞 Номер " + g.n + " забрал админ"); if (typeof drawNums === "function") drawNums(); }
+    else if (g.t === "setstars" && isFinite(+g.n)) { S.stars = Math.max(0, Math.trunc(+g.n)); toast("⭐ Админ установил баланс: " + fmt(S.stars), "w"); }
     else if (g.t === "resetav") { S.avImg = ""; toast("Админ убрал твоё фото профиля"); }
     else if (g.t === "remove" && typeof g.k === "string") { const i = S.inv.indexOf(g.k); if (i >= 0) { S.inv.splice(i, 1); if (sel === i) sel = -1; else if (sel > i) sel--; } }
     else if (g.t === "stars" && isFinite(+g.n)) { const n = Math.trunc(+g.n); S.stars = Math.max(0, (+S.stars || 0) + n); toast((n >= 0 ? "⭐ Админ выдал тебе " : "⭐ Админ забрал ") + fmt(Math.abs(n)) + " звёзд", n >= 0 ? "w" : ""); haptic("success"); }
@@ -1645,10 +1682,13 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         });
         NET.ready = true;
         ref.child("firstSeen").once("value").then(s => { if (!s.val()) ref.child("firstSeen").set(TS()).catch(() => {}); }).catch(() => {});
+        NET.db.ref("blocks/" + u.uid).on("value", s => { MYBLOCK = s.val(); lockCheck(); }, () => {});
+        NET.db.ref("admins/" + u.uid).on("value", s => { IS_ADM = s.val() === true; lockCheck(); }, () => {});
         NET.db.ref("luck/" + u.uid).on("value", s => { const v = s.val(); LUCK = typeof v === "number" && isFinite(v) ? v : 1; }, () => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
-          { const was = ADM.bonusAll; ADM.bonusAll = c.bonusAll === true; $("bzEv").hidden = !ADM.bonusAll; $("stage").classList.toggle("bzall", ADM.bonusAll); if (ADM.bonusAll && !was) toast("💥 Бонус-ивент! Каждый апгрейд попадает в бонус", "w"); }
+          GCFG = c; annShow(); lockCheck();
+          { const was = ADM.bonusAll; ADM.bonusAll = c.bonusAll === true && (!c.bonusUntil || Date.now() < c.bonusUntil); $("bzEv").hidden = !ADM.bonusAll; $("stage").classList.toggle("bzall", ADM.bonusAll); if (ADM.bonusAll && !was) toast("💥 Бонус-ивент! Каждый апгрейд попадает в бонус", "w"); }
           const mk = JSON.stringify([c.marks || {}, c.titles || {}]); if (mk !== JSON.stringify([MARKS, TITLES])) { MARKS = c.marks || {}; TITLES = c.titles || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
           if (!spinning) render(); }, () => {});
         try { const a = await NET.db.ref("admins/" + u.uid).once("value"); NET.admin = a.val() === true; } catch (e) { NET.admin = false; }
@@ -2041,6 +2081,7 @@ function numRowHtml(p, own) {
     ${own ? `<div class="nm-pb"><button class="nm-spin${(+S.stars || 0) < NUM_COST ? " low" : ""}" id="pfSpin">🎲 ${NUM_COST}⭐</button><button class="tglink" id="pfNum">Все${(S.nums || []).length ? " (" + S.nums.length + ")" : ""}</button></div>` : ""}</div>`;
 }
 window.__num = { rollNumber, numTier, okNum, numKey, numInfo, NUM_PRE, get S() { return S; } };
+$("annX").addEventListener("click", () => { try { localStorage.setItem("upg_ann_x", (GCFG.announce || {}).id || ""); } catch (e) {} $("annBar").hidden = true; });
 $("nmX").addEventListener("click", () => { if (!nmRolling) $("nums").classList.remove("show"); });
 $("nums").addEventListener("click", e => {
   if (e.target === $("nums")) { if (!nmRolling) $("nums").classList.remove("show"); return; }
@@ -2427,7 +2468,7 @@ $("nums").addEventListener("click", e => {
 // Открыть: 5 быстрых нажатий на логотип UPGRADER → ввести PIN.
 {
   // код админа НЕ хранится в игре: его проверяет база (правила Firebase), поэтому его нельзя подсмотреть в коде страницы
-  let taps = 0, tapT = 0, unlocked = false, tab = "players", q = "", pq = "", view = null, pick = false, playersRef = null, players = {}, pf = "all";
+  let taps = 0, tapT = 0, unlocked = false, tab = "dash", q = "", pq = "", view = null, pick = false, playersRef = null, players = {}, pf = "all", psort = "recent", BLOCKS = {}, CFG = {};
   const adm = $("adm"), body = $("abody");
   // ---- отдельный вход админ-панели: своё «устройство» (анонимный вход только в этом браузере), не зависит от аккаунта игры ----
   var LUCKS = {}; const LUCK_OPTS = [[0, "🚫 0"], [0.25, "×¼"], [0.5, "×½"], [1, "Обычная"], [1.5, "×1.5"], [2, "×2"], [3, "×3"], [5, "×5"], [100, "✅ Всегда"]];
@@ -2581,6 +2622,8 @@ $("nums").addEventListener("click", e => {
     if (playersRef || !AN.ready || !AN.admin) return;
     playersRef = AN.db.ref("players");
     AN.db.ref("luck").on("value", s => { LUCKS = s.val() || {}; }, () => {});
+    AN.db.ref("blocks").on("value", s => { BLOCKS = s.val() || {}; }, () => {});
+    AN.db.ref("config").on("value", s => { CFG = s.val() || {}; if (tab === "dash" && adm.classList.contains("show")) draw(); }, () => {});
     playersRef.on("value", s => {
       players = s.val() || {};
       const nowOn = new Set(Object.keys(players).filter(u => isOn(players[u])));
@@ -2609,18 +2652,21 @@ $("nums").addEventListener("click", e => {
     const byRecent = (a, b) => (isOn(b) - isOn(a)) || ((b.lastSeen || 0) - (a.lastSeen || 0));
     const F = { all: p => !isGuest(p), on: p => isOn(p), new: p => isNew(p) && !isGuest(p), guests: p => isGuest(p) };
     const counts = { all: allP.filter(F.all).length, on: allP.filter(F.on).length, new: allP.filter(F.new).length, guests: allP.filter(F.guests).length };
-    const list = allP.filter(F[pf] || F.all).filter(match).sort(byRecent);
+    const SORTS = { recent: byRecent, rich: (a, b) => ((+b.stars || 0) + (+b.value || 0)) - ((+a.stars || 0) + (+a.value || 0)), ups: (a, b) => (+b.n || 0) - (+a.n || 0), newest: (a, b) => (b.firstSeen || 0) - (a.firstSeen || 0) };
+    const list = allP.filter(F[pf] || F.all).filter(match).sort(SORTS[psort] || byRecent);
     const row = p => `<button class="prow${isNew(p) ? " isnew" : ""}" data-u="${esc(p.uid)}">
         <span class="pav">${okAvImg(p.avImg) ? avHtml(p.avImg) : esc(p.av || (p.agram || p.name || "?").charAt(0).toUpperCase())}<i class="${isOn(p) ? "on" : ""}"></i></span>
-        <span class="pmain"><b>${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${markHtml(MARKS[p.uid])}${titleHtml(titleOf(p.uid))}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
+        <span class="pmain"><b>${isBlocked(p.uid) ? '<span class="bantag">БАН</span> ' : ""}${p.agram ? "@" + esc(p.agram) : esc(p.name && p.name !== "Гость" ? p.name : "Гость")}${markHtml(MARKS[p.uid])}${titleHtml(titleOf(p.uid))}${isNew(p) ? ' <span class="newtag">НОВЫЙ</span>' : ""}</b><small>${where(p) ? esc(where(p)) + " · " : ""}${p.username ? "TG @" + esc(p.username) + " · " : ""}${p.tgId ? "ID " + esc(p.tgId) : (p.agram ? "" : "без юзернейма")}</small></span>
         <span class="pside"><b class="num">⭐ ${fmt(+p.stars || 0)}</b><small>🎁 ${fmt(+p.value || 0)} · ${isOn(p) ? "онлайн" : ago(p.lastSeen)}</small></span><span class="pqg" role="button" aria-label="Выдать подарок">🎁</span></button>`;
     const tabsF = [["all", "Игроки"], ["on", "Онлайн"], ["new", "Новые 24ч"], ["guests", "Гости"]];
     body.innerHTML = `<div class="pstats"><div><b class="num">${counts.on}</b><small>онлайн сейчас</small></div><div><b class="num">${counts.all}</b><small>игроков</small></div><div><b class="num">${counts.new}</b><small>новых за 24ч</small></div></div>
       <div class="pfilt" id="pfilt">${tabsF.map(([k, l]) => `<button data-f="${k}" class="${pf === k ? "on" : ""}">${l} <b>${counts[k]}</b></button>`).join("")}</div>
       <input class="asearch" id="apq" placeholder="Поиск: юз Аспект Грам, имя, ID" value="${esc(pq)}" autocomplete="off">
+      <div class="psort" id="psort">${[["recent", "🕒 Недавние"], ["rich", "💰 Богатые"], ["ups", "🎡 Апгрейды"], ["newest", "🆕 Новые"]].map(([k, l]) => `<button data-s="${k}" class="${psort === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <div class="plist" id="plist">${list.map(row).join("") || `<p class="ainfo">${pf === "on" ? "Сейчас никого нет онлайн." : pf === "new" ? "За последние 24 часа новых игроков не было." : pf === "guests" ? "Гостей нет." : "Игроков пока нет. Когда кто-то откроет игру и введёт юзернейм — он появится здесь."}</p>`}</div>
       ${pf === "all" && counts.guests ? `<p class="ainfo">Ещё ${counts.guests} ${counts.guests === 1 ? "гость" : "гостей"} без юзернейма — во вкладке «Гости» (открыли игру, но не ввели юз).</p>` : ""}`;
     $("pfilt").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { pf = b.dataset.f; draw(); } });
+    $("psort").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) { psort = b.dataset.s; draw(); } });
     const apq = $("apq"); apq.addEventListener("input", () => { pq = apq.value.trim().toLowerCase(); const pos = apq.selectionStart; draw(); const n = $("apq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } });
     $("plist").addEventListener("click", e => { const b = e.target.closest(".prow"); if (b) { view = b.dataset.u; pick = !!e.target.closest(".pqg"); q = ""; draw(); } });
   }
@@ -2655,7 +2701,9 @@ $("nums").addEventListener("click", e => {
           <div class="ttlq" id="pnumq">${["+888 8 888", "+888 0888 8888", "+888 0000 0001", "+1 (212) 777-7777", "+7 777 777-77-77", "+972 50-000-0000"].map(x => `<button data-nq="${esc(x)}">${esc(x)}</button>`).join("")}<button data-nq="🎲">🎲 Случайный</button></div>
           <div class="ttlp" id="pnumPrev"></div>
           <div class="ttlb"><button class="abtn" id="pnumGo">Выдать номер</button></div></div>
-        <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button></span></div>
+        <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button><button class="abtn" id="pstarsSet">= Установить</button></span></div>
+        <div class="arow"><div><label>🚫 Блокировка</label><small>${isBlocked(uid) ? `<span style="color:#ff8a8a">Заблокирован ${BLOCKS[uid].until ? "до " + new Date(BLOCKS[uid].until).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "навсегда"}${BLOCKS[uid].r ? " · " + esc(BLOCKS[uid].r) : ""}</span>` : "Игрок не сможет играть, торговать и выставлять на маркет"}</small></div>${isBlocked(uid) ? '<button class="abtn" id="punban">Разбанить</button>' : ""}</div>
+        ${isBlocked(uid) ? "" : `<div class="ttled"><input class="asearch" id="pbanR" maxlength="100" placeholder="Причина (необязательно)"><div class="lk-seg">${[[3600e3, "1 час"], [86400e3, "24 часа"], [7 * 86400e3, "7 дней"], [30 * 86400e3, "30 дней"], [0, "Навсегда"]].map(([ms, l]) => `<button data-ban="${ms}" class="${ms ? "" : "red"}">${l}</button>`).join("")}</div></div>`}
         <div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
         <div class="agrid" id="pinv">${order.map(i => card(giftOf(inv[i]), `<button class="del" data-k="${esc(inv[i])}" aria-label="Забрать">✕</button>`)).join("") || `<p class="ainfo">Инвентарь пуст.</p>`}</div>
         <p class="ainfo">Изменения дойдут до игрока, как только он откроет игру.</p>
@@ -2669,6 +2717,11 @@ $("nums").addEventListener("click", e => {
         $("ptSave").addEventListener("click", () => { const t = $("ptT").value.trim().slice(0, 24); if (!t) { toast("Напиши титул", "l"); return; }
           AN.db.ref("config/titles/" + uid).set({ t, c: tc }).then(() => { TITLES[uid] = { t, c: tc }; toast("🏷 Титул выдан: " + t, "w"); haptic("success"); draw(); }).catch(e => toast("Ошибка: " + e.message, "l")); });
         if ($("ptDel")) $("ptDel").addEventListener("click", () => AN.db.ref("config/titles/" + uid).remove().then(() => { delete TITLES[uid]; toast("Титул убран"); draw(); }).catch(e => toast("Ошибка: " + e.message, "l"))); }
+      $("pstarsSet").addEventListener("click", () => { const n = parseInt(String($("pstars").value || "").replace(/[^0-9]/g, ""), 10); if (!(n >= 0)) { toast("Введи число", "l"); return; }
+        grant(uid, { t: "setstars", n }).then(() => toast("⭐ Баланс " + (p.name || "игрока") + " будет " + fmt(n), "w")).catch(er => toast("Ошибка: " + er.message, "l")); });
+      body.querySelectorAll("[data-ban]").forEach(b => b.addEventListener("click", () => { const ms = +b.dataset.ban, r = ($("pbanR").value || "").trim().slice(0, 100);
+        AN.db.ref("blocks/" + uid).set({ at: window.firebase.database.ServerValue.TIMESTAMP, until: ms ? Date.now() + ms : 0, r }).then(() => { BLOCKS[uid] = { until: ms ? Date.now() + ms : 0, r }; toast("🚫 " + (p.name || "Игрок") + " заблокирован: " + b.textContent, "w"); haptic("success"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); }));
+      if ($("punban")) $("punban").addEventListener("click", () => AN.db.ref("blocks/" + uid).remove().then(() => { delete BLOCKS[uid]; toast("✅ Разбанен"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")));
       $("pluck").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; const v = +b.dataset.lv, ref = AN.db.ref("luck/" + uid);
         (v === 1 ? ref.remove() : ref.set(v)).then(() => { if (v === 1) delete LUCKS[uid]; else LUCKS[uid] = v; toast("🍀 Удача " + (p.name || "игрока") + ": " + b.textContent, "w"); haptic("success"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
       { const inp = $("pnum"), prev = () => { const n = inp.value.trim(); if (!n) { $("pnumPrev").innerHTML = ""; return; }
@@ -2774,7 +2827,81 @@ $("nums").addEventListener("click", e => {
         if (d) { if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = "Точно?"; return; } AN.db.ref("promos/" + d.dataset.del).remove().then(() => { toast("Удалено"); drawPromo(); }); } };
     }).catch(() => { const el = $("prList"); if (el) el.innerHTML = '<p class="ainfo">Не удалось загрузить</p>'; });
   }
+
+  const setTabs = () => $("atabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.t === tab));
+  const isBlocked = u => { const b = BLOCKS[u]; return !!b && (!b.until || b.until > Date.now()); };
+  const pname = p => p.agram ? "@" + p.agram : (p.name && p.name !== "Гость" ? p.name : "Гость");
+  const ANN_COLORS = ["#b6ff3c", "#2ee6c8", "#ffd166", "#ff6b8b", "#9a7bff", "#ffffff"];
+  function adminReady() {
+    if (!AN.ready || !AN.admin) { body.innerHTML = '<p class="ainfo">Нужен доступ админа и связь с базой. Открой вкладку «Игроки», чтобы увидеть причину.</p>'; return false; }
+    watch(); return true;
+  }
+  function drawDash() {
+    if (!adminReady()) return;
+    const P = Object.entries(players).map(([uid, p]) => ({ uid, ...p })).filter(p => p.agram || p.tgId);
+    const DAY = 864e5, on = P.filter(p => isOn(p)).length, nw = P.filter(p => (p.firstSeen || 0) > Date.now() - DAY).length;
+    const stars = P.reduce((a, p) => a + (+p.stars || 0), 0), val = P.reduce((a, p) => a + (+p.value || 0), 0);
+    const ups = P.reduce((a, p) => a + (+p.n || 0), 0), wins = P.reduce((a, p) => a + (+p.w || 0), 0);
+    const nums = P.reduce((a, p) => a + (Array.isArray(p.nums) ? p.nums.length : 0), 0), banned = Object.keys(BLOCKS).filter(isBlocked).length;
+    const lots = Object.values((window.__mk || {}).all || {}).filter(m => m && !m.buyer).length, trs = Object.values((window.__mk || {}).tr || {}).filter(t => t && !t.acc && !t.dec).length;
+    const st = [["🟢", on, "онлайн"], ["👥", P.length, "игроков"], ["🆕", nw, "новых 24ч"], ["🚫", banned, "в бане"], ["⭐", stars, "звёзд у всех"], ["🎁", val, "в подарках"],
+      ["🎡", ups, "апгрейдов"], ["🏆", ups ? Math.round(wins / ups * 100) + "%" : "—", "побед"], ["📞", nums, "номеров"], ["🏪", lots, "лотов"], ["🔄", trs, "обменов"], ["💥", CFG.bonusAll ? "ВКЛ" : "выкл", "бонус всем"]];
+    const top = (arr, f, lab) => arr.slice().sort((a, b) => f(b) - f(a)).slice(0, 5).map((p, i) => `<button class="dtop" data-u="${esc(p.uid)}"><i>${i + 1}</i><span>${okAvImg(p.avImg) ? avHtml(p.avImg) : esc(p.av || "🙂")}</span><b>${esc(pname(p))}${isOn(p) ? ' <em class="dot"></em>' : ""}</b><small>${lab(p)}</small></button>`).join("") || '<p class="ainfo">Пока пусто</p>';
+    const ann = CFG.announce || {}, bu = +CFG.bonusUntil || 0, bLeft = CFG.bonusAll && bu ? Math.max(0, Math.round((bu - Date.now()) / 60000)) : 0;
+    body.innerHTML = `<div class="dgrid">${st.map(([i, v, l]) => `<div><b class="num">${i} ${typeof v === "number" ? fmt(v) : v}</b><small>${l}</small></div>`).join("")}</div>
+      <h4 class="pfh">⚡ Быстрые действия</h4>
+      <div class="dbox"><div class="dbh"><b>📢 Объявление всем</b>${ann.t ? '<button class="abtn red" id="annDel">Убрать</button>' : ""}</div>
+        ${ann.t ? `<div class="annprev" style="--ac:${esc(ann.c || "#b6ff3c")}">${esc(ann.t)}</div>` : ""}
+        <input class="asearch" id="annIn" maxlength="140" placeholder="Текст: например «Сегодня в 20:00 раздача!»">
+        <div class="ttlc" id="annC">${ANN_COLORS.map((c, i) => `<button data-c="${c}" style="background:${c}" class="${i === 0 ? "on" : ""}"></button>`).join("")}</div>
+        <button class="abtn" id="annGo" style="width:100%;height:42px">Показать всем игрокам</button></div>
+      <div class="dbox"><div class="dbh"><b>💥 Бонус всем</b><span class="pbadge ${CFG.bonusAll ? "on" : ""}">${CFG.bonusAll ? (bu ? "ещё " + bLeft + " мин" : "включён") : "выключен"}</span></div>
+        <div class="lk-seg" id="bzT">${[[0, "Выкл"], [10, "10 мин"], [30, "30 мин"], [60, "1 час"], [-1, "Без конца"]].map(([m, l]) => `<button data-m="${m}" class="${m === 0 ? "" : "gold"}">${l}</button>`).join("")}</div></div>
+      <div class="dbox"><div class="dbh"><b>🔧 Техработы</b><span class="pbadge ${CFG.maint ? "red" : ""}">${CFG.maint ? "игра закрыта" : "игра открыта"}</span></div>
+        <small class="tgmut">Игроки увидят экран «Идут технические работы». Админы играют как обычно.</small>
+        <input class="asearch" id="mtT" maxlength="140" placeholder="Сообщение (необязательно)" value="${esc(CFG.maintMsg || "")}">
+        <button class="abtn ${CFG.maint ? "" : "red"}" id="mtGo" style="width:100%;height:42px">${CFG.maint ? "✅ Открыть игру" : "🔧 Закрыть на техработы"}</button></div>
+      <h4 class="pfh">💰 Самые богатые</h4><div class="dlist">${top(P, p => (+p.stars || 0) + (+p.value || 0), p => "⭐ " + fmt((+p.stars || 0) + (+p.value || 0)))}</div>
+      <h4 class="pfh">🎡 Больше всех апгрейдов</h4><div class="dlist">${top(P, p => +p.n || 0, p => fmt(+p.n || 0) + " · побед " + fmt(+p.w || 0))}</div>
+      <h4 class="pfh">🆕 Новые игроки</h4><div class="dlist">${top(P, p => p.firstSeen || 0, p => ago(p.firstSeen))}</div>`;
+    body.querySelectorAll(".dtop").forEach(b => b.addEventListener("click", () => { tab = "players"; view = b.dataset.u; pick = false; setTabs(); draw(); }));
+    let annC = ANN_COLORS[0];
+    $("annC").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; annC = b.dataset.c; $("annC").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+    $("annGo").addEventListener("click", () => { const t = $("annIn").value.trim(); if (!t) { toast("Напиши текст объявления", "l"); return; }
+      AN.db.ref("config/announce").set({ t, c: annC, id: Date.now().toString(36) }).then(() => { toast("📢 Объявление показано всем", "w"); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+    if ($("annDel")) $("annDel").addEventListener("click", () => AN.db.ref("config/announce").remove().then(() => toast("Объявление убрано")).catch(er => toast("Ошибка: " + er.message, "l")));
+    $("bzT").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = +b.dataset.m;
+      const upd = m === 0 ? { bonusAll: null, bonusUntil: null } : { bonusAll: true, bonusUntil: m > 0 ? Date.now() + m * 60000 : null };
+      AN.db.ref("config").update(upd).then(() => { toast(m === 0 ? "Бонус выключен" : "💥 Бонус всем: " + b.textContent, m ? "w" : ""); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+    $("mtGo").addEventListener("click", () => { const on = !CFG.maint;
+      AN.db.ref("config").update({ maint: on ? true : null, maintMsg: ($("mtT").value || "").trim().slice(0, 140) || null }).then(() => toast(on ? "🔧 Игра закрыта на техработы" : "✅ Игра открыта", on ? "l" : "w")).catch(er => toast("Ошибка: " + er.message, "l")); });
+    clearTimeout(drawDash.t); drawDash.t = setTimeout(() => { if (tab === "dash" && adm.classList.contains("show") && !document.activeElement.matches("input")) draw(); }, 15000);
+  }
+  function drawMktAdm() {
+    if (!adminReady()) return;
+    const MK = window.__mk || {}, lots = Object.entries(MK.all || {}).filter(([, m]) => m && !m.buyer && m.k in BY_KEY).sort((a, b) => (+b[1].at || 0) - (+a[1].at || 0));
+    const trs = Object.entries(MK.tr || {}).filter(([, t]) => t && t.a && t.b && !t.acc && !t.dec);
+    const g = k => giftOf(k), th = k => `<span class="mk-th"${g(k).bd ? ` style="background:${bdBg(g(k).bd)}"` : ""}><img src="${g(k).img}" alt=""></span>`;
+    const ks = v => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []).filter(k => k in BY_KEY);
+    body.innerHTML = `<p class="ainfo">Снятый лот или отменённый обмен возвращает подарки владельцу.</p>
+      <h4 class="pfh">🏪 Лоты на маркете (${lots.length})</h4>` + (lots.map(([id, m]) => `<div class="mk-row">${th(m.k)}<div class="dm"><b>${esc(g(m.k).n)}</b><small>@${esc(m.name || "?")} · ⭐ ${fmt(m.price)} · в игре ⭐ ${fmt(g(m.k).v)}</small></div><div class="bt"><button class="bad" data-lot="${esc(id)}">Снять</button></div></div>`).join("") || '<p class="ainfo">Лотов нет.</p>') +
+      `<h4 class="pfh">🔄 Активные обмены (${trs.length})</h4>` + (trs.map(([id, t]) => `<div class="tr-card"><div class="who">@${esc(t.a.name || "?")} → @${esc(t.b.name || "?")}</div>
+        <div class="lab">ОТДАЁТ</div><div class="tr-side">${ks(t.give).map(th).join("") || '<small class="tgmut">ничего</small>'}</div><div class="lab">ПРОСИТ</div><div class="tr-side">${ks(t.want).map(th).join("") || '<small class="tgmut">ничего</small>'}</div>
+        <div class="acts"><button class="no" data-trc="${esc(id)}">Отменить обмен</button></div></div>`).join("") || '<p class="ainfo">Активных обменов нет.</p>');
+    body.querySelectorAll("[data-lot]").forEach(b => b.addEventListener("click", async () => { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Точно?"; return; }
+      const id = b.dataset.lot, m = (MK.all || {})[id]; if (!m) return;
+      try { const r = await AN.db.ref("market/" + id).transaction(c => { if (c === null) return null; if (c.buyer) return; return null; });
+        if (r.committed) { await grant(m.uid, { t: "give", k: m.k }); toast("Лот снят, подарок вернулся @" + (m.name || "?")); } else toast("Не успел — лот уже купили", "l"); } catch (er) { toast("Ошибка: " + er.message, "l"); }
+      setTimeout(draw, 600); }));
+    body.querySelectorAll("[data-trc]").forEach(b => b.addEventListener("click", async () => { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Точно отменить?"; return; }
+      const id = b.dataset.trc, t = (MK.tr || {})[id]; if (!t) return;
+      try { const r = await AN.db.ref("trades/" + id).transaction(c => { if (c === null) return null; if (c.acc) return; return null; });
+        if (r.committed) { for (const k of ks(t.give)) await grant(t.a.uid, { t: "give", k }); toast("Обмен отменён, подарки вернулись @" + (t.a.name || "?")); } else toast("Обмен уже принят", "l"); } catch (er) { toast("Ошибка: " + er.message, "l"); }
+      setTimeout(draw, 600); }));
+  }
   function draw() {
+    if (tab === "dash") { drawDash(); return; }
+    if (tab === "mkt") { drawMktAdm(); return; }
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "promo") { drawPromo(); return; }
     if (tab === "titles") { drawTitles(); return; }
