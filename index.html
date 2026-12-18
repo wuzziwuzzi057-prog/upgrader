@@ -1599,7 +1599,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1797624833", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
+  const BUILD = "1797624890", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/";
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -2630,7 +2630,7 @@ $("nums").addEventListener("click", e => {
       if (seenOnline) for (const u of nowOn) if (!seenOnline.has(u) && u !== AN.uid) pendingJoin[u] = Date.now();
       seenOnline = nowOn;
       flushJoins();
-      if (tab === "players" && adm.classList.contains("show")) draw();
+      if ((tab === "players" || (tab === "dash" && !(document.activeElement && document.activeElement.matches("#abody input")))) && adm.classList.contains("show")) draw();
     }, err => { AN.err = String(err && err.message || err); players = {}; draw(); });
   }
   function unwatch() { if (playersRef) { playersRef.off(); playersRef = null; } }
