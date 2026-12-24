@@ -212,7 +212,7 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 #bonus.cd{background:var(--s3);color:var(--mut);font-size:11px;box-shadow:none}
 </style>
 <header>
-  <div class="logo" id="logo"><i><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg></i>UPGRADER</div>
+  <div class="logo" id="logo"><i><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></i>UPGRADER</div>
   <div class="hr"><button class="gear" id="gear" aria-label="Админ-панель"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="bal" title="Баланс звёзд"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#ffc531"/></svg><b class="num" id="bal">0</b></div></div>
 </header>
 
@@ -656,7 +656,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
     <div class="tg-sum"><div><b id="tgCnt">0</b><small>подарков</small></div><div><b id="tgVal">⭐ 0</b><small>стоимость</small></div><div><b id="tgStars">⭐ 0</b><small>баланс</small></div></div>
   </div>
   <div class="ih"><h2>Мои подарки</h2><span id="cnt">0 подарков</span></div>
-  <div class="gfilt" id="gfilt"><button data-gf="all" class="on">Все</button><button data-gf="col">✨ Коллекц.</button><button data-gf="reg">🎁 Обычные</button><span class="sp"></span><button data-gsort="1" class="gsort">⇅ Дороже</button></div>
+  <div class="gfilt" id="gfilt"><button data-gf="all" class="on">Все</button><button data-gf="col">✨ Коллекц.</button><button data-gf="reg">🎁 Обычные</button><span class="sp"></span><button data-gsort="1" class="gsort" aria-label="Сортировка">⭐</button></div>
   <div id="inv"></div>
   <div class="note">Цены в звёздах — как в Telegram. Это игра: подарки и звёзды здесь не настоящие и не выводятся.</div>
 </div>
@@ -726,7 +726,7 @@ html{-webkit-text-size-adjust:100%}
   <div class="abody" id="stBody"></div>
 </div></div>
 <div class="adm" id="nums" role="dialog" aria-modal="true" aria-label="Номера"><div class="sheet">
-  <div class="sh-h"><h3>📞 Анонимные номера</h3><button class="x" id="nmX" aria-label="Закрыть">×</button></div>
+  <div class="sh-h"><h3>Анонимные номера</h3><button class="x" id="nmX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="nmBody"></div>
 </div></div>
 <div class="ag" id="promo" role="dialog" aria-modal="true" aria-labelledby="prT"><div class="ag-box">
@@ -760,11 +760,11 @@ html{-webkit-text-size-adjust:100%}
   <div class="abody" id="duBody"></div>
 </div></div>
 <div class="adm" id="mkt" role="dialog" aria-modal="true" aria-label="Маркет"><div class="sheet">
-  <div class="sh-h"><h3>🏪 Маркет</h3><button class="x" id="mkX" aria-label="Закрыть">×</button></div>
+  <div class="sh-h"><h3>Маркет</h3><button class="x" id="mkX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="mkBody"></div>
 </div></div>
 <div class="adm" id="trd" role="dialog" aria-modal="true" aria-label="Обмены"><div class="sheet">
-  <div class="sh-h"><h3>🔄 Обмены</h3><button class="x" id="trX" aria-label="Закрыть">×</button></div>
+  <div class="sh-h"><h3>Обмены</h3><button class="x" id="trX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="trBody"></div>
 </div></div>
 <div class="duelo" id="duelO" hidden><div class="du-box">
@@ -782,8 +782,9 @@ html{-webkit-text-size-adjust:100%}
   <div class="abody"><div class="agrid" id="tpGrid"></div></div>
 </div></div>
 <div class="adm" id="shop" role="dialog" aria-modal="true" aria-label="Магазин"><div class="sheet">
-  <div class="sh-h"><h3>Магазин<span>·</span><b class="num" id="shopBal" style="font:inherit;color:var(--ac)">⭐ 0</b></h3><button class="x" id="shopX" aria-label="Закрыть">×</button></div>
-  <input class="asearch" id="shopQ" placeholder="Поиск подарка" autocomplete="off">
+  <div class="sh-h"><h3>Магазин</h3><b class="num pg-bal" id="shopBal">⭐ 0</b><button class="x" id="shopX" aria-label="Закрыть">×</button></div>
+  <input class="asearch" id="shopQ" placeholder="🔍 Поиск подарка" autocomplete="off">
+  <div class="gfilt" id="shopF"><button data-sf="all" class="on">Все</button><button data-sf="cheap">До 100 ⭐</button><button data-sf="mid">100–1 000</button><button data-sf="rich">1 000+</button><button data-sf="new">✨ Новинки</button></div>
   <div class="abody"><div class="agrid" id="shopGrid"></div></div>
   <p class="ainfo">Покупай подарки за звёзды. Нажми на свой подарок, чтобы выставить его на маркет, подарить или конвертировать в звёзды.</p>
 </div></div>
@@ -1031,7 +1032,52 @@ html.light .toast{background:rgba(255,255,255,.95) !important;color:#000 !import
 .gempty button{margin-top:6px;padding:10px 20px;border-radius:12px;background:var(--ac);color:#fff;font-weight:600}
 .it img{transition:transform .2s}.it:hover img{transform:scale(1.05)}
 .tg-me .av,.st-me .av{overflow:visible !important}.tg-me .av img,.st-me .av img{border-radius:50%}
-.gfilt .gsort{background:transparent;color:var(--ac);padding:7px 4px}
+.gfilt .gsort{background:var(--s1);padding:7px 11px}
+</style>
+<style>
+/* ===== UI v2 ===== */
+/* плитки подарков */
+.it{display:flex !important;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px !important;min-height:0 !important;overflow:hidden}
+.it::after,.it::before{display:none !important}
+.it img{width:72px !important;height:72px !important;margin-bottom:4px}
+.it b{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.it .mdl{display:block;font-size:11px !important;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:inherit !important}
+.it .bdl{display:none !important}
+.it em{margin-top:6px;display:inline-flex !important;align-items:center;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.12);font-style:normal;font-size:12.5px !important;font-weight:600;color:#fff !important}
+.it:not(.hasbd) em{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac) !important}
+.it.hasbd b,.it.hasbd .mdl{color:#fff !important;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html.light .it:not(.hasbd) b{color:var(--tx)}
+.it .itnum{background:rgba(0,0,0,.28);padding:2px 6px;border-radius:8px;color:#fff;font-style:normal;top:7px;right:7px}
+.it .itup{background:color-mix(in srgb,var(--ac) 22%,transparent);border-radius:8px;padding:1px 5px;font-style:normal}
+/* магазин */
+.pg-bal{margin-left:auto;margin-right:8px;padding:6px 12px;border-radius:16px;background:var(--s1);font-size:15px;font-weight:600}
+.adm.page .pg-bal{margin-right:0}
+#shop .sh-h{display:flex;align-items:center}
+#shopGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:600px){#shopGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:900px){#shopGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sgift{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;border-radius:14px;background:var(--s1);color:var(--tx);transition:transform .12s}
+.sgift:active{transform:scale(.96)}
+.sg-art{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.sg-art img{width:68px;height:68px;object-fit:contain}
+.sgift b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sgift em{font-style:normal;margin-top:4px;padding:5px 14px;border-radius:14px;background:var(--ac);color:#fff;font-size:13px;font-weight:600}
+.sgift.cant em{background:var(--s2);color:var(--mut)}
+#shop .asearch{margin-bottom:8px}
+/* маркет / обмены */
+.mk-sort{display:flex !important;gap:6px;overflow-x:auto}.mk-sort button{flex:none !important;height:auto !important;padding:7px 13px !important;border-radius:18px !important;border:0 !important;background:var(--s1) !important;color:var(--tx) !important;font-size:13.5px !important;font-weight:500 !important}
+.mk-sort button.on{background:var(--ac) !important;color:#fff !important}
+.mk-tabs{padding:2px !important;border-radius:10px !important}.mk-tabs button{height:34px !important;border-radius:8px !important;font-weight:500 !important}
+.mk-tabs button.on{background:var(--s3) !important;color:var(--tx) !important}
+.mk-row{border-radius:14px !important;padding:10px !important}
+.mk-th{border-radius:12px !important}
+#trNew{border-radius:12px !important;height:46px !important;font-size:15px !important}
+.tr-card{border-radius:14px !important}
+/* шапка */
+header{padding-top:calc(8px + env(safe-area-inset-top,0px)) !important;padding-bottom:8px !important}
+.logo{font-size:18px !important}
+/* аккуратные заголовки страниц */
+.adm.page .sh-h{margin-bottom:14px}
+.ih{margin-top:18px !important}
 </style>
 <script>
 window.__errs = [];
@@ -1113,7 +1159,7 @@ window.__mdl = { rollModel: k => rollModel(k), modelOf: k => modelOf(k), MODELS,
 const welcomeGift = () => { const L = CAT.filter(x => x.v === 500 && MODELS[x.k]); const pool = L.length ? L : CAT.filter(x => x.v === 500); return pool.length ? pool[Math.floor(Math.random() * pool.length)].k : null; };
 function giveWelcome() { if (S.g500) return false; const k = welcomeGift(); S.g500 = 1; if (!k) return false; S.inv.push(k);
   const g = giftOf(k); setTimeout(() => toast("🎁 Подарок для старта: " + g.n + (g.mi ? " · " + g.mi.n : "") + " (⭐ 500)", "w"), 1200); return true; }
-const mdlTag = it => it && it.mi ? `<small class="mdl">${esc(it.mi.n)} · ${permText(it.mi.p)}</small>${it.bd ? `<small class="bdl">${esc(it.bd.n)} · ${bdPct(it.bd)}</small>` : ""}` : "";
+const mdlTag = it => it && it.mi ? `<small class="mdl">${esc(it.mi.n)}</small>` : "";
 const bdStyle = it => it && it.bd ? `;background:${bdBg(it.bd)};border-color:${it.bd.c1}` : "";
 const MULTS = [1.5, 2, 3, 5, 10];
 let EDGE = 0.95, MAXCH = 0.9;     // шанс = (твой / цель) × 0.95, максимум 90%
@@ -1277,13 +1323,13 @@ function render() {
   { const tv = S.inv.reduce((a, k) => a + CAT[BY_KEY[k]].v, 0); $("tgCnt").textContent = fmt(S.inv.length); $("tgVal").textContent = "⭐ " + fmt(tv); $("tgStars").textContent = "⭐ " + fmt(S.stars);
     $("tgMe").innerHTML = `<span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><div style="min-width:0"><b>${nameHtml(S, S.dname ? esc(S.dname) : S.agram ? "@" + esc(S.agram) : "Мой профиль")} ${S.wear && S.inv.includes(S.wear) && giftOf(S.wear) ? `<img src="${giftOf(S.wear).img}" alt="" style="width:20px;height:20px;vertical-align:-4px">` : S.estatus ? esc(S.estatus) : ""}${markHtml(MARKS[myUid()])}${titleHtml(titleOf(myUid()))}</b><small>${okNum(S.num) ? esc(S.num) : "Нажми, чтобы открыть профиль"}</small></div><span class="chev">›</span>`; }
   const order = S.inv.map((_, i) => i).filter(i => { const it = itemOf(i); return GF === "all" || (GF === "col" ? !!it.mi : !it.mi); }).sort((a, b) => GS === "new" ? b - a : itemOf(b).v - itemOf(a).v);
-  $("gfilt").querySelectorAll("[data-gf]").forEach(x => x.classList.toggle("on", x.dataset.gf === GF)); $("gfilt").querySelector(".gsort").textContent = GS === "new" ? "⇅ Новые" : "⇅ Дороже";
+  $("gfilt").querySelectorAll("[data-gf]").forEach(x => x.classList.toggle("on", x.dataset.gf === GF)); $("gfilt").querySelector(".gsort").textContent = GS === "new" ? "🕒" : "⭐";
   $("inv").innerHTML = S.inv.length && !order.length ? `<div class="gempty"><span class="ic">${GF === "col" ? "✨" : "🎁"}</span><b>${GF === "col" ? "Нет коллекционных подарков" : "Нет обычных подарков"}</b><p>${GF === "col" ? "Открой обычный подарок и нажми «Улучшить»" : "Купи подарок в магазине"}</p></div>` : S.inv.length
     ? `<div class="inv">` + order.map(i => { const it = itemOf(i); return `<button class="it${i === sel ? " sel" : ""}${it.bd ? " hasbd" : ""}" data-i="${i}" style="--c:${it.c}${bdStyle(it)}">${it.num ? `<i class="itnum">#${fmt(it.num)}</i>` : canUpgrade(it.fk) ? '<i class="itup" title="Можно улучшить">✨</i>' : ""}<img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b>${mdlTag(it)}<em class="num">⭐ ${fmt(it.v)}</em></button>`; }).join("") + `</div>`
     : `<div class="gempty"><span class="ic">🎁</span><b>Пока нет подарков</b><p>Купи первый подарок в магазине, а потом улучши его до коллекционного ✨</p><button type="button" onclick="window.__tabGo && window.__tabGo('shop')">Открыть магазин</button></div>`;
 }
 
-$("gfilt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.gf) GF = b.dataset.gf; if (b.dataset.gsort) GS = GS === "new" ? "price" : "new"; haptic("tick"); render(); });
+$("gfilt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.gf) GF = b.dataset.gf; if (b.dataset.gsort) { GS = GS === "new" ? "price" : "new"; toast(GS === "new" ? "🕒 Сначала новые" : "⭐ Сначала дорогие"); } haptic("tick"); render(); });
 // ---- Продажа и магазин ----
 let sellT = 0;
 $("sellBtn").addEventListener("click", () => {
@@ -1294,15 +1340,19 @@ $("sellBtn").addEventListener("click", () => {
   S.inv.splice(sel, 1); S.stars = (+S.stars || 0) + it.v; sel = -1;
   haptic("success"); toast("Продано: " + it.n + " → +⭐ " + fmt(it.v), "w"); clearFx(); save(); render();
 });
-let shopQ = "";
+let shopQ = "", shopF = "all";
 function drawShop() {
   $("shopBal").textContent = "⭐ " + fmt(S.stars || 0);
-  const list = CAT.filter(it => !shopQ || it.n.toLowerCase().includes(shopQ));
-  $("shopGrid").innerHTML = list.map(it => `<button data-k="${it.k}" class="apickb"><div class="agift${it.v > (S.stars || 0) ? " cant" : ""}" style="--c:${it.c}"><img src="${it.img}" alt="" loading="lazy"><b>${esc(it.n)}</b><em class="num">⭐ ${fmt(it.v)}</em></div></button>`).join("") || `<p class="ainfo">Ничего не найдено</p>`;
+  const F = { all: () => true, cheap: it => it.v <= 100, mid: it => it.v > 100 && it.v < 1000, rich: it => it.v >= 1000, new: (it, i) => i >= CAT.length - 24 };
+  let list = CAT.filter((it, i) => (F[shopF] || F.all)(it, i)).filter(it => !shopQ || it.n.toLowerCase().includes(shopQ));
+  if (shopF === "new") list = list.slice().reverse();
+  $("shopF").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.sf === shopF));
+  $("shopGrid").innerHTML = list.map(it => `<button data-k="${it.k}" class="sgift${it.v > (S.stars || 0) ? " cant" : ""}" style="--c:${it.c}"><span class="sg-art"><img src="${it.img}" alt="" loading="lazy"></span><b>${esc(it.n)}</b><em class="num">⭐ ${fmt(it.v)}</em></button>`).join("") || `<div class="gempty"><span class="ic">🔍</span><b>Ничего не найдено</b><p>Попробуй другой запрос или фильтр</p></div>`;
 }
 $("shopBtn").addEventListener("click", () => { if (spinning) return; shopQ = ""; $("shopQ").value = ""; drawShop(); $("shop").classList.add("show"); });
 $("shopX").addEventListener("click", () => $("shop").classList.remove("show"));
 $("shop").addEventListener("click", e => { if (e.target === $("shop")) $("shop").classList.remove("show"); });
+$("shopF").addEventListener("click", e => { const b = e.target.closest("[data-sf]"); if (!b) return; shopF = b.dataset.sf; haptic("tick"); drawShop(); });
 $("shopQ").addEventListener("input", () => { shopQ = $("shopQ").value.trim().toLowerCase(); drawShop(); });
 $("shopGrid").addEventListener("click", e => {
   const b = e.target.closest("[data-k]"); if (!b || spinning) return;
@@ -1865,7 +1915,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1798115338", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
+  const BUILD = "1798116805", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -2572,7 +2622,7 @@ $("nums").addEventListener("click", e => {
     el.innerHTML = L.length ? L.slice(0, 150).map(([id, m]) => { const g = gv(m.k), p = +m.price || 0, mine = m.uid === NET.uid, off = Math.round((1 - p / g.v) * 100);
       return `<div class="mk-row">${th(g)}<div class="dm"><b>${esc(lbl(g))}</b><small>${esc(m.av || "🙂")} @${esc(m.name || "игрок")}${mine ? " (ты)" : ""} · в игре ⭐ ${fmt(g.v)}${off >= 5 ? `<span class="mk-deal">−${off}%</span>` : ""}</small></div>
         <div class="bt">${mine ? `<button class="bad" data-unl="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Снять</button>` : `<button data-buy="${esc(id)}" ${st < p || MK.busy[id] ? "disabled" : ""}>⭐ ${fmt(p)}</button><button class="sec" data-tro="${esc(m.uid)}" data-trn="${esc(m.name || "")}" data-tra="${esc(m.av || "")}">🔄 Обмен</button>`}</div></div>`; }).join("")
-      : `<p class="ainfo">${q ? "Ничего не найдено." : "На маркете пока пусто. Выстави свой подарок во вкладке «Продать» — его увидят все игроки."}</p>`;
+      : `<div class="gempty"><span class="ic">${q ? "🔍" : "🏪"}</span><b>${q ? "Ничего не найдено" : "На маркете пока пусто"}</b><p>${q ? "Попробуй другой запрос" : "Выстави свой подарок во вкладке «Продать» — его увидят все игроки"}</p></div>`;
   }
   function drawSell(tabs) {
     const b = $("mkBody"), my = live().filter(([, m]) => m.uid === NET.uid);
@@ -2643,12 +2693,12 @@ $("nums").addEventListener("click", e => {
         return `<div class="tr-card"><div class="who">${esc(t.a.av || "🙂")} @${esc(t.a.name || "игрок")} предлагает</div>
           <div class="lab">ТЫ ПОЛУЧИШЬ</div>${sideHtml(give)}<div class="lab">ТЫ ОТДАШЬ</div>${sideHtml(want)}
           ${ok ? "" : '<div class="st">⚠️ У тебя уже нет части запрошенных подарков</div>'}
-          <div class="acts"><button class="no" data-tdec="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Отклонить</button><button data-tacc="${esc(id)}" ${ok && !MK.busy[id] ? "" : "disabled"}>✅ Принять</button></div></div>`; }).join("") || '<p class="ainfo">Входящих предложений нет.</p>')
+          <div class="acts"><button class="no" data-tdec="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Отклонить</button><button data-tacc="${esc(id)}" ${ok && !MK.busy[id] ? "" : "disabled"}>✅ Принять</button></div></div>`; }).join("") || '<div class="gempty"><span class="ic">📥</span><b>Входящих нет</b><p>Когда кто-то предложит тебе обмен, он появится здесь</p></div>')
       : (O.map(([id, t]) => { const give = arr(t.give), want = arr(t.want);
         return `<div class="tr-card"><div class="who">→ ${esc(t.b.av || "🙂")} @${esc(t.b.name || "игрок")}</div>
           <div class="lab">ТЫ ОТДАЁШЬ</div>${sideHtml(give)}<div class="lab">ТЫ ПОЛУЧИШЬ</div>${sideHtml(want)}
           <div class="st">${t.acc ? "✅ Принято — забираем подарки…" : t.dec ? "❌ Отклонено — подарки возвращаются…" : "⏳ Ждём ответа игрока"}</div>
-          ${t.acc || t.dec ? "" : `<div class="acts"><button class="no" data-tcan="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Отменить предложение</button></div>`}</div>`; }).join("") || '<p class="ainfo">Ты пока никому не предлагал обмен.</p>'));
+          ${t.acc || t.dec ? "" : `<div class="acts"><button class="no" data-tcan="${esc(id)}" ${MK.busy[id] ? "disabled" : ""}>Отменить предложение</button></div>`}</div>`; }).join("") || '<div class="gempty"><span class="ic">🔄</span><b>Нет твоих предложений</b><p>Нажми «Новый обмен», чтобы предложить подарки другому игроку</p></div>'));
   }
   function drawWho() {
     const b = $("trBody");
