@@ -264,6 +264,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 0}
 </style>
 <div class="annbar" id="annBar" hidden><span id="annT"></span><button id="annX" aria-label="Скрыть">×</button></div>
 <main>
+<div class="upbar" id="upBar"><button id="upBack">‹ Казино</button><b>Апгрейдер</b><span class="pg-bal" id="upBal">⭐ 0</span></div>
 <div class="colL">
   <div class="me"><button id="agChip" aria-label="Профиль"><i id="meAv" class="meav">🙂</i><span id="agChipT">—</span><span id="meMark"></span><small id="meRank">Новичок</small><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><span class="onl" id="onl" hidden><i></i><b id="onlN">0</b> онлайн</span></div>
   <div class="stage" id="stage">
@@ -694,8 +695,9 @@ html{-webkit-text-size-adjust:100%}
 <nav class="tabbar" id="tabbar">
   <button data-tab="gifts" class="on"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span>Подарки</span></button>
   <button data-tab="shop"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Магазин</span></button>
-  <button data-tab="mkt"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><span>Маркет</span></button>
-  <button data-tab="trd"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg><span>Обмены</span><i class="tb-badge" id="tbBadge" hidden></i></button>
+  <button data-tab="casino"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg><span>Казино</span></button>
+  <button data-tab="mkt"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><span>Маркет</span><i class="tb-badge" id="tbBadge" hidden></i></button>
+  <button data-tab="chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Чат</span><i class="tb-badge" id="chBadge" hidden></i></button>
   <button data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Профиль</span></button>
 </nav>
 <div class="gview" id="gview" hidden><div class="gv-box">
@@ -721,6 +723,15 @@ html{-webkit-text-size-adjust:100%}
 </div></div>
 <div class="lockO" id="blockO" hidden><div><div class="lk-ic">🚫</div><h2>Ты заблокирован</h2><p id="blockT"></p><small>Если это ошибка — напиши администратору.</small></div></div>
 <div class="lockO" id="maintO" hidden><div><div class="lk-ic">🔧</div><h2>Технические работы</h2><p id="maintT">Скоро вернёмся — игра обновляется.</p><small>Прогресс сохранён.</small></div></div>
+<div class="adm" id="casino" role="dialog" aria-modal="true" aria-label="Казино"><div class="sheet">
+  <div class="sh-h"><button class="st-back" id="csBack" hidden>‹ Назад</button><h3 id="csTitle">Казино</h3><b class="num pg-bal" id="csBal">⭐ 0</b></div>
+  <div class="abody" id="csBody"></div>
+</div></div>
+<div class="adm" id="chat" role="dialog" aria-modal="true" aria-label="Чат"><div class="sheet">
+  <div class="sh-h"><h3>Чат</h3><span class="ch-on" id="chOn"></span></div>
+  <div class="abody ch-list" id="chList"></div>
+  <form class="ch-form" id="chForm" autocomplete="off"><input id="chIn" maxlength="200" placeholder="Сообщение" enterkeyhint="send"><button id="chSend" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-7.5 18-2.5-7.5z"/></svg></button></form>
+</div></div>
 <div class="adm" id="settings" role="dialog" aria-modal="true" aria-label="Настройки"><div class="sheet">
   <div class="sh-h"><button class="st-back" id="stBack" hidden>‹ Назад</button><h3 id="stTitle">Настройки</h3><button class="x" id="stX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="stBody"></div>
@@ -760,10 +771,12 @@ html{-webkit-text-size-adjust:100%}
   <div class="abody" id="duBody"></div>
 </div></div>
 <div class="adm" id="mkt" role="dialog" aria-modal="true" aria-label="Маркет"><div class="sheet">
+  <div class="mt-sw"><button data-sw="mkt" class="on">Маркет</button><button data-sw="trd">Обмены<i class="tb-badge" id="swBadge" hidden></i></button></div>
   <div class="sh-h"><h3>Маркет</h3><button class="x" id="mkX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="mkBody"></div>
 </div></div>
 <div class="adm" id="trd" role="dialog" aria-modal="true" aria-label="Обмены"><div class="sheet">
+  <div class="mt-sw"><button data-sw="mkt">Маркет</button><button data-sw="trd" class="on">Обмены</button></div>
   <div class="sh-h"><h3>Обмены</h3><button class="x" id="trX" aria-label="Закрыть">×</button></div>
   <div class="abody" id="trBody"></div>
 </div></div>
@@ -924,7 +937,9 @@ header{background:rgba(0,0,0,.72) !important;border-bottom:.5px solid var(--line
 .logo i svg{stroke:#fff !important}
 .bal{background:var(--s1) !important;border:0 !important;border-radius:20px !important}
 /* убрать казино с главного экрана */
-.colL,.colR>.stats,#stage,.pair,#chips,#pickBtn,#go,#fastSw,.trade,.trade2,.trade3,#bzEv,#duelO{display:none !important}
+body:not(.upmode) .colL,.colR>.stats,body:not(.upmode) #stage,body:not(.upmode) #chips,body:not(.upmode) #pickBtn,body:not(.upmode) #go,body:not(.upmode) #fastSw,.trade,.trade2,.trade3,#duelO,.colL>.me,body:not(.upmode) #upBar{display:none !important}
+body.upmode .tg-home-h,body.upmode #gfilt,body.upmode .welcome-note{display:none !important}
+body.upmode .colL{display:block !important;margin-bottom:8px}
 main{display:block !important;max-width:760px !important;padding:12px 16px 0 !important}
 .colR{position:static !important;max-height:none !important;overflow:visible !important;padding:0 !important}
 /* шапка подарков */
@@ -1078,6 +1093,55 @@ header{padding-top:calc(8px + env(safe-area-inset-top,0px)) !important;padding-b
 /* аккуратные заголовки страниц */
 .adm.page .sh-h{margin-bottom:14px}
 .ih{margin-top:18px !important}
+</style>
+<style>
+/* ===== Казино ===== */
+.cs-note{color:var(--mut);font-size:13px;margin:0 4px 12px}
+.cs-card{display:flex;align-items:center;gap:14px;width:100%;padding:16px;margin-bottom:10px;border-radius:18px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;text-align:left;box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 30%,transparent);transition:transform .12s}
+.cs-card:active{transform:scale(.97)}.cs-card .ic{font-size:40px;flex:none}.cs-card b{display:block;font-size:19px;font-weight:700}.cs-card small{display:block;opacity:.9;font-size:13px;margin-top:2px}.cs-card em{font-style:normal;font-size:28px;opacity:.8;margin-left:auto}
+.cs-bet{margin:12px 0 10px}.cs-bet label{display:block;color:var(--mut);font-size:13px;margin:0 4px 6px}
+.cs-bi{display:flex;align-items:center;gap:8px;padding:0 14px;height:48px;border-radius:12px;background:var(--s1)}.cs-bi input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font-size:18px;font-weight:600}
+.cs-bq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.cs-bq button{height:36px;border-radius:10px;background:var(--s1);color:var(--tx);font-weight:600;font-size:13.5px}.cs-bq button.on{background:var(--ac);color:#fff}.cs-bq button:disabled{opacity:.5}
+.dc-pre{grid-template-columns:repeat(5,minmax(0,1fr))}.pl-risk{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-play{height:52px !important;font-size:16px !important;margin-top:6px}
+.cs-hist{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.cs-hist span{padding:4px 9px;border-radius:9px;font-size:12px;font-weight:700}.cs-hist .w{background:rgba(52,199,89,.18);color:#34c759}.cs-hist .l{background:rgba(255,69,58,.15);color:#ff6961}
+.dc-res{text-align:center;padding:18px 8px 14px;border-radius:18px;background:var(--s1);margin-bottom:12px;transition:background .3s}.dc-res b{display:block;font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}.dc-res small{color:var(--mut)}
+.dc-res.win{background:rgba(52,199,89,.16)}.dc-res.win b{color:#34c759}.dc-res.lose{background:rgba(255,69,58,.12)}.dc-res.lose b{color:#ff6961}
+.dc-bar{position:relative;height:14px;border-radius:7px;background:rgba(255,69,58,.35);overflow:visible}.dc-win{height:100%;border-radius:7px 0 0 7px;background:#34c759}
+.dc-bar i{position:absolute;top:-6px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.5);transition:left .3s}
+.dc-lab{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin:6px 2px 12px}
+.dc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.dc-stats div{padding:9px;border-radius:12px;background:var(--s1);text-align:center}.dc-stats small{display:block;color:var(--mut);font-size:12px}.dc-stats b{font-size:16px}
+.dc-range{width:100%;accent-color:var(--ac);height:30px}
+.pl-wrap{border-radius:18px;background:var(--s1);padding:10px 8px 8px}
+#plC{width:100%;height:auto;display:block}
+.pl-slots{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin-top:2px;padding:0 calc(100% / 15)}
+.pl-slots span{padding:5px 0;border-radius:6px;text-align:center;font-size:10px;font-weight:800;color:#fff;background:hsl(var(--h),80%,48%);transition:transform .15s}
+.pl-slots span.hit{animation:plHit .4s}@keyframes plHit{40%{transform:translateY(5px) scale(1.12);filter:brightness(1.4)}}
+/* режим апгрейдера */
+.upbar{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.upbar button{color:var(--ac);font-size:16px}.upbar b{font-size:20px;font-weight:700}.upbar .pg-bal{margin-left:auto}
+body.upmode .ih h2{font-size:0 !important}body.upmode .ih h2::before{content:"Выбери подарок для апгрейда";font-size:13px}
+/* переключатель Маркет / Обмены */
+.mt-sw{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--s1);margin:0 0 12px;max-width:760px}
+.adm:not(.page) .mt-sw{display:none}
+.mt-sw button{position:relative;flex:1;height:34px;border-radius:8px;font-weight:600;font-size:14px;color:var(--tx)}.mt-sw button.on{background:var(--s3)}
+.mt-sw .tb-badge{top:-5px;left:auto;right:8px}
+/* чат */
+#chat .sheet{display:flex;flex-direction:column}
+.ch-list{flex:1;min-height:0;overflow-y:auto;padding:4px 2px 8px !important;display:flex;flex-direction:column;gap:2px}
+.ch-day{align-self:center;margin:10px 0 6px;padding:3px 10px;border-radius:10px;background:var(--s1);color:var(--mut);font-size:12px}
+.ch-m{display:flex;align-items:flex-end;gap:6px;max-width:86%}.ch-m.first{margin-top:6px}.ch-m.me{align-self:flex-end;flex-direction:row-reverse}
+.ch-av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:17px;background:var(--s2)}.ch-m:not(.first) .ch-av{background:transparent}.ch-m:not(.first) .ch-av::before,.ch-m:not(.first) .ch-av::after{display:none}
+.ch-b{position:relative;padding:6px 10px 6px 11px;border-radius:16px;background:var(--s1);min-width:0}.ch-m.me .ch-b{background:var(--ac);color:#fff}
+.ch-b b{display:block;font-size:13px;font-weight:600;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-b b:not(.ncol) span:not(.ncol){color:var(--ac)}
+.ch-b>span{font-size:15px;white-space:pre-wrap;word-break:break-word}
+.ch-b i{font-style:normal;font-size:11px;opacity:.6;margin-left:8px;float:right;margin-top:6px}
+.ch-del{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#ff453a;color:#fff;font-size:11px}
+.ch-form{display:flex;gap:8px;padding:8px 0 4px;align-items:center}
+.ch-form input{flex:1;min-width:0;height:42px;padding:0 16px;border-radius:21px;border:0;outline:0;background:var(--s1);color:var(--tx);font-size:16px}
+.ch-form button{width:42px;height:42px;border-radius:50%;background:var(--ac);display:grid;place-items:center;flex:none}.ch-form svg{width:20px;height:20px;fill:#fff}
+.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) !important}
+#casino .sh-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#casino .st-back{position:static !important;width:100%;text-align:left;margin-bottom:-4px}#casino .st-back[hidden]{display:none}
+.tabbar button span{font-size:10px}
 </style>
 <script>
 window.__errs = [];
@@ -1388,7 +1452,7 @@ const clearFx = () => { $("stage").classList.remove("win", "lose", "bonus"); $("
 const popSlots = () => { for (const id of ["from", "to"]) { const e = $(id); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); } };
 $("inv").addEventListener("click", e => {
   const b = e.target.closest(".it"); if (!b || spinning) return;
-  if (NO_CASINO) { const k = S.inv[+b.dataset.i]; if (k) openGift(k, true); return; }
+  if (NO_CASINO && !document.body.classList.contains("upmode")) { const k = S.inv[+b.dataset.i]; if (k) openGift(k, true); return; }
   const i = +b.dataset.i; sel = sel === i ? -1 : i;
   if (sel >= 0 && !targetFor(mult)) { const m = MULTS.slice().reverse().find(x => targetFor(x)); if (m) mult = m; }
   haptic("tap"); clearFx(); render();
@@ -1915,7 +1979,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1798116805", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
+  const BUILD = "1798376878", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -2004,7 +2068,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         NET.db.ref("luck/" + u.uid).on("value", s => { const v = s.val(); LUCK = typeof v === "number" && isFinite(v) ? v : 1; }, () => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
-          GCFG = c; annShow(); lockCheck();
+          GCFG = c; annShow(); lockCheck(); if (window.__chatUpd) window.__chatUpd();
           { const was = ADM.bonusAll; ADM.bonusAll = c.bonusAll === true && (!c.bonusUntil || Date.now() < c.bonusUntil); $("bzEv").hidden = !ADM.bonusAll; $("stage").classList.toggle("bzall", ADM.bonusAll); if (ADM.bonusAll && !was) toast("💥 Бонус-ивент! Каждый апгрейд попадает в бонус", "w"); }
           const mk = JSON.stringify([c.marks || {}, c.titles || {}]); if (mk !== JSON.stringify([MARKS, TITLES])) { MARKS = c.marks || {}; TITLES = c.titles || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
           if (!spinning) render(); }, () => {});
@@ -2278,30 +2342,176 @@ $("settings").addEventListener("click", e => {
     drawSettings(); haptic("tick"); }
 });
 
+// ================= КАЗИНО (игровые звёзды): Апгрейдер, Шансы, Плинко =================
+let csView = "menu";
+const CS = { bet: 100, ch: 50, hist: [], rolling: false, risk: "med", rows: 12, pbet: 100, balls: 0 };
+const PLINKO = { low: [10, 3, 1.6, 1.4, 1.1, 1, 0.5, 1, 1.1, 1.4, 1.6, 3, 10], med: [33, 11, 4, 2, 1.1, 0.6, 0.3, 0.6, 1.1, 2, 4, 11, 33], high: [170, 24, 8.1, 2, 0.7, 0.2, 0.2, 0.2, 0.7, 2, 8.1, 24, 170] };
+const csBal = () => { const t = "⭐ " + fmt(S.stars || 0); $("csBal").textContent = t; const u = $("upBal"); if (u) u.textContent = t; };
+const betRow = (id, v) => `<div class="cs-bet"><label>Ставка</label><div class="cs-bi"><span>⭐</span><input id="${id}" type="number" inputmode="numeric" min="1" value="${v}"></div>
+  <div class="cs-bq"><button data-bq="half">½</button><button data-bq="dbl">×2</button><button data-bq="min">Мин</button><button data-bq="max">Макс</button></div></div>`;
+function drawCasino() {
+  csBal(); const b = $("csBody"); $("csBack").hidden = csView === "menu"; $("csTitle").textContent = { menu: "Казино", dice: "Шансы", plinko: "Плинко" }[csView];
+  if (csView === "menu") {
+    b.innerHTML = `<p class="cs-note">Игра на игровые звёзды — они не настоящие и не выводятся.</p>
+      <button class="cs-card" data-cs="upgrader" style="--g1:#2ea6ff;--g2:#9a6bd8"><span class="ic">🎡</span><span><b>Апгрейдер</b><small>Поставь подарок и попробуй получить дороже. Золотой бонус внизу умножает приз до ×10</small></span><em>›</em></button>
+      <button class="cs-card" data-cs="dice" style="--g1:#4fb35b;--g2:#30c7d7"><span class="ic">🎯</span><span><b>Шансы</b><small>Выбери шанс от 2% до 95% — чем меньше шанс, тем больше выигрыш</small></span><em>›</em></button>
+      <button class="cs-card" data-cs="plinko" style="--g1:#e0578f;--g2:#f0903c"><span class="ic">🔺</span><span><b>Плинко</b><small>Шарик падает через колышки в лунку с множителем — до ×170</small></span><em>›</em></button>`;
+  } else if (csView === "dice") {
+    const mult = Math.floor(97 / CS.ch * 100) / 100;
+    b.innerHTML = `<div class="dc-res" id="dcRes"><b id="dcNum">${CS.last != null ? CS.last.toFixed(2) : "—"}</b><small id="dcSub">${CS.last != null ? (CS.lastWin ? "Выигрыш!" : "Мимо") : "Выпадет число от 0 до 100"}</small></div>
+      <div class="dc-bar"><div class="dc-win" style="width:${CS.ch}%"></div><i id="dcMark" style="left:${CS.last != null ? CS.last : 50}%;opacity:${CS.last != null ? 1 : 0}"></i></div>
+      <div class="dc-lab"><span>0</span><span>Победа, если меньше ${CS.ch}</span><span>100</span></div>
+      <div class="dc-stats"><div><small>Шанс</small><b>${CS.ch}%</b></div><div><small>Множитель</small><b>×${mult}</b></div><div><small>Выигрыш</small><b>⭐ ${fmt(Math.floor(CS.bet * mult))}</b></div></div>
+      <input type="range" id="dcCh" min="2" max="95" value="${CS.ch}" class="dc-range">
+      <div class="cs-bq dc-pre">${[[10, "10%"], [25, "25%"], [50, "50%"], [75, "75%"], [90, "90%"]].map(([v, l]) => `<button data-ch="${v}" class="${CS.ch === v ? "on" : ""}">${l}</button>`).join("")}</div>
+      ${betRow("dcBet", CS.bet)}
+      <button class="go cs-play" id="dcGo" ${CS.rolling ? "disabled" : ""}>🎯 Играть · ⭐ ${fmt(CS.bet)}</button>
+      <div class="cs-hist">${CS.hist.map(h => `<span class="${h.w ? "w" : "l"}">${h.n.toFixed(1)}</span>`).join("")}</div>`;
+    $("dcCh").addEventListener("input", e => { CS.ch = +e.target.value; drawCasino(); });
+    $("dcBet").addEventListener("change", e => { CS.bet = Math.max(1, Math.floor(+e.target.value || 1)); drawCasino(); });
+  } else if (csView === "plinko") {
+    const M = PLINKO[CS.risk];
+    b.innerHTML = `<div class="pl-wrap"><canvas id="plC" width="720" height="600"></canvas>
+      <div class="pl-slots">${M.map(m => `<span style="--h:${m >= 10 ? 0 : m >= 2 ? 30 : m >= 1 ? 55 : 200}">${m}×</span>`).join("")}</div></div>
+      <div class="cs-bq pl-risk">${[["low", "Низкий риск"], ["med", "Средний"], ["high", "Высокий"]].map(([k, l]) => `<button data-risk="${k}" class="${CS.risk === k ? "on" : ""}" ${CS.balls ? "disabled" : ""}>${l}</button>`).join("")}</div>
+      ${betRow("plBet", CS.pbet)}
+      <button class="go cs-play" id="plGo">🔺 Бросить шарик · ⭐ ${fmt(CS.pbet)}</button>
+      <div class="cs-hist" id="plHist">${(CS.phist || []).map(h => `<span class="${h >= 1 ? "w" : "l"}">${h}×</span>`).join("")}</div>`;
+    $("plBet").addEventListener("change", e => { CS.pbet = Math.max(1, Math.floor(+e.target.value || 1)); drawCasino(); });
+    plDraw();
+  }
+}
+// ----- Шансы -----
+async function diceRoll() {
+  if (CS.rolling) return; const bet = Math.floor(CS.bet); if (!(bet >= 1)) return;
+  if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; }
+  CS.rolling = true; S.stars -= bet; save(); render(); csBal(); $("dcGo").disabled = true;
+  const n = Math.random() * 100, win = n < CS.ch, mult = Math.floor(97 / CS.ch * 100) / 100, t0 = Date.now(), dur = FAST ? 250 : 650;
+  await new Promise(done => { const iv = setInterval(() => { const el = $("dcNum"); if (el) el.textContent = (Math.random() * 100).toFixed(2); haptic("tick"); if (Date.now() - t0 > dur) { clearInterval(iv); done(); } }, 40); });
+  CS.last = n; CS.lastWin = win; CS.hist = [{ n, w: win }].concat(CS.hist).slice(0, 12);
+  if (win) { const p = Math.floor(bet * mult); S.stars += p; toast("🎯 " + n.toFixed(2) + " — выигрыш ⭐ " + fmt(p), "w"); haptic("success"); burst("#4fb35b"); } else { haptic("error"); }
+  save(); render(); CS.rolling = false; drawCasino(); const r = $("dcRes"); if (r) r.classList.add(win ? "win" : "lose");
+}
+// ----- Плинко -----
+const PL = { balls: [], raf: 0 };
+function plGeom() { const c = $("plC"); if (!c) return null; const W = c.width, H = c.height, rows = CS.rows, top = 40, gap = (H - top - 30) / rows, sx = W / (rows + 3); return { c, W, H, rows, top, gap, sx }; }
+function plDraw() {
+  const g = plGeom(); if (!g) return; const x = g.c.getContext("2d"); x.clearRect(0, 0, g.W, g.H);
+  const css = getComputedStyle(document.documentElement), peg = document.documentElement.classList.contains("light") ? "#8a8a8e" : "#d0d0d8";
+  for (let r = 0; r < g.rows; r++) for (let i = 0; i <= r + 2; i++) { const px = g.W / 2 + (i - (r + 2) / 2) * g.sx, py = g.top + r * g.gap; x.beginPath(); x.arc(px, py, 6, 0, Math.PI * 2); x.fillStyle = peg; x.fill(); }
+  for (const b of PL.balls) { x.beginPath(); x.arc(b.x, b.y, 11, 0, Math.PI * 2); const gr = x.createRadialGradient(b.x - 3, b.y - 3, 2, b.x, b.y, 11); gr.addColorStop(0, "#fff3a0"); gr.addColorStop(1, "#ff9f1a"); x.fillStyle = gr; x.fill(); }
+}
+function plDrop() {
+  const bet = Math.floor(CS.pbet); if (!(bet >= 1)) return;
+  if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; }
+  if (PL.balls.length >= 10) { toast("Подожди, шариков много"); return; }
+  S.stars -= bet; save(); render(); csBal();
+  const path = Array.from({ length: CS.rows }, () => Math.random() < .5 ? 0 : 1), slot = path.reduce((a, v) => a + v, 0), risk = CS.risk;
+  PL.balls.push({ path, slot, bet, risk, step: 0, t: 0, x: 0, y: 0, k: 0 }); CS.balls = PL.balls.length;
+  haptic("tap"); if (!PL.raf) PL.raf = requestAnimationFrame(plTick);
+  if (CS.balls === 1) document.querySelectorAll("[data-risk]").forEach(b => b.disabled = true);
+}
+function plTick() {
+  const g = plGeom(), spd = FAST ? 0.2 : 0.1;
+  const pos = (bl, st) => { if (!g) return [0, 0]; if (st <= 0) return [g.W / 2, 6]; const k = bl.path.slice(0, st).reduce((a, v) => a + v, 0);
+    return [g.W / 2 + (k - st / 2) * g.sx, st >= CS.rows ? g.H - 14 : g.top + (st - 1) * g.gap + g.gap * 0.55]; };
+  for (const bl of PL.balls) {
+    bl.t += spd; if (bl.t >= 1) { bl.t = 0; bl.step++; if (bl.step < CS.rows) haptic("tick"); }
+    if (bl.step >= CS.rows) { if (!bl.done) { bl.done = true; const m = PLINKO[bl.risk][bl.slot], p = Math.floor(bl.bet * m); S.stars += p; save(); render(); csBal();
+        CS.phist = [m].concat(CS.phist || []).slice(0, 14); const sl = document.querySelectorAll(".pl-slots span")[bl.slot]; if (sl) { sl.classList.remove("hit"); void sl.offsetWidth; sl.classList.add("hit"); }
+        const h = $("plHist"); if (h) h.innerHTML = CS.phist.map(v => `<span class="${v >= 1 ? "w" : "l"}">${v}×</span>`).join("");
+        if (m >= 2) { haptic("success"); if (m >= 10) burst("#ffd84a"); toast("🔺 ×" + m + " — ⭐ " + fmt(p), "w"); } } continue; }
+    const [x0, y0] = pos(bl, bl.step), [x1, y1] = pos(bl, bl.step + 1);
+    bl.x = x0 + (x1 - x0) * bl.t; bl.y = y0 + (y1 - y0) * bl.t - Math.sin(bl.t * Math.PI) * 9;
+  }
+  PL.balls = PL.balls.filter(bl => !bl.done); CS.balls = PL.balls.length; plDraw();
+  if (PL.balls.length) PL.raf = requestAnimationFrame(plTick); else { PL.raf = 0; document.querySelectorAll("[data-risk]").forEach(x => x.disabled = false); }
+}
+$("csBack").addEventListener("click", () => { csView = "menu"; drawCasino(); haptic("tick"); });
+$("casino").addEventListener("click", e => {
+  const t = e.target.closest("[data-cs],[data-ch],[data-bq],[data-risk],#dcGo,#plGo"); if (!t) return; const d = t.dataset;
+  if (d.cs) { if (d.cs === "upgrader") { window.__tabGo && window.__tabGo("upgrader"); return; } csView = d.cs; drawCasino(); haptic("tap"); return; }
+  if (d.ch) { CS.ch = +d.ch; drawCasino(); return; }
+  if (d.risk) { if (!CS.balls) { CS.risk = d.risk; drawCasino(); } return; }
+  if (d.bq) { const key = csView === "plinko" ? "pbet" : "bet", v = CS[key], st = Math.floor(+S.stars || 0);
+    CS[key] = Math.max(1, d.bq === "half" ? Math.floor(v / 2) : d.bq === "dbl" ? v * 2 : d.bq === "min" ? 1 : st); if (d.bq !== "max") CS[key] = Math.min(CS[key], Math.max(1, st)); drawCasino(); return; }
+  if (t.id === "dcGo") return diceRoll();
+  if (t.id === "plGo") return plDrop();
+});
+
+// ================= ГЛОБАЛЬНЫЙ ЧАТ =================
+// Сообщения хранятся в публичной карточке игрока (pub/{uid}/m) — последние 15 у каждого; чат собирает всех и сортирует по времени.
+const CH = { last: 0, seen: 0 };
+try { CH.seen = +localStorage.getItem("upg_ch_seen") || 0; } catch (e) {}
+function chatMsgs() {
+  const P = window.__pub || {}, hide = (GCFG && GCFG.chatHide) || {}, out = [];
+  for (const [u, p] of Object.entries(P)) { if (!p || !p.m || typeof p.m !== "object") continue;
+    for (const [id, m] of Object.entries(p.m)) if (m && typeof m.t === "string" && m.t.trim() && !hide[u + "_" + id]) out.push({ id, u, t: m.t.slice(0, 200), at: +m.at || 0, p }); }
+  return out.sort((a, b) => a.at - b.at).slice(-150);
+}
+const hhmm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+function drawChat(scroll) {
+  const L = chatMsgs(), el = $("chList"), atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 80, me = NET.uid;
+  const onl = Object.keys((window.__mk || {}).onl || {}).length; $("chOn").textContent = "";
+  if (!NET.ready) { el.innerHTML = '<div class="gempty"><span class="ic">💬</span><b>Подключение…</b><p>Чат работает онлайн</p></div>'; return; }
+  let prevU = "", prevDay = "";
+  el.innerHTML = L.length ? L.map(m => { const mine = m.u === me, p = m.p, day = new Date(m.at).toDateString(), first = m.u !== prevU || day !== prevDay;
+    const sep = day !== prevDay ? `<div class="ch-day">${new Date(m.at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</div>` : ""; prevU = m.u; prevDay = day;
+    const nm = nameHtml({ font: p.ft, ncol: p.nc }, esc(p.n || p.u || "игрок")) + markHtml(MARKS[m.u]);
+    return sep + `<div class="ch-m${mine ? " me" : ""}${first ? " first" : ""}">${mine ? "" : `<span class="ch-av fav fr-${esc(p.f || "none")}">${first ? esc(p.av || "🙂") : ""}</span>`}<div class="ch-b">${first && !mine ? `<b>${nm}</b>` : ""}<span>${esc(m.t)}</span><i>${hhmm(m.at)}</i>${IS_ADM && !mine ? `<button class="ch-del" data-del="${esc(m.u + "_" + m.id)}">✕</button>` : ""}</div></div>`; }).join("")
+    : '<div class="gempty"><span class="ic">💬</span><b>Пока тихо</b><p>Напиши первое сообщение — его увидят все игроки</p></div>';
+  if (scroll || atBottom) el.scrollTop = el.scrollHeight;
+  const newest = L.length ? L[L.length - 1].at : 0;
+  if ($("chat").classList.contains("show")) { CH.seen = Math.max(CH.seen, newest); try { localStorage.setItem("upg_ch_seen", CH.seen); } catch (e) {} }
+  const unread = L.filter(m => m.at > CH.seen && m.u !== me).length, bd = $("chBadge"); bd.hidden = !unread; bd.textContent = unread > 99 ? "99+" : unread;
+}
+window.__chatUpd = () => drawChat(false);
+$("chForm").addEventListener("submit", async e => {
+  e.preventDefault(); const inp = $("chIn"), t = inp.value.trim().slice(0, 200); if (!t) return;
+  if (!NET.ready) { toast("Нет связи", "l"); return; }
+  if (MYBLOCK && (!MYBLOCK.until || MYBLOCK.until > Date.now())) { toast("Ты заблокирован", "l"); return; }
+  if (Date.now() - CH.last < 2500) { toast("Не так быстро 🙂"); return; }
+  CH.last = Date.now(); inp.value = "";
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mine = ((window.__pub || {})[NET.uid] || {}).m || {}, upd = { ["m/" + id]: { t, at: Date.now() } };
+  const old = Object.entries(mine).sort((a, b) => (+a[1].at || 0) - (+b[1].at || 0)); for (const [k] of old.slice(0, Math.max(0, old.length - 14))) upd["m/" + k] = null;
+  if (!(window.__pub || {})[NET.uid]) Object.assign(upd, { n: String(S.dname || S.agram || NET.acc || "игрок").slice(0, 40), u: String(NET.acc || "").slice(0, 40), av: String(S.av || "🙂").slice(0, 8), at: Date.now() });
+  try { await NET.db.ref("pub/" + NET.uid).update(upd); haptic("tap"); } catch (er) { toast("Не отправилось: " + (er.message || er), "l"); inp.value = t; }
+});
+$("chList").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b || !IS_ADM) return;
+  NET.db.ref("config/chatHide/" + b.dataset.del).set(true).then(() => toast("Сообщение скрыто")).catch(er => toast("Ошибка: " + er.message, "l")); });
+
 // ================= ВКЛАДКИ (как в Telegram) =================
 {
-  const PAGES = { shop: "shop", mkt: "mkt", trd: "trd", profile: "profile" };
+  const PAGES = { shop: "shop", casino: "casino", mkt: "mkt", trd: "trd", chat: "chat", profile: "profile" };
+  const TABOF = k => k === "trd" ? "mkt" : k;
   let cur = "gifts", lock = false;
-  const setOn = t => { cur = t; document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); };
+  const setOn = t => { cur = t; document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === TABOF(t))); };
   function go(t) {
     if (lock) return; lock = true;
     try {
+      if (document.body.classList.contains("upmode") && t !== "upgrader") { document.body.classList.remove("upmode"); if (!spinning) { sel = -1; render(); } }
+      if (t === "upgrader") { for (const [, id] of Object.entries(PAGES)) if ($(id).classList.contains("show") || $(id).classList.contains("page")) $(id).classList.remove("show", "page");
+        document.body.classList.add("upmode"); sel = -1; render(); setOn("casino"); window.scrollTo(0, 0); haptic("tap"); return; }
       for (const [k, id] of Object.entries(PAGES)) if (k !== t && ($(id).classList.contains("show") || $(id).classList.contains("page"))) $(id).classList.remove("show", "page");
       if (t === "shop") { shopQ = ""; $("shopQ").value = ""; drawShop(); $("shop").classList.add("show"); }
       else if (t === "mkt") $("mktBtn").click();
       else if (t === "trd") $("trdBtn").click();
       else if (t === "profile") openProfile();
+      else if (t === "casino") { $("casino").classList.add("show"); csView = "menu"; drawCasino(); }
+      else if (t === "chat") { $("chat").classList.add("show"); drawChat(true); }
       if (PAGES[t] && !$(PAGES[t]).classList.contains("page")) $(PAGES[t]).classList.add("page");
       setOn(t); window.scrollTo(0, 0); haptic("tick");
     } finally { lock = false; }
   }
-  $("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+  $("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; if (spinning) { toast("Дождись конца спина"); return; } go(b.dataset.tab); });
+  document.querySelectorAll(".mt-sw").forEach(sw => sw.addEventListener("click", e => { const b = e.target.closest("[data-sw]"); if (b) go(b.dataset.sw); }));
+  $("upBack").addEventListener("click", () => { if (!spinning) go("casino"); });
   $("tgMe").addEventListener("click", () => go("profile"));
   // если какой-то экран открылся/закрылся сам (например «Обмен» из маркета) — подстроить вкладки
   const mo = new MutationObserver(() => { if (lock) return;
     const open = Object.entries(PAGES).filter(([, id]) => $(id).classList.contains("show"));
     open.forEach(([, id]) => { if (!$(id).classList.contains("page")) $(id).classList.add("page"); });
-    if (!open.length) { if (cur !== "gifts") setOn("gifts"); return; }
+    if (!open.length) { if (cur !== "gifts" && !document.body.classList.contains("upmode")) setOn("gifts"); return; }
     const nw = open.find(([k]) => k !== cur); if (nw) { open.forEach(([k, id]) => { if (k !== nw[0] && ($(id).classList.contains("show") || $(id).classList.contains("page"))) $(id).classList.remove("show", "page"); }); setOn(nw[0]); } });
   Object.values(PAGES).forEach(id => mo.observe($(id), { attributes: true, attributeFilter: ["class"] }));
   window.__tabGo = go;
@@ -2678,7 +2888,7 @@ $("nums").addEventListener("click", e => {
   const inT = () => Object.entries(MK.tr).filter(([, t]) => t && t.a && t.b && t.b.uid === NET.uid && !t.acc && !t.dec);
   const outT = () => Object.entries(MK.tr).filter(([, t]) => t && t.a && t.b && t.a.uid === NET.uid && !t.done);
   const sideHtml = ks => ks.length ? `<div class="tr-side">${ks.map(k => th(gv(k))).join("")}<small class="tgmut" style="margin-left:4px">⭐ ${fmt(sumV(ks))}</small></div>` : '<div class="tr-side"><small class="tgmut">ничего</small></div>';
-  function badge() { const n = inT().length, el = $("trdBadge"); el.hidden = !n; el.textContent = n; const tb = $("tbBadge"); if (tb) { tb.hidden = !n; tb.textContent = n; } }
+  function badge() { const n = inT().length, el = $("trdBadge"); el.hidden = !n; el.textContent = n; const tb = $("tbBadge"); if (tb) { tb.hidden = !n; tb.textContent = n; } const sb = $("swBadge"); if (sb) { sb.hidden = !n; sb.textContent = n; } }
   function drawTrd() {
     badge();
     if (!$("trd").classList.contains("show")) return;
@@ -2809,7 +3019,7 @@ $("nums").addEventListener("click", e => {
   let pubLast = "";
   const pushPub = () => { if (!NET.ready || !NET.uid || ACC.switching) return;
     const priv = S.pv || {}, o = { n: String(S.dname || S.agram || NET.acc || "").slice(0, 40), u: String(NET.acc || "").slice(0, 40), av: String(S.av || "🙂").slice(0, 8), inv: priv.gifts === 0 ? [] : S.inv.slice(0, 300), tr: priv.trade === 0 ? 0 : 1 }, j = JSON.stringify(o);
-    if (j === pubLast || !(o.n || o.u)) return; pubLast = j; NET.db.ref("pub/" + NET.uid).set({ ...o, at: TS() }).catch(() => { pubLast = ""; }); };
+    if (j === pubLast || !(o.n || o.u)) return; pubLast = j; NET.db.ref("pub/" + NET.uid).update({ ...o, f: String(S.frame || "none").slice(0, 12), nc: String(S.ncol || "none").slice(0, 12), ft: String(S.font || "inter").slice(0, 12), at: TS() }).catch(() => { pubLast = ""; }); };
   setInterval(pushPub, 4000);
 
   // ---------- Кнопки ----------
@@ -2850,7 +3060,7 @@ $("nums").addEventListener("click", e => {
   const startMk = () => { if (!NET.ready || MK.started) return; MK.started = 1;
     NET.db.ref("market").on("value", s => { MK.all = s.val() || {}; MK.ready = true; if ($("mkt").classList.contains("show")) { if (MK.tab === "buy") drawBuyList(); else { const mk = live().filter(([, x]) => x.uid === NET.uid).map(x => x[0]).join(); if (mk !== MK.myKey) { MK.myKey = mk; drawMkt(); } } } settle(); }, () => {});
     NET.db.ref("trades").on("value", s => { MK.tr = s.val() || {}; MK.trReady = true; if (MK.tv === "list") drawTrd(); else badge(); settle(); }, () => {});
-    NET.db.ref("pub").on("value", s => { MK.pub = s.val() || {}; if (MK.tv === "who") drawPl(); }, () => {});
+    NET.db.ref("pub").on("value", s => { MK.pub = s.val() || {}; window.__pub = MK.pub; if (MK.tv === "who") drawPl(); if (window.__chatUpd) window.__chatUpd(); }, () => {});
     pushPub(); setInterval(settle, 5000); };
   window.addEventListener("netready", startMk); setTimeout(startMk, 1500); setInterval(startMk, 3000);
   window.__mk = MK;
