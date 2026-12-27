@@ -920,7 +920,7 @@ html{-webkit-text-size-adjust:100%}
     <div class="err" id="pinErr"></div>
   </div>
   <div id="admMain" hidden>
-    <div class="atabs" id="atabs"><button data-t="dash" class="on">📊 Обзор</button><button data-t="players">👥 Игроки</button><button data-t="mkt">🏪 Маркет</button><button data-t="give">🎁 Себе</button><button data-t="inv">🎒 Мой инв.</button><button data-t="titles">🏷 Титулы</button><button data-t="promo">🎟 Промо</button><button data-t="set">⚙️ Настройки</button></div>
+    <div class="atabs" id="atabs"><button data-t="dash" class="on">📊 Обзор</button><button data-t="players">👥 Игроки</button><button data-t="mkt">🏪 Маркет</button><button data-t="cas">🎰 Казино</button><button data-t="give">🎁 Себе</button><button data-t="inv">🎒 Мой инв.</button><button data-t="titles">🏷 Титулы</button><button data-t="promo">🎟 Промо</button><button data-t="set">⚙️ Настройки</button></div>
   </div>
   <div class="abody" id="abody" hidden></div>
 </div></div>
@@ -1143,6 +1143,18 @@ body.upmode .ih h2{font-size:0 !important}body.upmode .ih h2::before{content:"В
 #casino .sh-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#casino .st-back{position:static !important;width:100%;text-align:left;margin-bottom:-4px}#casino .st-back[hidden]{display:none}
 .tabbar button span{font-size:10px}
 </style>
+<style>
+.pnav{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 12px;padding-bottom:2px;scrollbar-width:none;position:sticky;top:-14px;z-index:3;background:var(--bg);padding-top:6px}.pnav::-webkit-scrollbar{display:none}
+.pnav button{flex:none;padding:7px 12px;border-radius:16px;background:var(--s1);color:var(--tx);font-size:13px;font-weight:500}
+.janc{display:block;position:relative;top:-50px;visibility:hidden}
+.asec{margin:18px 2px 8px;color:var(--mut);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.pstyle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.pstyle label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:12px}
+.pstyle select,.asel{height:40px;border-radius:10px;border:0;background:var(--s1);color:var(--tx);padding:0 10px;font-size:14px}
+.pstyle .abtn{grid-column:1/-1;height:42px}
+.pexcl{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}.pexcl button{padding:7px 11px;border-radius:12px;background:var(--s1);color:var(--tx);font-size:13px}.pexcl button.on{background:color-mix(in srgb,#d4a72c 30%,var(--s1));outline:1.5px solid #d4a72c}
+.st-frs button.lock,.st-fts button.lock{opacity:.45;position:relative}.st-frs button.lock::after,.st-fts button.lock::after{content:"🔒";position:absolute;top:4px;right:6px;font-size:12px}
+.cs-card.off{filter:grayscale(1);opacity:.5}
+</style>
 <script>
 window.__errs = [];
 window.addEventListener("error", function (e) { try { var m = (e.message || "Ошибка") + (e.lineno ? " (" + e.lineno + ")" : ""); window.__errs.push(m); var b = document.getElementById("errbar"); if (!b) { b = document.createElement("div"); b.id = "errbar"; b.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#ff4d6a;color:#fff;font:600 13px system-ui;padding:10px 12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5)"; b.onclick = function () { b.remove(); }; document.body.appendChild(b); } b.textContent = "Ошибка в игре: " + m + " — сделай скриншот и отправь Claude"; } catch (x) {} });
@@ -1291,7 +1303,7 @@ const START_GIFT = "5170233102089322756";   // стартовый подарок
 const okAvImg = u => typeof u === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(u) && u.length < 40000;
 const okNum = n => typeof n === "string" && /^\+\d[\d ()\-]{6,22}$/.test(n);
 const avHtml = (img, av) => okAvImg(img) ? `<img class="avimg" src="${img}" alt="">` : esc(av || "🙂");
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "", dname: "", bio: "", bday: "", pcolor: -1, pemoji: "", estatus: "", wear: "", ncol: "none", pv: { num: 1, gifts: 1, trade: 1 } });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "", dname: "", bio: "", bday: "", pcolor: -1, pemoji: "", estatus: "", wear: "", ncol: "none", unl: [], pv: { num: 1, gifts: 1, trade: 1 } });
 let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
@@ -1614,6 +1626,7 @@ const pickAcc = d => { const o = {};
   if (Array.isArray(d.pins)) o.pins = d.pins.slice(0, 3);
   if (Array.isArray(d.nums)) o.nums = d.nums.filter(okNum).slice(0, 50); if (okNum(d.num)) o.num = d.num;
   for (const k of ["dname", "bio", "bday", "pemoji", "estatus", "wear", "ncol"]) if (typeof d[k] === "string") o[k] = d[k];
+  if (Array.isArray(d.unl)) o.unl = d.unl.filter(x => typeof x === "string").slice(0, 60);
   if (isFinite(+d.pcolor)) o.pcolor = +d.pcolor; if (d.pv && typeof d.pv === "object") o.pv = { num: d.pv.num ? 1 : 0, gifts: d.pv.gifts ? 1 : 0, trade: d.pv.trade ? 1 : 0 };
   if (Array.isArray(d.hist)) o.hist = d.hist; if (Array.isArray(d.stk)) o.stk = d.stk; return o; };
 async function accSubmit() {
@@ -1783,6 +1796,10 @@ const NCOLORS = [["none", "Обычный", ""], ["gold", "Золото", "linea
   ["neon", "Неон", "linear-gradient(90deg,#3cff9e,#20e3ff)"], ["pink", "Розовый", "linear-gradient(90deg,#ffb3d9,#ff4dd8)"], ["purple", "Фиолет", "linear-gradient(90deg,#d6c6ff,#9b6bff,#6a3fb0)"],
   ["ocean", "Океан", "linear-gradient(90deg,#36d1dc,#5b86e5)"], ["sunset", "Закат", "linear-gradient(90deg,#ffcc4d,#f0763d,#e0578f)"], ["silver", "Серебро", "linear-gradient(90deg,#ffffff,#b8c0cc,#ffffff)"],
   ["toxic", "Токсик", "linear-gradient(90deg,#d4ff3c,#3cff6a)"], ["blood", "Кровь", "linear-gradient(90deg,#ff8a8a,#d10000)"], ["holo", "Голограмма ✨", "linear-gradient(90deg,#a8edea,#fed6e3,#d6c6ff,#a8edea)"]];
+// эксклюзивное оформление — выдаёт только админ
+const EXCL = { frame: ["diamond", "plasma", "glitch", "royal", "galaxy", "aurora"], font: ["pixel", "ruslan", "rubik"], ncol: ["rainbow", "holo", "gold"] };
+const isExcl = (kind, id) => (EXCL[kind] || []).includes(id);
+const hasUnl = (kind, id) => !isExcl(kind, id) || (Array.isArray(S.unl) && S.unl.includes(kind + ":" + id));
 const ncolCls = id => { const c = NCOLORS.find(x => x[0] === id); return c && c[2] ? ` ncol" style="--ng:${c[2]}` : ""; };
 const nameHtml = (p, txt) => `<span class="ufont${p.ncol && p.ncol !== "none" ? " ncol nc-" + esc(p.ncol) : ""}" style="--uf:${fontCss(p.font)};${(NCOLORS.find(x => x[0] === p.ncol) || [])[2] ? "--ng:" + NCOLORS.find(x => x[0] === p.ncol)[2] : ""}">${txt}</span>`;
 const fontCss = id => (FONTS.find(f => f[0] === id) || FONTS[0])[2];
@@ -1979,7 +1996,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1798376878", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
+  const BUILD = "1798390080", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -2017,7 +2034,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
     inv: S.inv.slice(0, 500), stk: cleanStk(S.stk), g500: S.g500 ? 1 : 0, ban: String(S.ban || "def").slice(0, 20), avImg: okAvImg(S.avImg) ? S.avImg : "", frame: String(S.frame || "none").slice(0, 20), font: String(S.font || "inter").slice(0, 20), pins: (Array.isArray(S.pins) ? S.pins : []).slice(0, 3), nums: (Array.isArray(S.nums) ? S.nums : []).filter(okNum).slice(0, 50), num: okNum(S.num) ? S.num : "",
-    dname: String(S.dname || "").slice(0, 32), bio: String(S.bio || "").slice(0, 120), bday: String(S.bday || "").slice(0, 10), pcolor: isFinite(+S.pcolor) ? +S.pcolor : -1, pemoji: String(S.pemoji || "").slice(0, 8), estatus: String(S.estatus || "").slice(0, 8), ncol: String(S.ncol || "none").slice(0, 12), wear: S.wear && S.inv.includes(S.wear) ? S.wear : "", pv: { num: S.pv && S.pv.num === 0 ? 0 : 1, gifts: S.pv && S.pv.gifts === 0 ? 0 : 1, trade: S.pv && S.pv.trade === 0 ? 0 : 1 },
+    dname: String(S.dname || "").slice(0, 32), bio: String(S.bio || "").slice(0, 120), bday: String(S.bday || "").slice(0, 10), pcolor: isFinite(+S.pcolor) ? +S.pcolor : -1, pemoji: String(S.pemoji || "").slice(0, 8), estatus: String(S.estatus || "").slice(0, 8), ncol: String(S.ncol || "none").slice(0, 12), unl: (Array.isArray(S.unl) ? S.unl : []).slice(0, 60), wear: S.wear && S.inv.includes(S.wear) ? S.wear : "", pv: { num: S.pv && S.pv.num === 0 ? 0 : 1, gifts: S.pv && S.pv.gifts === 0 ? 0 : 1, trade: S.pv && S.pv.trade === 0 ? 0 : 1 },
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
@@ -2030,6 +2047,13 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     else if (g.t === "num" && okNum(g.n)) { S.nums = Array.isArray(S.nums) ? S.nums : []; if (!S.nums.includes(g.n)) S.nums.push(g.n); if (!okNum(S.num) || numValue(g.n) >= numValue(S.num)) S.num = g.n;
       toast("📞 Админ выдал тебе номер " + g.n, "w"); haptic("success"); if ($("profile").classList.contains("show") && !nmRolling) openProfile(); if (typeof drawNums === "function") drawNums(); }
     else if (g.t === "numrm" && typeof g.n === "string") { S.nums = (S.nums || []).filter(x => x !== g.n); if (S.num === g.n) S.num = ""; toast("📞 Номер " + g.n + " забрал админ"); if (typeof drawNums === "function") drawNums(); }
+    else if (g.t === "unl" && /^(frame|font|ncol)$/.test(g.kind) && typeof g.id === "string") { S.unl = Array.isArray(S.unl) ? S.unl : []; const key = g.kind + ":" + g.id;
+      if (g.off) S.unl = S.unl.filter(x => x !== key); else if (!S.unl.includes(key)) { S.unl.push(key); toast("🎁 Админ открыл тебе эксклюзив: " + ({ frame: "рамка", font: "шрифт", ncol: "цвет имени" })[g.kind] + " «" + (((g.kind === "frame" ? FRAMES : g.kind === "font" ? FONTS : NCOLORS).find(x => x[0] === g.id) || [0, g.id])[1]) + "»", "w"); } }
+    else if (g.t === "setstyle") { const ok = (L, v) => L.some(x => x[0] === v);
+      if (ok(FRAMES, g.frame)) S.frame = g.frame; if (ok(FONTS, g.font)) S.font = g.font; if (ok(NCOLORS, g.ncol)) S.ncol = g.ncol;
+      if (typeof g.estatus === "string") S.estatus = g.estatus.slice(0, 8); if (isFinite(+g.pcolor)) S.pcolor = +g.pcolor;
+      S.unl = Array.isArray(S.unl) ? S.unl : []; for (const [k, v] of [["frame", g.frame], ["font", g.font], ["ncol", g.ncol]]) if (v && isExcl(k, v) && !S.unl.includes(k + ":" + v)) S.unl.push(k + ":" + v);
+      toast("✨ Админ обновил твоё оформление", "w"); }
     else if (g.t === "setstars" && isFinite(+g.n)) { S.stars = Math.max(0, Math.trunc(+g.n)); toast("⭐ Админ установил баланс: " + fmt(S.stars), "w"); }
     else if (g.t === "resetav") { S.avImg = ""; toast("Админ убрал твоё фото профиля"); }
     else if (g.t === "remove" && typeof g.k === "string") { const i = S.inv.indexOf(g.k); if (i >= 0) { S.inv.splice(i, 1); if (sel === i) sel = -1; else if (sel > i) sel--; } }
@@ -2278,9 +2302,9 @@ function drawSettings() {
   } else if (stPage === "frame" || stPage === "font" || stPage === "ncol") {
     const me = { font: S.font, ncol: S.ncol }, nm = esc(S.dname || S.agram || "Твоё имя");
     const pv = `<div class="st-pv"><span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><b>${nameHtml(me, nm)}</b></div>`;
-    if (stPage === "frame") b.innerHTML = pv + `<div class="st-frs">${FRAMES.map(([id, n]) => `<button data-sfr="${id}" class="${(S.frame || "none") === id ? "on" : ""}"><span class="av fav fr-${id}">${avHtml(S.avImg, S.av)}</span><small>${n}</small></button>`).join("")}</div>`;
-    else if (stPage === "font") b.innerHTML = pv + `<div class="st-fts">${FONTS.map(([id, n]) => `<button data-sft="${id}" class="${(S.font || "inter") === id ? "on" : ""}"><b>${nameHtml({ font: id, ncol: S.ncol }, nm)}</b><small>${n}</small></button>`).join("")}</div>`;
-    else b.innerHTML = pv + `<div class="st-fts">${NCOLORS.map(([id, n]) => `<button data-snc="${id}" class="${(S.ncol || "none") === id ? "on" : ""}"><b>${nameHtml({ font: S.font, ncol: id }, nm)}</b><small>${n}</small></button>`).join("")}</div>`;
+    if (stPage === "frame") b.innerHTML = pv + `<div class="st-frs">${FRAMES.map(([id, n]) => `<button data-sfr="${id}" class="${(S.frame || "none") === id ? "on" : ""}${hasUnl("frame", id) ? "" : " lock"}"><span class="av fav fr-${id}">${avHtml(S.avImg, S.av)}</span><small>${n}</small></button>`).join("")}</div>`;
+    else if (stPage === "font") b.innerHTML = pv + `<div class="st-fts">${FONTS.map(([id, n]) => `<button data-sft="${id}" class="${(S.font || "inter") === id ? "on" : ""}${hasUnl("font", id) ? "" : " lock"}"><b>${nameHtml({ font: id, ncol: S.ncol }, nm)}</b><small>${n}</small></button>`).join("")}</div>`;
+    else b.innerHTML = pv + `<div class="st-fts">${NCOLORS.map(([id, n]) => `<button data-snc="${id}" class="${(S.ncol || "none") === id ? "on" : ""}${hasUnl("ncol", id) ? "" : " lock"}"><b>${nameHtml({ font: S.font, ncol: id }, nm)}</b><small>${n}</small></button>`).join("")}</div>`;
   } else if (stPage === "status") {
     b.innerHTML = `<p class="st-note">Эмодзи рядом с твоим именем — как статус в Telegram.${wearG ? " Сейчас вместо него показывается надетый подарок." : ""}</p>
       <div class="st-emo big"><button data-es="" class="${S.estatus ? "" : "on"}">✕</button>${ESTATUS.map(e => `<button data-es="${e}" class="${S.estatus === e ? "on" : ""}">${e}</button>`).join("")}</div>`;
@@ -2327,9 +2351,10 @@ $("settings").addEventListener("click", e => {
     if (g === "cache") { try { if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); } catch (x) {} location.replace(location.pathname + "?v=" + Date.now()); return; }
     if (g === "resetapp") { APP = { theme: "dark", accent: "#2ea6ff", fs: 100, anim: 1, hap: 1, nTr: 1, nSale: 1 }; saveApp(); drawSettings(); toast("Оформление сброшено"); return; }
     stPage = g; drawSettings(); haptic("tick"); $("stBody").scrollTop = 0; return; }
-  if (d.sfr) { S.frame = d.sfr; return done(); }
-  if (d.sft) { S.font = d.sft; return done(); }
-  if (d.snc) { S.ncol = d.snc; return done(); }
+  const locked = (k, id) => { if (hasUnl(k, id)) return false; toast("🔒 Эксклюзив — его выдаёт только админ", "l"); haptic("error"); return true; };
+  if (d.sfr) { if (locked("frame", d.sfr)) return; S.frame = d.sfr; return done(); }
+  if (d.sft) { if (locked("font", d.sft)) return; S.font = d.sft; return done(); }
+  if (d.snc) { if (locked("ncol", d.snc)) return; S.ncol = d.snc; return done(); }
   if (d.pc !== undefined) { S.pcolor = +d.pc; return done(); }
   if (d.pe !== undefined) { S.pemoji = d.pe; return done(); }
   if (d.es !== undefined) { S.estatus = d.es; return done(d.es ? "Статус: " + d.es : "Статус убран"); }
@@ -2346,6 +2371,19 @@ $("settings").addEventListener("click", e => {
 let csView = "menu";
 const CS = { bet: 100, ch: 50, hist: [], rolling: false, risk: "med", rows: 12, pbet: 100, balls: 0 };
 const PLINKO = { low: [10, 3, 1.6, 1.4, 1.1, 1, 0.5, 1, 1.1, 1.4, 1.6, 3, 10], med: [33, 11, 4, 2, 1.1, 0.6, 0.3, 0.6, 1.1, 2, 4, 11, 33], high: [170, 24, 8.1, 2, 0.7, 0.2, 0.2, 0.2, 0.7, 2, 8.1, 24, 170] };
+const CASCFG = () => Object.assign({ up: true, dice: true, plinko: true, rtp: 97, maxBet: 0 }, (GCFG && GCFG.casino) || {});
+const betOk = b => { const m = +CASCFG().maxBet || 0; if (m > 0 && b > m) { toast("Максимальная ставка ⭐ " + fmt(m), "l"); return false; } return true; };
+// выбор лунки Плинко с учётом удачи игрока
+function plSlotPath(risk) {
+  const M = PLINKO[risk], n = CS.rows, natural = () => Array.from({ length: n }, () => Math.random() < .5 ? 0 : 1), sum = p => p.reduce((a, v) => a + v, 0);
+  let path = natural(); const L = +LUCK;
+  if (L <= 0) { const lo = M.indexOf(Math.min(...M)); path = Array.from({ length: n }, (_, i) => i < lo ? 1 : 0); }
+  else if (L >= 100) { path = Array.from({ length: n }, () => Math.random() < .5 ? 0 : 1).map(() => 0); if (Math.random() < .5) path = path.map(() => 1); }
+  else if (L > 1) { for (let i = 1; i < Math.min(6, Math.round(L)); i++) { const q = natural(); if (M[sum(q)] > M[sum(path)]) path = q; } }
+  else if (L < 1 && Math.random() > L) { const q = natural(); if (M[sum(q)] < M[sum(path)]) path = q; }
+  for (let i = path.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [path[i], path[j]] = [path[j], path[i]]; }
+  return path;
+}
 const csBal = () => { const t = "⭐ " + fmt(S.stars || 0); $("csBal").textContent = t; const u = $("upBal"); if (u) u.textContent = t; };
 const betRow = (id, v) => `<div class="cs-bet"><label>Ставка</label><div class="cs-bi"><span>⭐</span><input id="${id}" type="number" inputmode="numeric" min="1" value="${v}"></div>
   <div class="cs-bq"><button data-bq="half">½</button><button data-bq="dbl">×2</button><button data-bq="min">Мин</button><button data-bq="max">Макс</button></div></div>`;
@@ -2353,11 +2391,12 @@ function drawCasino() {
   csBal(); const b = $("csBody"); $("csBack").hidden = csView === "menu"; $("csTitle").textContent = { menu: "Казино", dice: "Шансы", plinko: "Плинко" }[csView];
   if (csView === "menu") {
     b.innerHTML = `<p class="cs-note">Игра на игровые звёзды — они не настоящие и не выводятся.</p>
-      <button class="cs-card" data-cs="upgrader" style="--g1:#2ea6ff;--g2:#9a6bd8"><span class="ic">🎡</span><span><b>Апгрейдер</b><small>Поставь подарок и попробуй получить дороже. Золотой бонус внизу умножает приз до ×10</small></span><em>›</em></button>
-      <button class="cs-card" data-cs="dice" style="--g1:#4fb35b;--g2:#30c7d7"><span class="ic">🎯</span><span><b>Шансы</b><small>Выбери шанс от 2% до 95% — чем меньше шанс, тем больше выигрыш</small></span><em>›</em></button>
-      <button class="cs-card" data-cs="plinko" style="--g1:#e0578f;--g2:#f0903c"><span class="ic">🔺</span><span><b>Плинко</b><small>Шарик падает через колышки в лунку с множителем — до ×170</small></span><em>›</em></button>`;
+      ${(() => { const c = CASCFG(); return ["up", "dice", "plinko"].filter(k => c[k] === false).length ? `<p class="cs-note">⛔ Некоторые игры временно отключены админом.</p>` : ""; })()}
+      <button class="cs-card${CASCFG().up === false ? " off" : ""}" data-cs="upgrader" style="--g1:#2ea6ff;--g2:#9a6bd8"><span class="ic">🎡</span><span><b>Апгрейдер</b><small>Поставь подарок и попробуй получить дороже. Золотой бонус внизу умножает приз до ×10</small></span><em>›</em></button>
+      <button class="cs-card${CASCFG().dice === false ? " off" : ""}" data-cs="dice" style="--g1:#4fb35b;--g2:#30c7d7"><span class="ic">🎯</span><span><b>Шансы</b><small>Выбери шанс от 2% до 95% — чем меньше шанс, тем больше выигрыш</small></span><em>›</em></button>
+      <button class="cs-card${CASCFG().plinko === false ? " off" : ""}" data-cs="plinko" style="--g1:#e0578f;--g2:#f0903c"><span class="ic">🔺</span><span><b>Плинко</b><small>Шарик падает через колышки в лунку с множителем — до ×170</small></span><em>›</em></button>`;
   } else if (csView === "dice") {
-    const mult = Math.floor(97 / CS.ch * 100) / 100;
+    const mult = Math.floor((+CASCFG().rtp || 97) / CS.ch * 100) / 100;
     b.innerHTML = `<div class="dc-res" id="dcRes"><b id="dcNum">${CS.last != null ? CS.last.toFixed(2) : "—"}</b><small id="dcSub">${CS.last != null ? (CS.lastWin ? "Выигрыш!" : "Мимо") : "Выпадет число от 0 до 100"}</small></div>
       <div class="dc-bar"><div class="dc-win" style="width:${CS.ch}%"></div><i id="dcMark" style="left:${CS.last != null ? CS.last : 50}%;opacity:${CS.last != null ? 1 : 0}"></i></div>
       <div class="dc-lab"><span>0</span><span>Победа, если меньше ${CS.ch}</span><span>100</span></div>
@@ -2385,8 +2424,9 @@ function drawCasino() {
 async function diceRoll() {
   if (CS.rolling) return; const bet = Math.floor(CS.bet); if (!(bet >= 1)) return;
   if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; }
+  if (!betOk(bet)) return;
   CS.rolling = true; S.stars -= bet; save(); render(); csBal(); $("dcGo").disabled = true;
-  const n = Math.random() * 100, win = n < CS.ch, mult = Math.floor(97 / CS.ch * 100) / 100, t0 = Date.now(), dur = FAST ? 250 : 650;
+  const win = Math.random() < luckCh(CS.ch / 100), n = win ? Math.random() * CS.ch * 0.999 : CS.ch + Math.random() * (100 - CS.ch) * 0.999, mult = Math.floor((+CASCFG().rtp || 97) / CS.ch * 100) / 100, t0 = Date.now(), dur = FAST ? 250 : 650;
   await new Promise(done => { const iv = setInterval(() => { const el = $("dcNum"); if (el) el.textContent = (Math.random() * 100).toFixed(2); haptic("tick"); if (Date.now() - t0 > dur) { clearInterval(iv); done(); } }, 40); });
   CS.last = n; CS.lastWin = win; CS.hist = [{ n, w: win }].concat(CS.hist).slice(0, 12);
   if (win) { const p = Math.floor(bet * mult); S.stars += p; toast("🎯 " + n.toFixed(2) + " — выигрыш ⭐ " + fmt(p), "w"); haptic("success"); burst("#4fb35b"); } else { haptic("error"); }
@@ -2405,8 +2445,9 @@ function plDrop() {
   const bet = Math.floor(CS.pbet); if (!(bet >= 1)) return;
   if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; }
   if (PL.balls.length >= 10) { toast("Подожди, шариков много"); return; }
+  if (!betOk(bet)) return;
   S.stars -= bet; save(); render(); csBal();
-  const path = Array.from({ length: CS.rows }, () => Math.random() < .5 ? 0 : 1), slot = path.reduce((a, v) => a + v, 0), risk = CS.risk;
+  const risk = CS.risk, path = plSlotPath(risk), slot = path.reduce((a, v) => a + v, 0);
   PL.balls.push({ path, slot, bet, risk, step: 0, t: 0, x: 0, y: 0, k: 0 }); CS.balls = PL.balls.length;
   haptic("tap"); if (!PL.raf) PL.raf = requestAnimationFrame(plTick);
   if (CS.balls === 1) document.querySelectorAll("[data-risk]").forEach(b => b.disabled = true);
@@ -2430,7 +2471,7 @@ function plTick() {
 $("csBack").addEventListener("click", () => { csView = "menu"; drawCasino(); haptic("tick"); });
 $("casino").addEventListener("click", e => {
   const t = e.target.closest("[data-cs],[data-ch],[data-bq],[data-risk],#dcGo,#plGo"); if (!t) return; const d = t.dataset;
-  if (d.cs) { if (d.cs === "upgrader") { window.__tabGo && window.__tabGo("upgrader"); return; } csView = d.cs; drawCasino(); haptic("tap"); return; }
+  if (d.cs) { if (CASCFG()[d.cs === "upgrader" ? "up" : d.cs] === false) { toast("⛔ Игра отключена админом", "l"); return; } if (d.cs === "upgrader") { window.__tabGo && window.__tabGo("upgrader"); return; } csView = d.cs; drawCasino(); haptic("tap"); return; }
   if (d.ch) { CS.ch = +d.ch; drawCasino(); return; }
   if (d.risk) { if (!CS.balls) { CS.risk = d.risk; drawCasino(); } return; }
   if (d.bq) { const key = csView === "plinko" ? "pbet" : "bet", v = CS[key], st = Math.floor(+S.stars || 0);
@@ -3378,13 +3419,31 @@ $("nums").addEventListener("click", e => {
       <small>${esc(where(p) || "—")}${p.firstSeen ? " · первый вход " + esc(new Date(p.firstSeen).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) : ""}</small>
       <small>Апгрейдов ${+p.n || 0} · побед ${+p.w || 0} · лучший ⭐ ${fmt(+p.best || 0)}</small></div></div>`;
     if (pick) {
-      body.innerHTML = head + `<div class="arow"><label>Выдать подарок</label><button class="abtn" id="pcancel">Отмена</button></div>`;
-      giftPicker(it => { Promise.all(it.keys.map(k => grant(uid, { t: "give", k }))).then(() => toast("Отправлено: " + it.label + " → " + (p.name || "игрок"), "w")).catch(e => toast("Ошибка: " + e.message, "l")); haptic("tap"); }, "Подарок появится у игрока, как только он откроет игру (сразу, если он онлайн).");
+      body.innerHTML = head + `<div class="arow"><label>Выдать подарок</label><button class="abtn" id="pcancel">Отмена</button></div>
+        <div class="arow"><div><label>✨ Узор для коллекционных</label><small>Если выбрал модель/фон — подарок получит и узор</small></div><select id="pSym" class="asel"><option value="rnd">🎲 Случайный</option><option value="none">Без узора</option>${SYMBOLS.map(x => `<option value="${x[0]}">${x[1]} ${x[0]}</option>`).join("")}</select></div>`;
+      giftPicker(it => { const sy = ($("pSym") || {}).value || "rnd", fix = k => String(k).includes("#") && !String(k).includes("~") && sy !== "none" ? k + "~" + (sy === "rnd" ? rollSym() : sy) : k;
+        Promise.all(it.keys.map(k => grant(uid, { t: "give", k: fix(k) }))).then(() => toast("Отправлено: " + it.label + " → " + (p.name || "игрок"), "w")).catch(e => toast("Ошибка: " + e.message, "l")); haptic("tap"); }, "Подарок появится у игрока, как только он откроет игру (сразу, если он онлайн).");
       $("pcancel").addEventListener("click", () => { pick = false; draw(); });
     } else {
       const order = inv.map((k, i) => i).sort((a, b) => CAT[BY_KEY[inv[b]]].v - CAT[BY_KEY[inv[a]]].v);
       const cm = MARKS[uid] || "";
-      body.innerHTML = head + `<div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["admin", "ADMIN"], ["owner", "👑 OWNER"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
+      const lk = LUCKS[uid] === undefined ? 1 : LUCKS[uid], unl = Array.isArray(p.unl) ? p.unl : [];
+      const navs = [["j-look", "🏷 Отметка"], ["j-cas", "🍀 Удача"], ["j-style", "🎨 Оформление"], ["j-num", "📞 Номера"], ["j-star", "⭐ Звёзды"], ["j-ban", "🚫 Бан"], ["j-inv", "🎁 Подарки"], ["j-prof", "👤 Профиль"]];
+      body.innerHTML = head + `<div class="pnav">${navs.map(([id, l]) => `<button data-jump="${id}">${l}</button>`).join("")}</div>
+        <i class="janc" id="j-cas"></i><h4 class="asec">🍀 Удача в казино</h4>
+        <div class="arow"><div><label>Действует во всех играх</label><small>${lk === 1 ? "Обычная" : lk <= 0 ? "Никогда не выигрывает" : lk >= 100 ? "Всегда выигрывает" : "×" + lk + " к шансу"} · Апгрейдер, Шансы, Плинко · игрок видит обычные шансы</small></div></div>
+        <div class="lk-seg" id="pluck">${LUCK_OPTS.map(([v, n]) => `<button data-lv="${v}" class="${lk === v ? "on" : ""}">${n}</button>`).join("")}</div>
+        <i class="janc" id="j-style"></i><h4 class="asec">🎨 Оформление</h4>
+        <div class="pstyle">
+          <label>Рамка<select id="psFr"><option value="">— не менять —</option>${FRAMES.map(([id, n]) => `<option value="${id}" ${p.frame === id ? "selected" : ""}>${n}${isExcl("frame", id) ? " 💎" : ""}</option>`).join("")}</select></label>
+          <label>Шрифт<select id="psFt"><option value="">— не менять —</option>${FONTS.map(([id, n]) => `<option value="${id}" ${p.font === id ? "selected" : ""}>${n}${isExcl("font", id) ? " 💎" : ""}</option>`).join("")}</select></label>
+          <label>Цвет имени<select id="psNc"><option value="">— не менять —</option>${NCOLORS.map(([id, n]) => `<option value="${id}" ${p.ncol === id ? "selected" : ""}>${n}${isExcl("ncol", id) ? " 💎" : ""}</option>`).join("")}</select></label>
+          <label>Эмодзи-статус<select id="psEs"><option value="">— не менять —</option><option value="-">✕ убрать</option>${ESTATUS.map(e => `<option value="${e}" ${p.estatus === e ? "selected" : ""}>${e}</option>`).join("")}</select></label>
+          <button class="abtn" id="psGo">Установить игроку</button></div>
+        <div class="arow"><div><label>💎 Эксклюзивы</label><small>Открой игроку — он сможет выбрать их сам в настройках</small></div></div>
+        <div class="pexcl">${["frame", "font", "ncol"].flatMap(k => EXCL[k].map(id => { const L = k === "frame" ? FRAMES : k === "font" ? FONTS : NCOLORS, n = (L.find(x => x[0] === id) || [0, id])[1], on = unl.includes(k + ":" + id);
+          return `<button data-ex="${k}:${id}" class="${on ? "on" : ""}">${k === "frame" ? "🖼" : k === "font" ? "🔤" : "🌈"} ${n}${on ? " ✓" : ""}</button>`; })).join("")}</div>
+        <i class="janc" id="j-look"></i><div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["admin", "ADMIN"], ["owner", "👑 OWNER"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
         <div class="arow ttlrow"><div><label>Титул</label><small>${titleOf(uid) ? "Сейчас: " + titleHtml(titleOf(uid)) : "Нет титула"}</small></div></div>
         <div class="ttled"><input class="asearch" id="ptT" maxlength="24" placeholder="Например: Модератор" value="${esc((titleOf(uid) || {}).t || "")}">
           <div class="ttlq">${["VIP", "Модератор", "Тестер", "Легенда", "Друг", "Спонсор"].map(x => `<button data-tq="${x}">${x}</button>`).join("")}</div>
@@ -3392,19 +3451,27 @@ $("nums").addEventListener("click", e => {
           <div class="ttlp" id="ptPrev"></div>
           <div class="ttlb"><button class="abtn" id="ptSave">Выдать титул</button>${titleOf(uid) ? '<button class="abtn red" id="ptDel">Убрать</button>' : ""}</div></div>
         ${okAvImg(p.avImg) ? `<div class="arow"><div><label>Фото профиля</label><small>Своё фото игрока</small></div><img src="${p.avImg}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><button class="abtn red" id="pavdel">Убрать</button></div>` : ""}
-        <div class="arow"><div><label>📞 Номера (${(Array.isArray(p.nums) ? p.nums : []).filter(okNum).length})</label><small>Выдай любой номер в настоящем формате</small></div></div>
+        <i class="janc" id="j-num"></i><div class="arow"><div><label>📞 Номера (${(Array.isArray(p.nums) ? p.nums : []).filter(okNum).length})</label><small>Выдай любой номер в настоящем формате</small></div></div>
         <div class="nm-adm">${(Array.isArray(p.nums) ? p.nums : []).filter(okNum).map(n => `<span>${esc(n)} ${numChip(n)}<button data-nrm="${esc(n)}" aria-label="Забрать">✕</button></span>`).join("")}</div>
         <div class="ttled"><input class="asearch" id="pnum" placeholder="+888 8 888" autocomplete="off">
           <div class="ttlq" id="pnumq">${["+888 8 888", "+888 0888 8888", "+888 0000 0001", "+1 (212) 777-7777", "+7 777 777-77-77", "+972 50-000-0000"].map(x => `<button data-nq="${esc(x)}">${esc(x)}</button>`).join("")}<button data-nq="🎲">🎲 Случайный</button></div>
           <div class="ttlp" id="pnumPrev"></div>
           <div class="ttlb"><button class="abtn" id="pnumGo">Выдать номер</button></div></div>
-        <div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button><button class="abtn" id="pstarsSet">= Установить</button></span></div>
-        <div class="arow"><div><label>🚫 Блокировка</label><small>${isBlocked(uid) ? `<span style="color:#ff8a8a">Заблокирован ${BLOCKS[uid].until ? "до " + new Date(BLOCKS[uid].until).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "навсегда"}${BLOCKS[uid].r ? " · " + esc(BLOCKS[uid].r) : ""}</span>` : "Игрок не сможет играть, торговать и выставлять на маркет"}</small></div>${isBlocked(uid) ? '<button class="abtn" id="punban">Разбанить</button>' : ""}</div>
+        <i class="janc" id="j-star"></i><div class="arow"><div><label>Баланс: ⭐ ${fmt(+p.stars || 0)}</label><small>Выдать или забрать звёзды (минус — забрать)</small></div><span class="rng"><input id="pstars" type="tel" inputmode="numeric" placeholder="100" class="asearch" style="width:110px;height:40px;margin:0"><button class="abtn" id="pstarsGo">Выдать ⭐</button><button class="abtn" id="pstarsSet">= Установить</button></span></div>
+        <i class="janc" id="j-ban"></i><div class="arow"><div><label>🚫 Блокировка</label><small>${isBlocked(uid) ? `<span style="color:#ff8a8a">Заблокирован ${BLOCKS[uid].until ? "до " + new Date(BLOCKS[uid].until).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "навсегда"}${BLOCKS[uid].r ? " · " + esc(BLOCKS[uid].r) : ""}</span>` : "Игрок не сможет играть, торговать и выставлять на маркет"}</small></div>${isBlocked(uid) ? '<button class="abtn" id="punban">Разбанить</button>' : ""}</div>
         ${isBlocked(uid) ? "" : `<div class="ttled"><input class="asearch" id="pbanR" maxlength="100" placeholder="Причина (необязательно)"><div class="lk-seg">${[[3600e3, "1 час"], [86400e3, "24 часа"], [7 * 86400e3, "7 дней"], [30 * 86400e3, "30 дней"], [0, "Навсегда"]].map(([ms, l]) => `<button data-ban="${ms}" class="${ms ? "" : "red"}">${l}</button>`).join("")}</div></div>`}
-        <div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
+        <i class="janc" id="j-inv"></i><div class="arow"><label>${inv.length} ${word(inv.length)} · 🎁 ⭐ ${fmt(+p.value || 0)}</label><span class="seg"><button class="on" id="pgive">+ Выдать</button><button id="preset" class="red">Сбросить</button></span></div>
         <div class="agrid" id="pinv">${order.map(i => card(giftOf(inv[i]), `<button class="del" data-k="${esc(inv[i])}" aria-label="Забрать">✕</button>`)).join("") || `<p class="ainfo">Инвентарь пуст.</p>`}</div>
         <p class="ainfo">Изменения дойдут до игрока, как только он откроет игру.</p>
-        <h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen, mark: MARKS[uid], title: titleOf(uid) }), false)}`;
+        <i class="janc" id="j-prof"></i><h4 class="pfh" style="margin-top:16px">Профиль игрока</h4>${profileHtml(Object.assign({}, p, { tgUser: p.username, joined: p.joined || p.firstSeen, mark: MARKS[uid], title: titleOf(uid) }), false)}`;
+      body.querySelector(".pnav").addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (b) { const t = $(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+      $("pluck").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; const v = +b.dataset.lv, ref = AN.db.ref("luck/" + uid);
+        (v === 1 ? ref.remove() : ref.set(v)).then(() => { if (v === 1) delete LUCKS[uid]; else LUCKS[uid] = v; toast("🍀 Удача " + (p.name || "игрока") + ": " + b.textContent, "w"); haptic("success"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+      $("psGo").addEventListener("click", () => { const g = { t: "setstyle" }; if ($("psFr").value) g.frame = $("psFr").value; if ($("psFt").value) g.font = $("psFt").value; if ($("psNc").value) g.ncol = $("psNc").value;
+        if ($("psEs").value) g.estatus = $("psEs").value === "-" ? "" : $("psEs").value; if (Object.keys(g).length < 2) { toast("Выбери, что поменять", "l"); return; }
+        grant(uid, g).then(() => { toast("🎨 Оформление отправлено", "w"); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+      body.querySelector(".pexcl").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (!b) return; const [kind, id] = b.dataset.ex.split(":"), off = b.classList.contains("on");
+        grant(uid, { t: "unl", kind, id, ...(off ? { off: 1 } : {}) }).then(() => { b.classList.toggle("on", !off); b.textContent = b.textContent.replace(" ✓", "") + (off ? "" : " ✓"); toast(off ? "Эксклюзив закрыт" : "💎 Эксклюзив открыт", off ? "" : "w"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
       $("pgive").addEventListener("click", () => { pick = true; q = ""; draw(); });
       { let tc = (titleOf(uid) || {}).c || TCOLORS[0]; const prev = () => { $("ptPrev").innerHTML = $("ptT").value.trim() ? "Так будет: " + titleHtml({ t: $("ptT").value.trim(), c: tc }) : ""; };
@@ -3567,6 +3634,31 @@ $("nums").addEventListener("click", e => {
       AN.db.ref("config").update({ maint: on ? true : null, maintMsg: ($("mtT").value || "").trim().slice(0, 140) || null }).then(() => toast(on ? "🔧 Игра закрыта на техработы" : "✅ Игра открыта", on ? "l" : "w")).catch(er => toast("Ошибка: " + er.message, "l")); });
     clearTimeout(drawDash.t); drawDash.t = setTimeout(() => { if (tab === "dash" && adm.classList.contains("show") && !document.activeElement.matches("input")) draw(); }, 15000);
   }
+  function drawCasAdm() {
+    if (!adminReady()) return;
+    const c = Object.assign({ up: true, dice: true, plinko: true, rtp: 97, maxBet: 0 }, CFG.casino || {}), bu = +CFG.bonusUntil || 0, bLeft = CFG.bonusAll && bu ? Math.max(0, Math.round((bu - Date.now()) / 60000)) : 0;
+    const lucky = Object.entries(LUCKS).filter(([, v]) => v !== 1).map(([u, v]) => ({ u, v, p: players[u] || {} }));
+    body.innerHTML = `<h4 class="asec">🎮 Игры</h4>
+      ${[["up", "🎡 Апгрейдер"], ["dice", "🎯 Шансы"], ["plinko", "🔺 Плинко"]].map(([k, n]) => `<div class="arow"><div><label>${n}</label><small>${c[k] === false ? "Отключена — игроки не могут играть" : "Включена"}</small></div><span class="st-tog${c[k] === false ? "" : " on"}" data-cg="${k}"><i></i></span></div>`).join("")}
+      <h4 class="asec">🎯 Шансы — отдача</h4>
+      <div class="arow"><div><label>Возврат игрокам: ${c.rtp}%</label><small>Множитель = ${c.rtp} / шанс. Меньше % — казино забирает больше</small></div></div>
+      <div class="lk-seg" id="caRtp">${[90, 93, 95, 97, 99].map(v => `<button data-rtp="${v}" class="${+c.rtp === v ? "on" : ""}">${v}%</button>`).join("")}</div>
+      <h4 class="asec">💰 Лимит ставки</h4>
+      <div class="arow"><div><label>${+c.maxBet ? "Макс. ставка ⭐ " + fmt(c.maxBet) : "Без лимита"}</label><small>Для Шансов и Плинко</small></div><span class="rng"><input id="caMax" type="tel" inputmode="numeric" placeholder="0 = без лимита" value="${+c.maxBet || ""}"><button class="abtn" id="caMaxGo">OK</button></span></div>
+      <h4 class="asec">💥 Бонус всем (Апгрейдер)</h4>
+      <div class="arow"><div><label>${CFG.bonusAll ? (bu ? "Включён · ещё " + bLeft + " мин" : "Включён без конца") : "Выключен"}</label><small>Каждый апгрейд попадает в золотой бонус ×2–×10</small></div></div>
+      <div class="lk-seg" id="caBz">${[[0, "Выкл"], [10, "10 мин"], [30, "30 мин"], [60, "1 час"], [-1, "∞"]].map(([m, l]) => `<button data-m="${m}" class="${m ? "gold" : ""}">${l}</button>`).join("")}</div>
+      <h4 class="asec">🍀 Игроки с особой удачей (${lucky.length})</h4>
+      ${lucky.map(x => `<div class="arow"><div><label>${esc(pname(x.p))}</label><small>${x.v <= 0 ? "🚫 никогда не выигрывает" : x.v >= 100 ? "✅ всегда выигрывает" : "×" + x.v}</small></div><button class="abtn" data-lopen="${esc(x.u)}">Открыть</button><button class="abtn red" data-lrst="${esc(x.u)}">Сбросить</button></div>`).join("") || '<p class="ainfo">У всех обычная удача. Поменять можно в карточке игрока.</p>'}`;
+    const set = (patch, msg) => AN.db.ref("config/casino").update(patch).then(() => { toast(msg, "w"); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l"));
+    body.querySelectorAll("[data-cg]").forEach(t => t.addEventListener("click", () => { const k = t.dataset.cg, on = !(c[k] === false); set({ [k]: on ? false : null }, on ? "⛔ Игра отключена" : "✅ Игра включена"); }));
+    $("caRtp").addEventListener("click", e => { const b = e.target.closest("[data-rtp]"); if (b) set({ rtp: +b.dataset.rtp }, "Возврат: " + b.dataset.rtp + "%"); });
+    $("caMaxGo").addEventListener("click", () => { const v = parseInt(String($("caMax").value).replace(/\D/g, ""), 10) || 0; set({ maxBet: v || null }, v ? "Лимит ⭐ " + fmt(v) : "Лимит убран"); });
+    $("caBz").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = +b.dataset.m;
+      AN.db.ref("config").update(m === 0 ? { bonusAll: null, bonusUntil: null } : { bonusAll: true, bonusUntil: m > 0 ? Date.now() + m * 60000 : null }).then(() => toast(m === 0 ? "Бонус выключен" : "💥 Бонус всем: " + b.textContent, m ? "w" : "")).catch(er => toast("Ошибка: " + er.message, "l")); });
+    body.querySelectorAll("[data-lopen]").forEach(b => b.addEventListener("click", () => { tab = "players"; view = b.dataset.lopen; pick = false; setTabs(); draw(); }));
+    body.querySelectorAll("[data-lrst]").forEach(b => b.addEventListener("click", () => AN.db.ref("luck/" + b.dataset.lrst).remove().then(() => { delete LUCKS[b.dataset.lrst]; toast("Удача сброшена"); draw(); })));
+  }
   function drawMktAdm() {
     if (!adminReady()) return;
     const MK = window.__mk || {}, lots = Object.entries(MK.all || {}).filter(([, m]) => m && !m.buyer && m.k in BY_KEY).sort((a, b) => (+b[1].at || 0) - (+a[1].at || 0));
@@ -3592,6 +3684,7 @@ $("nums").addEventListener("click", e => {
   function draw() {
     if (tab === "dash") { drawDash(); return; }
     if (tab === "mkt") { drawMktAdm(); return; }
+    if (tab === "cas") { drawCasAdm(); return; }
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "promo") { drawPromo(); return; }
     if (tab === "titles") { drawTitles(); return; }
