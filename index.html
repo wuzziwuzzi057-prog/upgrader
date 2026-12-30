@@ -920,7 +920,7 @@ html{-webkit-text-size-adjust:100%}
     <div class="err" id="pinErr"></div>
   </div>
   <div id="admMain" hidden>
-    <div class="atabs" id="atabs"><button data-t="dash" class="on">📊 Обзор</button><button data-t="players">👥 Игроки</button><button data-t="mkt">🏪 Маркет</button><button data-t="cas">🎰 Казино</button><button data-t="give">🎁 Себе</button><button data-t="inv">🎒 Мой инв.</button><button data-t="titles">🏷 Титулы</button><button data-t="promo">🎟 Промо</button><button data-t="set">⚙️ Настройки</button></div>
+    <div class="atabs" id="atabs"><button data-t="dash" class="on">📊 Обзор</button><button data-t="players">👥 Игроки</button><button data-t="mkt">🏪 Маркет</button><button data-t="cas">🎰 Казино</button><button data-t="shopa">🛒 Магазин</button><button data-t="give">🎁 Себе</button><button data-t="inv">🎒 Мой инв.</button><button data-t="titles">🏷 Титулы</button><button data-t="promo">🎟 Промо</button><button data-t="set">⚙️ Настройки</button></div>
   </div>
   <div class="abody" id="abody" hidden></div>
 </div></div>
@@ -1155,6 +1155,31 @@ body.upmode .ih h2{font-size:0 !important}body.upmode .ih h2::before{content:"В
 .st-frs button.lock,.st-fts button.lock{opacity:.45;position:relative}.st-frs button.lock::after,.st-fts button.lock::after{content:"🔒";position:absolute;top:4px;right:6px;font-size:12px}
 .cs-card.off{filter:grayscale(1);opacity:.5}
 </style>
+<style>
+/* эффекты профиля */
+.pfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.pfx i{position:absolute;top:-30px;font-style:normal;opacity:.75;animation:fxFall linear infinite;will-change:transform}
+@keyframes fxFall{to{transform:translateY(440px) rotate(200deg)}}
+.fx-bubbles i,.fx-fire i,.fx-fireflies i{top:auto;bottom:-30px;animation-name:fxRise}@keyframes fxRise{to{transform:translateY(-440px) translateX(20px)}}
+.fx-stars i{animation-name:fxTwinkle;top:auto}.fx-stars i:nth-child(odd){top:20%}.fx-stars i:nth-child(even){top:60%}.fx-stars i:nth-child(3n){top:40%}@keyframes fxTwinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.fx-fireflies i{color:#fff68a;text-shadow:0 0 8px #ffe94d,0 0 16px #ffe94d;font-size:14px !important}
+.fx-matrix i{color:#3cff6a;font-family:ui-monospace,monospace !important;text-shadow:0 0 6px #3cff6a;animation-duration:3s !important}
+.fx-rain i{opacity:.5;animation-duration:1.6s !important}
+.pfhero>*:not(.pfx){position:relative;z-index:1}
+.fxprev{position:relative;overflow:hidden;min-height:170px}.fxprev .pfx i{top:-20px}
+.st-fxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.st-fxs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:var(--s1);color:var(--tx);position:relative}
+.st-fxs button span{font-size:26px;height:32px;display:grid;place-items:center}.st-fxs small{font-size:11.5px;color:var(--mut)}.st-fxs button.on{outline:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--s1))}
+.st-fxs button.lock{opacity:.45}.st-fxs button.lock::after{content:"🔒";position:absolute;top:4px;right:6px;font-size:12px}
+.st-bubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st-bubs button{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding:14px 12px 10px;border-radius:14px;background:var(--s1);color:var(--tx)}
+.st-bubs .bb{padding:7px 12px;border-radius:16px 16px 4px 16px;color:#fff;font-size:15px}.st-bubs small{color:var(--mut);font-size:12px;align-self:flex-start}.st-bubs button.on{outline:2px solid var(--ac)}
+.st-cus{display:flex;gap:8px;align-items:center;margin:0 2px 16px}.st-cus label{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:var(--s1);font-size:13px;color:var(--mut)}
+.st-cus input[type=color]{width:32px;height:32px;border:0;padding:0;background:none;border-radius:50%;overflow:hidden}.st-cus .abtn{margin-left:auto;height:40px}.st-cus .abtn.on{background:#34c759 !important;border-color:#34c759 !important}
+/* магазин: скидки и хиты */
+.shop-sale{grid-column:1/-1;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#ff6b3d,#e0578f);color:#fff;font-weight:600;text-align:center}
+.sgift{position:relative}.sg-hot{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:8px;background:#ff6b3d;color:#fff;font-style:normal;font-size:10.5px;font-weight:700}
+.sg-old{color:var(--mut);font-size:11px;margin-top:2px}.sgift.hot{box-shadow:inset 0 0 0 1.5px #ff6b3d}
+.salist .mk-row.dim{opacity:.5}.salist .bt button.sec.on{background:var(--ac) !important;color:#fff !important}
+</style>
 <script>
 window.__errs = [];
 window.addEventListener("error", function (e) { try { var m = (e.message || "Ошибка") + (e.lineno ? " (" + e.lineno + ")" : ""); window.__errs.push(m); var b = document.getElementById("errbar"); if (!b) { b = document.createElement("div"); b.id = "errbar"; b.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#ff4d6a;color:#fff;font:600 13px system-ui;padding:10px 12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5)"; b.onclick = function () { b.remove(); }; document.body.appendChild(b); } b.textContent = "Ошибка в игре: " + m + " — сделай скриншот и отправь Claude"; } catch (x) {} });
@@ -1303,7 +1328,7 @@ const START_GIFT = "5170233102089322756";   // стартовый подарок
 const okAvImg = u => typeof u === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(u) && u.length < 40000;
 const okNum = n => typeof n === "string" && /^\+\d[\d ()\-]{6,22}$/.test(n);
 const avHtml = (img, av) => okAvImg(img) ? `<img class="avimg" src="${img}" alt="">` : esc(av || "🙂");
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "", dname: "", bio: "", bday: "", pcolor: -1, pemoji: "", estatus: "", wear: "", ncol: "none", unl: [], pv: { num: 1, gifts: 1, trade: 1 } });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "", dname: "", bio: "", bday: "", pcolor: -1, pemoji: "", estatus: "", wear: "", ncol: "none", unl: [], fx: "none", pcus: ["#2ea6ff", "#9a6bd8"], bub: "", pv: { num: 1, gifts: 1, trade: 1 } });
 let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
@@ -1323,6 +1348,10 @@ const NO_CASINO = true;   // казино (апгрейд, краш, дуэли,
 let LUCK = 1;
 // объявления, бан, техработы, бонус по таймеру (ставит админ)
 let MYBLOCK = null, IS_ADM = false, GCFG = {};
+function applyBrand() { const b = (GCFG && GCFG.brand) || {}, lg = $("logo"); if (!lg) return; const nm = String(b.name || "UPGRADER").slice(0, 20), em = String(b.emoji || "").slice(0, 4);
+  lg.lastChild.nodeType === 3 ? (lg.lastChild.textContent = nm) : lg.appendChild(document.createTextNode(nm)); const ic = lg.querySelector("i");
+  if (em) { if (!ic.dataset.em) { ic.dataset.svg = ic.innerHTML; } ic.dataset.em = em; ic.innerHTML = `<span style="font-size:18px;line-height:1">${esc(em)}</span>`; } else if (ic.dataset.em) { ic.innerHTML = ic.dataset.svg || ""; delete ic.dataset.em; }
+  document.title = nm; }
 function annShow() { const a = GCFG.announce, bar = $("annBar"); let hid = ""; try { hid = localStorage.getItem("upg_ann_x") || ""; } catch (e) {}
   if (!a || !a.t || hid === a.id) { bar.hidden = true; return; } $("annT").textContent = "📢 " + a.t; bar.style.setProperty("--ac", /^#[0-9a-f]{3,8}$/i.test(a.c || "") ? a.c : "#b6ff3c"); bar.hidden = false; }
 function lockCheck() {
@@ -1417,13 +1446,16 @@ $("sellBtn").addEventListener("click", () => {
   haptic("success"); toast("Продано: " + it.n + " → +⭐ " + fmt(it.v), "w"); clearFx(); save(); render();
 });
 let shopQ = "", shopF = "all";
+const SHOPC = () => Object.assign({ sale: 0, hide: {}, hot: {} }, (typeof GCFG !== "undefined" && GCFG && GCFG.shop) || {});
+const shopPrice = it => { const sl = Math.max(0, Math.min(90, +SHOPC().sale || 0)); return Math.max(1, Math.round(it.v * (1 - sl / 100))); };
 function drawShop() {
   $("shopBal").textContent = "⭐ " + fmt(S.stars || 0);
   const F = { all: () => true, cheap: it => it.v <= 100, mid: it => it.v > 100 && it.v < 1000, rich: it => it.v >= 1000, new: (it, i) => i >= CAT.length - 24 };
-  let list = CAT.filter((it, i) => (F[shopF] || F.all)(it, i)).filter(it => !shopQ || it.n.toLowerCase().includes(shopQ));
+  const SC = SHOPC(); let list = CAT.filter(it => !SC.hide[it.k]).filter((it, i) => (F[shopF] || F.all)(it, i)).filter(it => !shopQ || it.n.toLowerCase().includes(shopQ));
   if (shopF === "new") list = list.slice().reverse();
   $("shopF").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.sf === shopF));
-  $("shopGrid").innerHTML = list.map(it => `<button data-k="${it.k}" class="sgift${it.v > (S.stars || 0) ? " cant" : ""}" style="--c:${it.c}"><span class="sg-art"><img src="${it.img}" alt="" loading="lazy"></span><b>${esc(it.n)}</b><em class="num">⭐ ${fmt(it.v)}</em></button>`).join("") || `<div class="gempty"><span class="ic">🔍</span><b>Ничего не найдено</b><p>Попробуй другой запрос или фильтр</p></div>`;
+  list = list.slice().sort((a, b) => (SC.hot[b.k] ? 1 : 0) - (SC.hot[a.k] ? 1 : 0));
+  $("shopGrid").innerHTML = (+SC.sale > 0 ? `<div class="shop-sale">🔥 Распродажа: все подарки −${+SC.sale}%</div>` : "") + list.map(it => { const pr = shopPrice(it); return `<button data-k="${it.k}" class="sgift${pr > (S.stars || 0) ? " cant" : ""}${SC.hot[it.k] ? " hot" : ""}" style="--c:${it.c}">${SC.hot[it.k] ? '<i class="sg-hot">🔥 Хит</i>' : ""}<span class="sg-art"><img src="${it.img}" alt="" loading="lazy"></span><b>${esc(it.n)}</b><em class="num">⭐ ${fmt(pr)}</em>${pr < it.v ? `<s class="sg-old">⭐ ${fmt(it.v)}</s>` : ""}</button>`; }).join("") || `<div class="gempty"><span class="ic">🔍</span><b>Ничего не найдено</b><p>Попробуй другой запрос или фильтр</p></div>`;
 }
 $("shopBtn").addEventListener("click", () => { if (spinning) return; shopQ = ""; $("shopQ").value = ""; drawShop(); $("shop").classList.add("show"); });
 $("shopX").addEventListener("click", () => $("shop").classList.remove("show"));
@@ -1433,8 +1465,9 @@ $("shopQ").addEventListener("input", () => { shopQ = $("shopQ").value.trim().toL
 $("shopGrid").addEventListener("click", e => {
   const b = e.target.closest("[data-k]"); if (!b || spinning) return;
   const it = CAT[BY_KEY[b.dataset.k]];
-  if (it.v > (S.stars || 0)) { haptic("error"); toast("Не хватает звёзд: нужно ⭐ " + fmt(it.v), "l"); return; }
-  S.stars -= it.v; const nk = it.k; S.inv.push(nk); sel = S.inv.length - 1;
+  const price = shopPrice(it); if (SHOPC().hide[it.k]) return;
+  if (price > (S.stars || 0)) { haptic("error"); toast("Не хватает звёзд: нужно ⭐ " + fmt(price), "l"); return; }
+  S.stars -= price; const nk = it.k; S.inv.push(nk); sel = S.inv.length - 1;
   if (!targetFor(mult)) { const m = MULTS.slice().reverse().find(x => targetFor(x)); if (m) mult = m; }
   haptic("success"); toast("🎁 Куплено: " + it.n + " — улучши его в профиле до коллекционного ✨", "w"); clearFx(); save(); render(); drawShop();
 });
@@ -1626,6 +1659,7 @@ const pickAcc = d => { const o = {};
   if (Array.isArray(d.pins)) o.pins = d.pins.slice(0, 3);
   if (Array.isArray(d.nums)) o.nums = d.nums.filter(okNum).slice(0, 50); if (okNum(d.num)) o.num = d.num;
   for (const k of ["dname", "bio", "bday", "pemoji", "estatus", "wear", "ncol"]) if (typeof d[k] === "string") o[k] = d[k];
+  if (typeof d.fx === "string") o.fx = d.fx; if (Array.isArray(d.pcus) && d.pcus.every(okHex)) o.pcus = d.pcus.slice(0, 2); if (typeof d.bub === "string" && (d.bub === "" || okHex(d.bub))) o.bub = d.bub;
   if (Array.isArray(d.unl)) o.unl = d.unl.filter(x => typeof x === "string").slice(0, 60);
   if (isFinite(+d.pcolor)) o.pcolor = +d.pcolor; if (d.pv && typeof d.pv === "object") o.pv = { num: d.pv.num ? 1 : 0, gifts: d.pv.gifts ? 1 : 0, trade: d.pv.trade ? 1 : 0 };
   if (Array.isArray(d.hist)) o.hist = d.hist; if (Array.isArray(d.stk)) o.stk = d.stk; return o; };
@@ -1798,6 +1832,11 @@ const NCOLORS = [["none", "Обычный", ""], ["gold", "Золото", "linea
   ["toxic", "Токсик", "linear-gradient(90deg,#d4ff3c,#3cff6a)"], ["blood", "Кровь", "linear-gradient(90deg,#ff8a8a,#d10000)"], ["holo", "Голограмма ✨", "linear-gradient(90deg,#a8edea,#fed6e3,#d6c6ff,#a8edea)"]];
 // эксклюзивное оформление — выдаёт только админ
 const EXCL = { frame: ["diamond", "plasma", "glitch", "royal", "galaxy", "aurora"], font: ["pixel", "ruslan", "rubik"], ncol: ["rainbow", "holo", "gold"] };
+const FX = [["none", "Нет", ""], ["snow", "Снег", "❄️"], ["stars", "Звёзды", "✨"], ["hearts", "Сердца", "💖"], ["bubbles", "Пузыри", "🫧"], ["confetti", "Конфетти", "🎉"],
+  ["sakura", "Сакура", "🌸"], ["rain", "Дождь", "💧"], ["fire", "Искры", "🔥"], ["money", "Деньги", "💸"], ["fireflies", "Светлячки", "•"], ["matrix", "Матрица", "1"]];
+EXCL.fx = ["fireflies", "matrix", "money"];
+const fxHtml = id => { const f = FX.find(x => x[0] === id); if (!f || !f[2]) return "";
+  return `<div class="pfx fx-${f[0]}" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 6.3 + (i % 3) * 2) % 100}%;animation-delay:-${(i * 0.73) % 6}s;animation-duration:${5 + (i % 5)}s;font-size:${10 + (i % 4) * 4}px">${f[0] === "matrix" ? (i % 2 ? "1" : "0") : f[2]}</i>`).join("")}</div>`; };
 const isExcl = (kind, id) => (EXCL[kind] || []).includes(id);
 const hasUnl = (kind, id) => !isExcl(kind, id) || (Array.isArray(S.unl) && S.unl.includes(kind + ":" + id));
 const ncolCls = id => { const c = NCOLORS.find(x => x[0] === id); return c && c[2] ? ` ncol" style="--ng:${c[2]}` : ""; };
@@ -1826,12 +1865,12 @@ function profileHtml(p, own) {
   const tag = best ? best.n + (best.mi ? " · " + best.mi.n : "") : r.name;
   const ban = String(p.ban || "def"), pins = (Array.isArray(p.pins) ? p.pins : []).filter(k => Array.isArray(p.inv) && p.inv.includes(k)).slice(0, 3).map(k => giftOf(k)).filter(Boolean);
   const star = pins[0] || (best && best.bd ? best : null) || gifts.find(g => g.bd) || null;
-  const wearG = p.wear && Array.isArray(p.inv) && p.inv.includes(p.wear) ? giftOf(p.wear) : null, wg = wearG && wearG.bd ? wearG : null, pc = PCOLORS[+p.pcolor];
+  const wearG = p.wear && Array.isArray(p.inv) && p.inv.includes(p.wear) ? giftOf(p.wear) : null, wg = wearG && wearG.bd ? wearG : null, pc = pcOf(p);
   const patE = wg ? (wg.sym ? wg.sym.e : "") : (pc && p.pemoji ? p.pemoji : ""), patSrc = wg ? wg.img : (star ? star.img : patImg);
   const heroBg = wg ? `background:radial-gradient(80% 65% at 50% 32%, ${wg.bd.c1} 0%, ${wg.bd.c2} 100%)` : pc ? `background:radial-gradient(90% 70% at 50% 30%, ${pc[0]} 0%, ${pc[1]} 100%)` : ban === "def" && star && star.bd ? `background:radial-gradient(80% 65% at 50% 32%, ${star.bd.c1} 0%, ${star.bd.c2} 100%)` : bannerStyle(ban);
   const invAll = (Array.isArray(p.inv) ? p.inv : []).map(k => giftOf(k)).filter(Boolean).sort((a, b) => b.v - a.v);
   const pinKeys = new Set(pins.map(g => g.fk)), wall = pins.concat(invAll.filter(g => !pinKeys.has(g.fk) || !(pinKeys.delete(g.fk))));
-  return `<div class="pfhero tgh bn-${esc(ban.replace(/\s/g, "_"))}" style="${heroBg}">
+  return `<div class="pfhero tgh bn-${esc(ban.replace(/\s/g, "_"))}" style="${heroBg}">${fxHtml(p.fx)}
       ${(patE || patSrc) ? `<div class="ph-ring">${RINGS.map(([r, n, sz, op], ri) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + ri * 0.4, pos = `left:calc(50% + ${(Math.cos(a) * r).toFixed(1)}px);top:calc(118px + ${(Math.sin(a) * r * 0.92).toFixed(1)}px);width:${sz}px;height:${sz}px`;
         return patE ? `<span class="gv-sym" style="${pos};font-size:${Math.round(sz * .8)}px;opacity:${Math.min(.45, op * 1.9)}">${esc(patE)}</span>` : `<img src="${patSrc}" alt="" style="${pos};opacity:${op}">`; }).join("")).join("")}</div>` : ""}
       <div class="ph-glow" style="${star && star.bd ? `background:radial-gradient(closest-side, ${star.bd.c1}cc, transparent)` : ""}"></div>
@@ -1866,7 +1905,7 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)}${best.mi ? " · " + esc(best.mi.n) : ""} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <div class="hist">${histHtml(p.hist)}</div></div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], title: titleOf(myUid()), acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, avImg: S.avImg, num: S.num, dname: S.dname, bio: S.bio, bday: S.bday, pcolor: S.pcolor, pemoji: S.pemoji, estatus: S.estatus, wear: S.wear, ncol: S.ncol, frame: S.frame, font: S.font, pv: S.pv, nums: S.nums, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], title: titleOf(myUid()), acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, avImg: S.avImg, num: S.num, dname: S.dname, bio: S.bio, bday: S.bday, pcolor: S.pcolor, pemoji: S.pemoji, estatus: S.estatus, wear: S.wear, ncol: S.ncol, frame: S.frame, font: S.font, fx: S.fx, pcus: S.pcus, pv: S.pv, nums: S.nums, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
@@ -1996,7 +2035,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1798390080", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
+  const BUILD = "1798654761", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -2034,7 +2073,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
     inv: S.inv.slice(0, 500), stk: cleanStk(S.stk), g500: S.g500 ? 1 : 0, ban: String(S.ban || "def").slice(0, 20), avImg: okAvImg(S.avImg) ? S.avImg : "", frame: String(S.frame || "none").slice(0, 20), font: String(S.font || "inter").slice(0, 20), pins: (Array.isArray(S.pins) ? S.pins : []).slice(0, 3), nums: (Array.isArray(S.nums) ? S.nums : []).filter(okNum).slice(0, 50), num: okNum(S.num) ? S.num : "",
-    dname: String(S.dname || "").slice(0, 32), bio: String(S.bio || "").slice(0, 120), bday: String(S.bday || "").slice(0, 10), pcolor: isFinite(+S.pcolor) ? +S.pcolor : -1, pemoji: String(S.pemoji || "").slice(0, 8), estatus: String(S.estatus || "").slice(0, 8), ncol: String(S.ncol || "none").slice(0, 12), unl: (Array.isArray(S.unl) ? S.unl : []).slice(0, 60), wear: S.wear && S.inv.includes(S.wear) ? S.wear : "", pv: { num: S.pv && S.pv.num === 0 ? 0 : 1, gifts: S.pv && S.pv.gifts === 0 ? 0 : 1, trade: S.pv && S.pv.trade === 0 ? 0 : 1 },
+    dname: String(S.dname || "").slice(0, 32), bio: String(S.bio || "").slice(0, 120), bday: String(S.bday || "").slice(0, 10), pcolor: isFinite(+S.pcolor) ? +S.pcolor : -1, pemoji: String(S.pemoji || "").slice(0, 8), estatus: String(S.estatus || "").slice(0, 8), ncol: String(S.ncol || "none").slice(0, 12), unl: (Array.isArray(S.unl) ? S.unl : []).slice(0, 60), fx: String(S.fx || "none").slice(0, 12), pcus: Array.isArray(S.pcus) && S.pcus.every(okHex) ? S.pcus.slice(0, 2) : [], bub: okHex(S.bub) ? S.bub : "", wear: S.wear && S.inv.includes(S.wear) ? S.wear : "", pv: { num: S.pv && S.pv.num === 0 ? 0 : 1, gifts: S.pv && S.pv.gifts === 0 ? 0 : 1, trade: S.pv && S.pv.trade === 0 ? 0 : 1 },
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
@@ -2047,12 +2086,13 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     else if (g.t === "num" && okNum(g.n)) { S.nums = Array.isArray(S.nums) ? S.nums : []; if (!S.nums.includes(g.n)) S.nums.push(g.n); if (!okNum(S.num) || numValue(g.n) >= numValue(S.num)) S.num = g.n;
       toast("📞 Админ выдал тебе номер " + g.n, "w"); haptic("success"); if ($("profile").classList.contains("show") && !nmRolling) openProfile(); if (typeof drawNums === "function") drawNums(); }
     else if (g.t === "numrm" && typeof g.n === "string") { S.nums = (S.nums || []).filter(x => x !== g.n); if (S.num === g.n) S.num = ""; toast("📞 Номер " + g.n + " забрал админ"); if (typeof drawNums === "function") drawNums(); }
-    else if (g.t === "unl" && /^(frame|font|ncol)$/.test(g.kind) && typeof g.id === "string") { S.unl = Array.isArray(S.unl) ? S.unl : []; const key = g.kind + ":" + g.id;
-      if (g.off) S.unl = S.unl.filter(x => x !== key); else if (!S.unl.includes(key)) { S.unl.push(key); toast("🎁 Админ открыл тебе эксклюзив: " + ({ frame: "рамка", font: "шрифт", ncol: "цвет имени" })[g.kind] + " «" + (((g.kind === "frame" ? FRAMES : g.kind === "font" ? FONTS : NCOLORS).find(x => x[0] === g.id) || [0, g.id])[1]) + "»", "w"); } }
+    else if (g.t === "unl" && /^(frame|font|ncol|fx)$/.test(g.kind) && typeof g.id === "string") { S.unl = Array.isArray(S.unl) ? S.unl : []; const key = g.kind + ":" + g.id;
+      if (g.off) S.unl = S.unl.filter(x => x !== key); else if (!S.unl.includes(key)) { S.unl.push(key); toast("🎁 Админ открыл тебе эксклюзив: " + ({ frame: "рамка", font: "шрифт", ncol: "цвет имени", fx: "эффект" })[g.kind] + " «" + (((g.kind === "frame" ? FRAMES : g.kind === "font" ? FONTS : g.kind === "fx" ? FX : NCOLORS).find(x => x[0] === g.id) || [0, g.id])[1]) + "»", "w"); } }
+    else if (g.t === "setprof") { if (typeof g.dname === "string") S.dname = g.dname.slice(0, 32); if (typeof g.bio === "string") S.bio = g.bio.slice(0, 120); toast("✏️ Админ изменил твой профиль", "w"); }
     else if (g.t === "setstyle") { const ok = (L, v) => L.some(x => x[0] === v);
-      if (ok(FRAMES, g.frame)) S.frame = g.frame; if (ok(FONTS, g.font)) S.font = g.font; if (ok(NCOLORS, g.ncol)) S.ncol = g.ncol;
+      if (ok(FX, g.fx)) S.fx = g.fx; if (ok(FRAMES, g.frame)) S.frame = g.frame; if (ok(FONTS, g.font)) S.font = g.font; if (ok(NCOLORS, g.ncol)) S.ncol = g.ncol;
       if (typeof g.estatus === "string") S.estatus = g.estatus.slice(0, 8); if (isFinite(+g.pcolor)) S.pcolor = +g.pcolor;
-      S.unl = Array.isArray(S.unl) ? S.unl : []; for (const [k, v] of [["frame", g.frame], ["font", g.font], ["ncol", g.ncol]]) if (v && isExcl(k, v) && !S.unl.includes(k + ":" + v)) S.unl.push(k + ":" + v);
+      S.unl = Array.isArray(S.unl) ? S.unl : []; for (const [k, v] of [["frame", g.frame], ["font", g.font], ["ncol", g.ncol], ["fx", g.fx]]) if (v && isExcl(k, v) && !S.unl.includes(k + ":" + v)) S.unl.push(k + ":" + v);
       toast("✨ Админ обновил твоё оформление", "w"); }
     else if (g.t === "setstars" && isFinite(+g.n)) { S.stars = Math.max(0, Math.trunc(+g.n)); toast("⭐ Админ установил баланс: " + fmt(S.stars), "w"); }
     else if (g.t === "resetav") { S.avImg = ""; toast("Админ убрал твоё фото профиля"); }
@@ -2092,7 +2132,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
         NET.db.ref("luck/" + u.uid).on("value", s => { const v = s.val(); LUCK = typeof v === "number" && isFinite(v) ? v : 1; }, () => {});
         NET.db.ref("grants/" + u.uid).on("child_added", s => { const g = s.val(); s.ref.remove().catch(() => {}); applyGrant(g); });
         NET.db.ref("config").on("value", s => { const c = s.val() || {}; if (typeof c.edge === "number") ADM.edge = c.edge; if (typeof c.max === "number") ADM.max = c.max; applyAdm();
-          GCFG = c; annShow(); lockCheck(); if (window.__chatUpd) window.__chatUpd();
+          GCFG = c; annShow(); lockCheck(); if (window.__chatUpd) window.__chatUpd(); applyBrand(); if ($("shop").classList.contains("show")) drawShop();
           { const was = ADM.bonusAll; ADM.bonusAll = c.bonusAll === true && (!c.bonusUntil || Date.now() < c.bonusUntil); $("bzEv").hidden = !ADM.bonusAll; $("stage").classList.toggle("bzall", ADM.bonusAll); if (ADM.bonusAll && !was) toast("💥 Бонус-ивент! Каждый апгрейд попадает в бонус", "w"); }
           const mk = JSON.stringify([c.marks || {}, c.titles || {}]); if (mk !== JSON.stringify([MARKS, TITLES])) { MARKS = c.marks || {}; TITLES = c.titles || {}; if ($("profile").classList.contains("show")) openProfile(); if (typeof draw === "function" && $("adm") && $("adm").classList.contains("show")) { try { draw(); } catch (e) {} } }
           if (!spinning) render(); }, () => {});
@@ -2252,6 +2292,9 @@ const PCOLORS = [["#e15052", "#a3333a", "Красный"], ["#e8902c", "#b05e14"
 const PEMOJI = ["⭐", "❤️", "🔥", "💎", "🎁", "🍀", "🌙", "⚡", "🎵", "🐾", "👑", "🌸", "🍕", "🚀", "👻", "🎮", "☕", "🌈", "❄️", "🦋", "🍒", "⚽", "🎧", "🪐"];
 const ESTATUS = ["⭐", "🔥", "💎", "👑", "❤️", "😎", "🚀", "⚡", "🎮", "🎧", "🍀", "🌙", "☀️", "❄️", "🌈", "🦄", "🐉", "👻", "💀", "🤖", "🎁", "🏆", "💰", "🧠", "🍕", "☕", "🐱", "🐶", "🦊", "🐼", "🌸", "🍒", "⚽", "🏀", "🎵", "✈️", "📚", "💤", "🤝", "✅"];
 const ACCENTS = [["#2ea6ff", "Синий"], ["#30c7d7", "Бирюзовый"], ["#9a6bd8", "Фиолетовый"], ["#e0578f", "Розовый"], ["#f0903c", "Оранжевый"], ["#4fb35b", "Зелёный"], ["#e15052", "Красный"], ["#d4a72c", "Золотой"]];
+const okHex = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
+const pcOf = p => +p.pcolor === -2 && Array.isArray(p.pcus) && okHex(p.pcus[0]) && okHex(p.pcus[1]) ? [p.pcus[0], p.pcus[1], "Свой"] : PCOLORS[+p.pcolor];
+const BUBBLES = [["", "Как акцент"], ["#2ea6ff", "Синий"], ["#9a6bd8", "Фиолетовый"], ["#e0578f", "Розовый"], ["#4fb35b", "Зелёный"], ["#f0903c", "Оранжевый"], ["#e15052", "Красный"], ["#30c7d7", "Бирюзовый"], ["#d4a72c", "Золото"], ["#3a3a3c", "Графит"]];
 const fmtBday = d => { const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return d; const M = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   const age = (() => { const n = new Date(), b = new Date(+m[1], +m[2] - 1, +m[3]); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; })();
   return `${+m[3]} ${M[+m[2] - 1]} ${m[1]}` + (age > 0 && age < 120 ? ` (${age})` : ""); };
@@ -2272,12 +2315,12 @@ const stRow = (ic, col, t, sub, go, extra) => `<button class="st-row" ${go ? `da
 const stSeg = (id, opts, cur) => `<div class="st-seg" data-seg="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
 const stTog = (id, on) => `<span class="st-tog${on ? " on" : ""}" data-tog="${id}"><i></i></span>`;
 function drawSettings() {
-  const b = $("stBody"), T = { frame: "Рамка аватара", font: "Шрифт имени", ncol: "Цвет имени", main: "Настройки", edit: "Мой профиль", color: "Цвет профиля", status: "Эмодзи-статус", wear: "Надеть подарок", privacy: "Конфиденциальность", look: "Оформление", notif: "Уведомления и звуки", data: "Данные и память", help: "Помощь" };
+  const b = $("stBody"), T = { fx: "Эффект профиля", bub: "Цвет сообщений", frame: "Рамка аватара", font: "Шрифт имени", ncol: "Цвет имени", main: "Настройки", edit: "Мой профиль", color: "Цвет профиля", status: "Эмодзи-статус", wear: "Надеть подарок", privacy: "Конфиденциальность", look: "Оформление", notif: "Уведомления и звуки", data: "Данные и память", help: "Помощь" };
   $("stTitle").textContent = T[stPage] || "Настройки"; $("stBack").hidden = stPage === "main";
   const pv = S.pv || { num: 1, gifts: 1, trade: 1 }, wearG = S.wear && S.inv.includes(S.wear) ? giftOf(S.wear) : null, pc = PCOLORS[+S.pcolor];
   if (stPage === "main") {
     b.innerHTML = `<button class="st-me" data-go="edit"><span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><span><b>${nameHtml(S, esc(S.dname || (S.agram ? S.agram : "Без имени")))} ${wearG ? `<img src="${wearG.img}" alt="">` : S.estatus ? esc(S.estatus) : ""}</b><small>${okNum(S.num) ? esc(S.num) + " · " : ""}${S.agram ? "@" + esc(S.agram) : "юзернейм не указан"}</small></span><em class="st-chev">›</em></button>
-      <div class="st-grp">${stRow("✏️", "#2ea6ff", "Мой профиль", "Имя, о себе, день рождения", "edit")}${stRow("🎨", "#e0578f", "Цвет профиля", wearG ? "Надет подарок" : pc ? pc[2] : "Без цвета", "color")}${stRow("😀", "#f0903c", "Эмодзи-статус", S.estatus || "Нет", "status")}${stRow("🖼", "#d4a72c", "Рамка аватара", (FRAMES.find(f => f[0] === (S.frame || "none")) || FRAMES[0])[1], "frame")}${stRow("🔤", "#30c7d7", "Шрифт имени", (FONTS.find(f => f[0] === (S.font || "inter")) || FONTS[0])[1], "font")}${stRow("🌈", "#e15052", "Цвет имени", (NCOLORS.find(f => f[0] === (S.ncol || "none")) || NCOLORS[0])[1], "ncol")}${stRow("🎁", "#9a6bd8", "Надеть подарок", wearG ? esc(wearG.n) + (wearG.num ? " #" + wearG.num : "") : "Не надет", "wear")}${stRow("📞", "#4fb35b", "Мои номера", (S.nums || []).length + " шт.", "nums")}</div>
+      <div class="st-grp">${stRow("✏️", "#2ea6ff", "Мой профиль", "Имя, о себе, день рождения", "edit")}${stRow("🎨", "#e0578f", "Цвет профиля", wearG ? "Надет подарок" : pcOf(S) ? pcOf(S)[2] : "Без цвета", "color")}${stRow("😀", "#f0903c", "Эмодзи-статус", S.estatus || "Нет", "status")}${stRow("🖼", "#d4a72c", "Рамка аватара", (FRAMES.find(f => f[0] === (S.frame || "none")) || FRAMES[0])[1], "frame")}${stRow("🔤", "#30c7d7", "Шрифт имени", (FONTS.find(f => f[0] === (S.font || "inter")) || FONTS[0])[1], "font")}${stRow("✨", "#9a6bd8", "Эффект профиля", (FX.find(f => f[0] === (S.fx || "none")) || FX[0])[1], "fx")}${stRow("💬", "#30c7d7", "Цвет сообщений в чате", (BUBBLES.find(b => b[0] === (S.bub || "")) || BUBBLES[0])[1], "bub")}${stRow("🌈", "#e15052", "Цвет имени", (NCOLORS.find(f => f[0] === (S.ncol || "none")) || NCOLORS[0])[1], "ncol")}${stRow("🎁", "#9a6bd8", "Надеть подарок", wearG ? esc(wearG.n) + (wearG.num ? " #" + wearG.num : "") : "Не надет", "wear")}${stRow("📞", "#4fb35b", "Мои номера", (S.nums || []).length + " шт.", "nums")}</div>
       <div class="st-grp">${stRow("🔒", "#8e8e93", "Конфиденциальность", "", "privacy")}${stRow("🌓", "#30c7d7", "Оформление", APP.theme === "dark" ? "Тёмная тема" : APP.theme === "light" ? "Светлая тема" : "Как в системе", "look")}${stRow("🔔", "#e15052", "Уведомления и звуки", "", "notif")}${stRow("💾", "#4fb35b", "Данные и память", "", "data")}</div>
       <div class="st-grp">${stRow("🎟", "#f0903c", "Промокод", "Звёзды и подарки по коду", "promo")}${stRow("❓", "#2ea6ff", "Помощь", "Как всё работает", "help")}</div>
       ${S.acc || (NET && NET.acc) ? `<div class="st-grp"><button class="st-row st-out" data-go="logout"><span><b>Выйти из аккаунта</b></span></button></div>` : ""}
@@ -2294,10 +2337,11 @@ function drawSettings() {
     $("stSave").addEventListener("click", () => { S.dname = $("stName").value.trim().slice(0, 32); S.bio = $("stBio").value.trim().slice(0, 120); S.bday = $("stBday").value || "";
       save(); render(); toast("✅ Профиль сохранён", "w"); haptic("success"); stPage = "main"; drawSettings(); if ($("profile").classList.contains("show")) openProfile(); });
   } else if (stPage === "color") {
-    const prev = wearG && wearG.bd ? `radial-gradient(80% 65% at 50% 32%, ${wearG.bd.c1}, ${wearG.bd.c2})` : pc ? `radial-gradient(90% 70% at 50% 30%, ${pc[0]}, ${pc[1]})` : "var(--s2)";
+    const prev = wearG && wearG.bd ? `radial-gradient(80% 65% at 50% 32%, ${wearG.bd.c1}, ${wearG.bd.c2})` : pcOf(S) ? `radial-gradient(90% 70% at 50% 30%, ${pcOf(S)[0]}, ${pcOf(S)[1]})` : pc ? `radial-gradient(90% 70% at 50% 30%, ${pc[0]}, ${pc[1]})` : "var(--s2)";
     b.innerHTML = `<div class="st-prev" style="background:${prev}"><div class="st-pat">${(wearG && wearG.sym ? wearG.sym.e : S.pemoji || "").repeat(14).match(/./gu) ? Array.from({ length: 14 }, () => `<i>${esc(wearG && wearG.sym ? wearG.sym.e : S.pemoji || "")}</i>`).join("") : ""}</div><span class="av">${avHtml(S.avImg, S.av)}</span><b>${esc(S.dname || S.agram || "Имя")}</b><small>${wearG ? "надет подарок — цвет из него" : "так выглядит твой профиль"}</small></div>
       ${wearG ? '<p class="st-note">Сейчас надет подарок — он задаёт фон профиля. Сними его в «Надеть подарок», чтобы выбрать цвет.</p>' : ""}
-      <h4 class="st-h">Цвет</h4><div class="st-colors"><button data-pc="-1" class="${+S.pcolor < 0 ? "on" : ""}" style="background:var(--s2)">✕</button>${PCOLORS.map(([a, c, n], i) => `<button data-pc="${i}" class="${+S.pcolor === i ? "on" : ""}" style="background:linear-gradient(135deg,${a},${c})" title="${n}"></button>`).join("")}</div>
+      <h4 class="st-h">Свой цвет</h4><div class="st-cus"><label><input type="color" id="stC1" value="${esc((S.pcus || [])[0] || "#2ea6ff")}"><span>Цвет 1</span></label><label><input type="color" id="stC2" value="${esc((S.pcus || [])[1] || "#9a6bd8")}"><span>Цвет 2</span></label><button class="abtn ${+S.pcolor === -2 ? "on" : ""}" id="stCus">${+S.pcolor === -2 ? "✓ Свой цвет" : "Применить"}</button></div>
+      <h4 class="st-h">Готовые цвета</h4><div class="st-colors"><button data-pc="-1" class="${+S.pcolor === -1 || !isFinite(+S.pcolor) ? "on" : ""}" style="background:var(--s2)">✕</button>${PCOLORS.map(([a, c, n], i) => `<button data-pc="${i}" class="${+S.pcolor === i ? "on" : ""}" style="background:linear-gradient(135deg,${a},${c})" title="${n}"></button>`).join("")}</div>
       <h4 class="st-h">Узор на фоне</h4><div class="st-emo"><button data-pe="" class="${S.pemoji ? "" : "on"}">✕</button>${PEMOJI.map(e => `<button data-pe="${e}" class="${S.pemoji === e ? "on" : ""}">${e}</button>`).join("")}</div>`;
   } else if (stPage === "frame" || stPage === "font" || stPage === "ncol") {
     const me = { font: S.font, ncol: S.ncol }, nm = esc(S.dname || S.agram || "Твоё имя");
@@ -2305,6 +2349,13 @@ function drawSettings() {
     if (stPage === "frame") b.innerHTML = pv + `<div class="st-frs">${FRAMES.map(([id, n]) => `<button data-sfr="${id}" class="${(S.frame || "none") === id ? "on" : ""}${hasUnl("frame", id) ? "" : " lock"}"><span class="av fav fr-${id}">${avHtml(S.avImg, S.av)}</span><small>${n}</small></button>`).join("")}</div>`;
     else if (stPage === "font") b.innerHTML = pv + `<div class="st-fts">${FONTS.map(([id, n]) => `<button data-sft="${id}" class="${(S.font || "inter") === id ? "on" : ""}${hasUnl("font", id) ? "" : " lock"}"><b>${nameHtml({ font: id, ncol: S.ncol }, nm)}</b><small>${n}</small></button>`).join("")}</div>`;
     else b.innerHTML = pv + `<div class="st-fts">${NCOLORS.map(([id, n]) => `<button data-snc="${id}" class="${(S.ncol || "none") === id ? "on" : ""}${hasUnl("ncol", id) ? "" : " lock"}"><b>${nameHtml({ font: S.font, ncol: id }, nm)}</b><small>${n}</small></button>`).join("")}</div>`;
+  } else if (stPage === "fx") {
+    const pc0 = pcOf(S), bg = pc0 ? `radial-gradient(90% 70% at 50% 30%, ${pc0[0]}, ${pc0[1]})` : "linear-gradient(160deg,#2a2a2e,#121214)";
+    b.innerHTML = `<div class="st-prev fxprev" style="background:${bg}">${fxHtml(S.fx)}<span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><b>${nameHtml(S, esc(S.dname || S.agram || "Имя"))}</b><small>анимация на фоне профиля</small></div>
+      <div class="st-fxs">${FX.map(([id, n, e]) => `<button data-sfx="${id}" class="${(S.fx || "none") === id ? "on" : ""}${hasUnl("fx", id) ? "" : " lock"}"><span>${id === "none" ? "✕" : id === "matrix" ? "01" : id === "fireflies" ? "✦" : e}</span><small>${n}</small></button>`).join("")}</div>`;
+  } else if (stPage === "bub") {
+    b.innerHTML = `<p class="st-note" style="margin-top:0">Твои сообщения в чате будут этого цвета — их увидят все игроки.</p>
+      <div class="st-bubs">${BUBBLES.map(([c, n]) => `<button data-sbub="${c}" class="${(S.bub || "") === c ? "on" : ""}"><span class="bb" style="background:${c || "var(--ac)"}">Привет!</span><small>${n}</small></button>`).join("")}</div>`;
   } else if (stPage === "status") {
     b.innerHTML = `<p class="st-note">Эмодзи рядом с твоим именем — как статус в Telegram.${wearG ? " Сейчас вместо него показывается надетый подарок." : ""}</p>
       <div class="st-emo big"><button data-es="" class="${S.estatus ? "" : "on"}">✕</button>${ESTATUS.map(e => `<button data-es="${e}" class="${S.estatus === e ? "on" : ""}">${e}</button>`).join("")}</div>`;
@@ -2339,7 +2390,7 @@ $("stX").addEventListener("click", () => $("settings").classList.remove("show"))
 $("stBack").addEventListener("click", () => { stPage = "main"; drawSettings(); haptic("tick"); });
 $("settings").addEventListener("click", e => {
   if (e.target === $("settings")) { $("settings").classList.remove("show"); return; }
-  const t = e.target.closest("[data-go],[data-pc],[data-pe],[data-es],[data-wear],[data-ac],[data-tog],[data-sfr],[data-sft],[data-snc],.st-seg button"); if (!t) return; const d = t.dataset;
+  const t = e.target.closest("[data-go],[data-pc],[data-pe],[data-es],[data-wear],[data-ac],[data-tog],[data-sfr],[data-sft],[data-snc],[data-sfx],[data-sbub],#stCus,.st-seg button"); if (!t) return; const d = t.dataset;
   const done = (msg) => { save(); render(); drawSettings(); haptic("tick"); if (msg) toast(msg, "w"); if ($("profile").classList.contains("show")) openProfile(); };
   if (d.go) { const g = d.go;
     if (g === "nums") { $("settings").classList.remove("show"); openNums(); return; }
@@ -2352,6 +2403,9 @@ $("settings").addEventListener("click", e => {
     if (g === "resetapp") { APP = { theme: "dark", accent: "#2ea6ff", fs: 100, anim: 1, hap: 1, nTr: 1, nSale: 1 }; saveApp(); drawSettings(); toast("Оформление сброшено"); return; }
     stPage = g; drawSettings(); haptic("tick"); $("stBody").scrollTop = 0; return; }
   const locked = (k, id) => { if (hasUnl(k, id)) return false; toast("🔒 Эксклюзив — его выдаёт только админ", "l"); haptic("error"); return true; };
+  if (d.sfx) { if (locked("fx", d.sfx)) return; S.fx = d.sfx; return done(); }
+  if (d.sbub !== undefined) { S.bub = d.sbub; return done(); }
+  if (t.id === "stCus") { S.pcus = [$("stC1").value, $("stC2").value].map(c => okHex(c) ? c : "#2ea6ff"); S.pcolor = -2; return done("🎨 Свой цвет профиля"); }
   if (d.sfr) { if (locked("frame", d.sfr)) return; S.frame = d.sfr; return done(); }
   if (d.sft) { if (locked("font", d.sft)) return; S.font = d.sft; return done(); }
   if (d.snc) { if (locked("ncol", d.snc)) return; S.ncol = d.snc; return done(); }
@@ -2487,19 +2541,20 @@ try { CH.seen = +localStorage.getItem("upg_ch_seen") || 0; } catch (e) {}
 function chatMsgs() {
   const P = window.__pub || {}, hide = (GCFG && GCFG.chatHide) || {}, out = [];
   for (const [u, p] of Object.entries(P)) { if (!p || !p.m || typeof p.m !== "object") continue;
-    for (const [id, m] of Object.entries(p.m)) if (m && typeof m.t === "string" && m.t.trim() && !hide[u + "_" + id]) out.push({ id, u, t: m.t.slice(0, 200), at: +m.at || 0, p }); }
+    const clr = +((GCFG || {}).chatClearAt) || 0;
+    for (const [id, m] of Object.entries(p.m)) if (m && typeof m.t === "string" && m.t.trim() && !hide[u + "_" + id] && (+m.at || 0) > clr) out.push({ id, u, t: m.t.slice(0, 200), at: +m.at || 0, p }); }
   return out.sort((a, b) => a.at - b.at).slice(-150);
 }
 const hhmm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
 function drawChat(scroll) {
   const L = chatMsgs(), el = $("chList"), atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 80, me = NET.uid;
-  const onl = Object.keys((window.__mk || {}).onl || {}).length; $("chOn").textContent = "";
+  const G = GCFG || {}; $("chOn").textContent = G.chatOff ? "⛔ выключен" : +G.chatSlow ? "🐢 раз в " + G.chatSlow + " с" : "";
   if (!NET.ready) { el.innerHTML = '<div class="gempty"><span class="ic">💬</span><b>Подключение…</b><p>Чат работает онлайн</p></div>'; return; }
   let prevU = "", prevDay = "";
   el.innerHTML = L.length ? L.map(m => { const mine = m.u === me, p = m.p, day = new Date(m.at).toDateString(), first = m.u !== prevU || day !== prevDay;
     const sep = day !== prevDay ? `<div class="ch-day">${new Date(m.at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</div>` : ""; prevU = m.u; prevDay = day;
     const nm = nameHtml({ font: p.ft, ncol: p.nc }, esc(p.n || p.u || "игрок")) + markHtml(MARKS[m.u]);
-    return sep + `<div class="ch-m${mine ? " me" : ""}${first ? " first" : ""}">${mine ? "" : `<span class="ch-av fav fr-${esc(p.f || "none")}">${first ? esc(p.av || "🙂") : ""}</span>`}<div class="ch-b">${first && !mine ? `<b>${nm}</b>` : ""}<span>${esc(m.t)}</span><i>${hhmm(m.at)}</i>${IS_ADM && !mine ? `<button class="ch-del" data-del="${esc(m.u + "_" + m.id)}">✕</button>` : ""}</div></div>`; }).join("")
+    return sep + `<div class="ch-m${mine ? " me" : ""}${first ? " first" : ""}">${mine ? "" : `<span class="ch-av fav fr-${esc(p.f || "none")}">${first ? esc(p.av || "🙂") : ""}</span>`}<div class="ch-b" style="${mine ? (okHex(S.bub) ? "background:" + S.bub : "") : okHex(p.bc) ? `background:color-mix(in srgb, ${p.bc} 35%, var(--s1))` : ""}">${first && !mine ? `<b>${nm}</b>` : ""}<span>${esc(m.t)}</span><i>${hhmm(m.at)}</i>${IS_ADM && !mine ? `<button class="ch-del" data-del="${esc(m.u + "_" + m.id)}">✕</button>` : ""}</div></div>`; }).join("")
     : '<div class="gempty"><span class="ic">💬</span><b>Пока тихо</b><p>Напиши первое сообщение — его увидят все игроки</p></div>';
   if (scroll || atBottom) el.scrollTop = el.scrollHeight;
   const newest = L.length ? L[L.length - 1].at : 0;
@@ -2511,7 +2566,8 @@ $("chForm").addEventListener("submit", async e => {
   e.preventDefault(); const inp = $("chIn"), t = inp.value.trim().slice(0, 200); if (!t) return;
   if (!NET.ready) { toast("Нет связи", "l"); return; }
   if (MYBLOCK && (!MYBLOCK.until || MYBLOCK.until > Date.now())) { toast("Ты заблокирован", "l"); return; }
-  if (Date.now() - CH.last < 2500) { toast("Не так быстро 🙂"); return; }
+  if ((GCFG || {}).chatOff && !IS_ADM) { toast("💬 Чат временно выключен админом", "l"); return; }
+  const slow = Math.max(2500, (+((GCFG || {}).chatSlow) || 0) * 1000); if (Date.now() - CH.last < slow) { toast(slow > 2500 ? "🐢 Медленный режим: раз в " + Math.round(slow / 1000) + " с" : "Не так быстро 🙂"); return; }
   CH.last = Date.now(); inp.value = "";
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mine = ((window.__pub || {})[NET.uid] || {}).m || {}, upd = { ["m/" + id]: { t, at: Date.now() } };
   const old = Object.entries(mine).sort((a, b) => (+a[1].at || 0) - (+b[1].at || 0)); for (const [k] of old.slice(0, Math.max(0, old.length - 14))) upd["m/" + k] = null;
@@ -3059,8 +3115,8 @@ $("nums").addEventListener("click", e => {
   // ---------- Публичная витрина (ник + подарки), чтобы другим было что выбрать в обмене ----------
   let pubLast = "";
   const pushPub = () => { if (!NET.ready || !NET.uid || ACC.switching) return;
-    const priv = S.pv || {}, o = { n: String(S.dname || S.agram || NET.acc || "").slice(0, 40), u: String(NET.acc || "").slice(0, 40), av: String(S.av || "🙂").slice(0, 8), inv: priv.gifts === 0 ? [] : S.inv.slice(0, 300), tr: priv.trade === 0 ? 0 : 1 }, j = JSON.stringify(o);
-    if (j === pubLast || !(o.n || o.u)) return; pubLast = j; NET.db.ref("pub/" + NET.uid).update({ ...o, f: String(S.frame || "none").slice(0, 12), nc: String(S.ncol || "none").slice(0, 12), ft: String(S.font || "inter").slice(0, 12), at: TS() }).catch(() => { pubLast = ""; }); };
+    const priv = S.pv || {}, o = { n: String(S.dname || S.agram || NET.acc || "").slice(0, 40), u: String(NET.acc || "").slice(0, 40), av: String(S.av || "🙂").slice(0, 8), inv: priv.gifts === 0 ? [] : S.inv.slice(0, 300), tr: priv.trade === 0 ? 0 : 1, f: String(S.frame || "none").slice(0, 12), nc: String(S.ncol || "none").slice(0, 12), ft: String(S.font || "inter").slice(0, 12), bc: okHex(S.bub) ? S.bub : "" }, j = JSON.stringify(o);
+    if (j === pubLast || !(o.n || o.u)) return; pubLast = j; NET.db.ref("pub/" + NET.uid).update({ ...o, at: TS() }).catch(() => { pubLast = ""; }); };
   setInterval(pushPub, 4000);
 
   // ---------- Кнопки ----------
@@ -3438,11 +3494,14 @@ $("nums").addEventListener("click", e => {
           <label>Рамка<select id="psFr"><option value="">— не менять —</option>${FRAMES.map(([id, n]) => `<option value="${id}" ${p.frame === id ? "selected" : ""}>${n}${isExcl("frame", id) ? " 💎" : ""}</option>`).join("")}</select></label>
           <label>Шрифт<select id="psFt"><option value="">— не менять —</option>${FONTS.map(([id, n]) => `<option value="${id}" ${p.font === id ? "selected" : ""}>${n}${isExcl("font", id) ? " 💎" : ""}</option>`).join("")}</select></label>
           <label>Цвет имени<select id="psNc"><option value="">— не менять —</option>${NCOLORS.map(([id, n]) => `<option value="${id}" ${p.ncol === id ? "selected" : ""}>${n}${isExcl("ncol", id) ? " 💎" : ""}</option>`).join("")}</select></label>
+          <label>Эффект профиля<select id="psFx"><option value="">— не менять —</option>${FX.map(([id, n]) => `<option value="${id}" ${p.fx === id ? "selected" : ""}>${n}${isExcl("fx", id) ? " 💎" : ""}</option>`).join("")}</select></label>
           <label>Эмодзи-статус<select id="psEs"><option value="">— не менять —</option><option value="-">✕ убрать</option>${ESTATUS.map(e => `<option value="${e}" ${p.estatus === e ? "selected" : ""}>${e}</option>`).join("")}</select></label>
           <button class="abtn" id="psGo">Установить игроку</button></div>
         <div class="arow"><div><label>💎 Эксклюзивы</label><small>Открой игроку — он сможет выбрать их сам в настройках</small></div></div>
-        <div class="pexcl">${["frame", "font", "ncol"].flatMap(k => EXCL[k].map(id => { const L = k === "frame" ? FRAMES : k === "font" ? FONTS : NCOLORS, n = (L.find(x => x[0] === id) || [0, id])[1], on = unl.includes(k + ":" + id);
-          return `<button data-ex="${k}:${id}" class="${on ? "on" : ""}">${k === "frame" ? "🖼" : k === "font" ? "🔤" : "🌈"} ${n}${on ? " ✓" : ""}</button>`; })).join("")}</div>
+        <div class="pexcl">${["frame", "font", "ncol", "fx"].flatMap(k => EXCL[k].map(id => { const L = k === "frame" ? FRAMES : k === "font" ? FONTS : k === "fx" ? FX : NCOLORS, n = (L.find(x => x[0] === id) || [0, id])[1], on = unl.includes(k + ":" + id);
+          return `<button data-ex="${k}:${id}" class="${on ? "on" : ""}">${k === "frame" ? "🖼" : k === "font" ? "🔤" : k === "fx" ? "✨" : "🌈"} ${n}${on ? " ✓" : ""}</button>`; })).join("")}</div>
+        <div class="arow"><div><label>✏️ Имя и «О себе»</label><small>Сейчас: ${esc(p.dname || "—")}${p.bio ? " · «" + esc(p.bio) + "»" : ""}</small></div></div>
+        <div class="pstyle"><label>Имя<input class="asearch" id="ppName" maxlength="32" value="${esc(p.dname || "")}" style="margin:0"></label><label>О себе<input class="asearch" id="ppBio" maxlength="120" value="${esc(p.bio || "")}" style="margin:0"></label><button class="abtn" id="ppGo">Изменить профиль</button></div>
         <i class="janc" id="j-look"></i><div class="arow"><div><label>Отметка</label><small>Видна всем рядом с юзом, как в Telegram</small></div><span class="seg" id="pmark">${[["", "Нет"], ["verified", "✓ Галочка"], ["admin", "ADMIN"], ["owner", "👑 OWNER"], ["scam", "SCAM"], ["fake", "FAKE"]].map(([k, l]) => `<button data-m="${k}" class="${cm === k ? "on" : ""}${k === "scam" || k === "fake" ? " red" : ""}">${l}</button>`).join("")}</span></div>
         <div class="arow ttlrow"><div><label>Титул</label><small>${titleOf(uid) ? "Сейчас: " + titleHtml(titleOf(uid)) : "Нет титула"}</small></div></div>
         <div class="ttled"><input class="asearch" id="ptT" maxlength="24" placeholder="Например: Модератор" value="${esc((titleOf(uid) || {}).t || "")}">
@@ -3467,9 +3526,10 @@ $("nums").addEventListener("click", e => {
       body.querySelector(".pnav").addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (b) { const t = $(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
       $("pluck").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; const v = +b.dataset.lv, ref = AN.db.ref("luck/" + uid);
         (v === 1 ? ref.remove() : ref.set(v)).then(() => { if (v === 1) delete LUCKS[uid]; else LUCKS[uid] = v; toast("🍀 Удача " + (p.name || "игрока") + ": " + b.textContent, "w"); haptic("success"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
-      $("psGo").addEventListener("click", () => { const g = { t: "setstyle" }; if ($("psFr").value) g.frame = $("psFr").value; if ($("psFt").value) g.font = $("psFt").value; if ($("psNc").value) g.ncol = $("psNc").value;
+      $("psGo").addEventListener("click", () => { const g = { t: "setstyle" }; if ($("psFr").value) g.frame = $("psFr").value; if ($("psFt").value) g.font = $("psFt").value; if ($("psNc").value) g.ncol = $("psNc").value; if ($("psFx").value) g.fx = $("psFx").value;
         if ($("psEs").value) g.estatus = $("psEs").value === "-" ? "" : $("psEs").value; if (Object.keys(g).length < 2) { toast("Выбери, что поменять", "l"); return; }
         grant(uid, g).then(() => { toast("🎨 Оформление отправлено", "w"); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
+      $("ppGo").addEventListener("click", () => grant(uid, { t: "setprof", dname: $("ppName").value.trim().slice(0, 32), bio: $("ppBio").value.trim().slice(0, 120) }).then(() => { toast("✏️ Профиль изменён", "w"); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l")));
       body.querySelector(".pexcl").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (!b) return; const [kind, id] = b.dataset.ex.split(":"), off = b.classList.contains("on");
         grant(uid, { t: "unl", kind, id, ...(off ? { off: 1 } : {}) }).then(() => { b.classList.toggle("on", !off); b.textContent = b.textContent.replace(" ✓", "") + (off ? "" : " ✓"); toast(off ? "Эксклюзив закрыт" : "💎 Эксклюзив открыт", off ? "" : "w"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
       $("pinv").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; const it = CAT[BY_KEY[b.dataset.k]]; grant(uid, { t: "remove", k: b.dataset.k }).then(() => toast("Забрано: " + it.n)).catch(err => toast("Ошибка: " + err.message, "l")); });
@@ -3617,6 +3677,15 @@ $("nums").addEventListener("click", e => {
         <input class="asearch" id="annIn" maxlength="140" placeholder="Текст: например «Сегодня в 20:00 раздача!»">
         <div class="ttlc" id="annC">${ANN_COLORS.map((c, i) => `<button data-c="${c}" style="background:${c}" class="${i === 0 ? "on" : ""}"></button>`).join("")}</div>
         <button class="abtn" id="annGo" style="width:100%;height:42px">Показать всем игрокам</button></div>
+      <div class="dbox"><div class="dbh"><b>🎁 Раздача</b><span class="pbadge">${P.length} игроков · ${on} онлайн</span></div>
+        <div class="rng" style="display:flex;gap:6px"><input id="gaSt" type="tel" inputmode="numeric" placeholder="Сколько ⭐ каждому" class="asearch" style="margin:0;flex:1"></div>
+        <div class="lk-seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button id="gaAll">⭐ Всем игрокам</button><button id="gaOn">⭐ Только онлайн</button></div>
+        <button class="abtn" id="gaGift" style="width:100%;height:40px">🎁 Подарить подарок всем…</button></div>
+      <div class="dbox"><div class="dbh"><b>💬 Чат</b><span class="pbadge ${CFG.chatOff ? "red" : "on"}">${CFG.chatOff ? "выключен" : "работает"}</span></div>
+        <div class="arow" style="margin:0"><div><label>Чат включён</label><small>Когда выключен — писать могут только админы</small></div><span class="st-tog${CFG.chatOff ? "" : " on"}" id="chTog"><i></i></span></div>
+        <small class="tgmut">Медленный режим — одно сообщение раз в:</small>
+        <div class="lk-seg" id="chSlow">${[[0, "Выкл"], [5, "5 с"], [15, "15 с"], [30, "30 с"], [60, "1 мин"]].map(([v, l]) => `<button data-sl="${v}" class="${(+CFG.chatSlow || 0) === v ? "on" : ""}">${l}</button>`).join("")}</div>
+        <button class="abtn red" id="chClr" style="width:100%;height:40px">🧹 Очистить чат для всех</button></div>
       <div class="dbox"><div class="dbh"><b>🔧 Техработы</b><span class="pbadge ${CFG.maint ? "red" : ""}">${CFG.maint ? "игра закрыта" : "игра открыта"}</span></div>
         <small class="tgmut">Игроки увидят экран «Идут технические работы». Админы играют как обычно.</small>
         <input class="asearch" id="mtT" maxlength="140" placeholder="Сообщение (необязательно)" value="${esc(CFG.maintMsg || "")}">
@@ -3630,9 +3699,41 @@ $("nums").addEventListener("click", e => {
     $("annGo").addEventListener("click", () => { const t = $("annIn").value.trim(); if (!t) { toast("Напиши текст объявления", "l"); return; }
       AN.db.ref("config/announce").set({ t, c: annC, id: Date.now().toString(36) }).then(() => { toast("📢 Объявление показано всем", "w"); haptic("success"); }).catch(er => toast("Ошибка: " + er.message, "l")); });
     if ($("annDel")) $("annDel").addEventListener("click", () => AN.db.ref("config/announce").remove().then(() => toast("Объявление убрано")).catch(er => toast("Ошибка: " + er.message, "l")));
+    const giveAll = async (onlyOn) => { const n = parseInt(String($("gaSt").value).replace(/\D/g, ""), 10); if (!(n > 0)) { toast("Введи сколько ⭐", "l"); return; }
+      const L = P.filter(p => !onlyOn || isOn(p)); if (!L.length) { toast("Нет игроков", "l"); return; }
+      let ok = 0; for (const p of L) { try { await grant(p.uid, { t: "stars", n }); ok++; } catch (e) {} } toast("🎁 ⭐ " + fmt(n) + " отправлено " + ok + " игрокам", "w"); haptic("success"); };
+    $("gaAll").addEventListener("click", () => giveAll(false)); $("gaOn").addEventListener("click", () => giveAll(true));
+    const showGA = () => { body.innerHTML = `<div class="arow"><label>🎁 Подарок всем (${P.length})</label><button class="abtn" id="gaBack">Отмена</button></div>`;
+      giftPicker(async it => { let ok = 0; for (const p of P) { for (const k of it.keys) { try { await grant(p.uid, { t: "give", k }); } catch (e) {} } ok++; } toast("🎁 " + it.label + " → " + ok + " игрокам", "w"); haptic("success"); draw(); }, "Подарок получат все игроки", showGA);
+      $("gaBack").addEventListener("click", () => draw()); };
+    $("gaGift").addEventListener("click", showGA);
+    $("chTog").addEventListener("click", () => AN.db.ref("config/chatOff").set(CFG.chatOff ? null : true).then(() => toast(CFG.chatOff ? "💬 Чат включён" : "⛔ Чат выключен")).catch(er => toast("Ошибка: " + er.message, "l")));
+    $("chSlow").addEventListener("click", e => { const b = e.target.closest("[data-sl]"); if (b) AN.db.ref("config/chatSlow").set(+b.dataset.sl || null).then(() => toast("🐢 Медленный режим: " + b.textContent)); });
+    $("chClr").addEventListener("click", e => { const b = e.currentTarget; if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Точно очистить?"; return; }
+      AN.db.ref("config/chatClearAt").set(Date.now()).then(() => { toast("🧹 Чат очищен"); draw(); }).catch(er => toast("Ошибка: " + er.message, "l")); });
     $("mtGo").addEventListener("click", () => { const on = !CFG.maint;
       AN.db.ref("config").update({ maint: on ? true : null, maintMsg: ($("mtT").value || "").trim().slice(0, 140) || null }).then(() => toast(on ? "🔧 Игра закрыта на техработы" : "✅ Игра открыта", on ? "l" : "w")).catch(er => toast("Ошибка: " + er.message, "l")); });
     clearTimeout(drawDash.t); drawDash.t = setTimeout(() => { if (tab === "dash" && adm.classList.contains("show") && !document.activeElement.matches("input")) draw(); }, 15000);
+  }
+  function drawShopAdm() {
+    if (!adminReady()) return;
+    const sc = Object.assign({ sale: 0, hide: {}, hot: {} }, CFG.shop || {}), br = CFG.brand || {}, q0 = (drawShopAdm.q || "").toLowerCase();
+    const L = CAT.filter(it => !q0 || it.n.toLowerCase().includes(q0)).slice(0, 120);
+    body.innerHTML = `<h4 class="asec">🏷 Название и логотип игры</h4>
+      <div class="pstyle"><label>Название<input class="asearch" id="brN" maxlength="20" placeholder="UPGRADER" value="${esc(br.name || "")}" style="margin:0"></label><label>Эмодзи-логотип<input class="asearch" id="brE" maxlength="4" placeholder="🎁" value="${esc(br.emoji || "")}" style="margin:0"></label><button class="abtn" id="brGo">Сохранить для всех</button></div>
+      <h4 class="asec">🔥 Распродажа в магазине</h4>
+      <div class="arow"><div><label>${+sc.sale ? "Скидка −" + sc.sale + "% на все подарки" : "Без скидки"}</label><small>Игроки видят старую цену зачёркнутой</small></div></div>
+      <div class="lk-seg" id="saSale">${[0, 10, 20, 30, 50, 70].map(v => `<button data-sale="${v}" class="${(+sc.sale || 0) === v ? "on" : ""}">${v ? "−" + v + "%" : "Нет"}</button>`).join("")}</div>
+      <h4 class="asec">🎁 Подарки в магазине</h4>
+      <p class="ainfo">🔥 — «Хит» (наверху списка), 🙈 — скрыть из магазина.</p>
+      <input class="asearch" id="saQ" placeholder="Поиск подарка" value="${esc(drawShopAdm.q || "")}">
+      <div class="salist">${L.map(it => `<div class="mk-row${sc.hide[it.k] ? " dim" : ""}"><span class="mk-th"><img src="${it.img}" alt=""></span><div class="dm"><b>${esc(it.n)}</b><small>⭐ ${fmt(it.v)}${sc.hide[it.k] ? " · скрыт" : ""}${sc.hot[it.k] ? " · 🔥 хит" : ""}</small></div><div class="bt" style="flex-direction:row"><button class="sec ${sc.hot[it.k] ? "on" : ""}" data-hot="${it.k}">🔥</button><button class="sec ${sc.hide[it.k] ? "on" : ""}" data-hide="${it.k}">🙈</button></div></div>`).join("")}</div>`;
+    const upd = (patch, msg) => AN.db.ref("config").update(patch).then(() => { if (msg) toast(msg, "w"); haptic("tick"); }).catch(er => toast("Ошибка: " + er.message, "l"));
+    $("brGo").addEventListener("click", () => upd({ "brand/name": $("brN").value.trim().slice(0, 20) || null, "brand/emoji": $("brE").value.trim().slice(0, 4) || null }, "🏷 Сохранено для всех игроков"));
+    $("saSale").addEventListener("click", e => { const b = e.target.closest("[data-sale]"); if (b) upd({ "shop/sale": +b.dataset.sale || null }, +b.dataset.sale ? "🔥 Распродажа −" + b.dataset.sale + "%" : "Скидка убрана"); });
+    $("saQ").addEventListener("input", e => { drawShopAdm.q = e.target.value; clearTimeout(drawShopAdm.t); drawShopAdm.t = setTimeout(() => { draw(); const i = $("saQ"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); });
+    body.querySelector(".salist").addEventListener("click", e => { const b = e.target.closest("[data-hot],[data-hide]"); if (!b) return;
+      const [kind, k] = b.dataset.hot ? ["hot", b.dataset.hot] : ["hide", b.dataset.hide], on = !!sc[kind][k]; upd({ ["shop/" + kind + "/" + k]: on ? null : true }); });
   }
   function drawCasAdm() {
     if (!adminReady()) return;
@@ -3685,6 +3786,7 @@ $("nums").addEventListener("click", e => {
     if (tab === "dash") { drawDash(); return; }
     if (tab === "mkt") { drawMktAdm(); return; }
     if (tab === "cas") { drawCasAdm(); return; }
+    if (tab === "shopa") { drawShopAdm(); return; }
     if (tab === "players") { drawPlayers(); return; }
     if (tab === "promo") { drawPromo(); return; }
     if (tab === "titles") { drawTitles(); return; }
