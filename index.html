@@ -1165,7 +1165,7 @@ body.upmode .ih h2{font-size:0 !important}body.upmode .ih h2::before{content:"В
 .fx-fireflies i{color:#fff68a;text-shadow:0 0 8px #ffe94d,0 0 16px #ffe94d;font-size:14px !important}
 .fx-matrix i{color:#3cff6a;font-family:ui-monospace,monospace !important;text-shadow:0 0 6px #3cff6a;animation-duration:3s !important}
 .fx-rain i{opacity:.5;animation-duration:1.6s !important}
-.pfhero>*:not(.pfx){position:relative;z-index:1}
+.pfhero>:not(.pfx,.ph-ring,.ph-glow,.ph-pat,.ph-orbit,template){position:relative;z-index:1}
 .fxprev{position:relative;overflow:hidden;min-height:170px}.fxprev .pfx i{top:-20px}
 .st-fxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.st-fxs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:var(--s1);color:var(--tx);position:relative}
 .st-fxs button span{font-size:26px;height:32px;display:grid;place-items:center}.st-fxs small{font-size:11.5px;color:var(--mut)}.st-fxs button.on{outline:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--s1))}
@@ -2136,7 +2136,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1798903125", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
+  const BUILD = "1798904716", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
