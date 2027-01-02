@@ -1180,6 +1180,90 @@ body.upmode .ih h2{font-size:0 !important}body.upmode .ih h2::before{content:"В
 .sg-old{color:var(--mut);font-size:11px;margin-top:2px}.sgift.hot{box-shadow:inset 0 0 0 1.5px #ff6b3d}
 .salist .mk-row.dim{opacity:.5}.salist .bt button.sec.on{background:var(--ac) !important;color:#fff !important}
 </style>
+<style>
+/* ===== v3: стили интерфейса ===== */
+html:not(.light)[data-skin=midnight]{--bg:#070b1a;--s1:#10163a;--s2:#19214a;--s3:#232c5a;--line:#252f60}
+html:not(.light)[data-skin=neon]{--bg:#07020f;--s1:#140b29;--s2:#1f1040;--s3:#2a1652;--line:#2e1a5a}
+html:not(.light)[data-skin=ocean]{--bg:#02141a;--s1:#08252d;--s2:#0e3540;--s3:#14434f;--line:#15485a}
+html:not(.light)[data-skin=forest]{--bg:#05120a;--s1:#0c2213;--s2:#15321d;--s3:#1d4127;--line:#1f4529}
+html:not(.light)[data-skin=sakura]{--bg:#170b11;--s1:#27141d;--s2:#3a1e2c;--s3:#4a2739;--line:#4d2a3c}
+html:not(.light)[data-skin=luxe]{--bg:#0d0a04;--s1:#1c170c;--s2:#2b2312;--s3:#3a2f19;--line:#3d321c}
+html:not(.light)[data-skin=neon] .tabbar{background:rgba(14,6,30,.9)}
+html:not(.light)[data-skin=midnight] .tabbar{background:rgba(9,13,34,.9)}
+html:not(.light)[data-skin=ocean] .tabbar{background:rgba(3,22,28,.9)}
+html:not(.light)[data-skin=forest] .tabbar{background:rgba(6,20,11,.9)}
+html:not(.light)[data-skin=sakura] .tabbar{background:rgba(25,12,18,.9)}
+html:not(.light)[data-skin=luxe] .tabbar{background:rgba(15,12,5,.9)}
+html.bgfx body,html.bgfx .adm.page{background-image:radial-gradient(70% 45% at 10% -5%,color-mix(in srgb,var(--ac) 17%,transparent),transparent 70%),radial-gradient(60% 40% at 105% 105%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 70%);background-attachment:fixed}
+html.nolbl .tabbar button span{display:none}
+html.cmp .grid,html.cmp .sgrid,html.cmp #shopGrid{gap:6px !important}
+html.cmp .st-row{padding-top:7px;padding-bottom:7px}
+html.cmp .tgwall{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+html.hidebal .pg-bal,html.hidebal .pfbal b,html.hidebal .tgstats>div:first-child b{filter:blur(7px);transition:filter .2s}
+html.hidebal .pg-bal:hover,html.hidebal .pg-bal:active{filter:none}
+/* таббар: светящаяся «таблетка» под активной вкладкой */
+.tabbar button.on::before{content:"";position:absolute;top:6px;left:50%;width:46px;height:30px;margin-left:-23px;border-radius:15px;background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 30%,transparent);z-index:-1;animation:tbPill .25s ease}
+@keyframes tbPill{from{transform:scaleX(.4);opacity:0}}
+.adm.page .sh-h h3{background:linear-gradient(90deg,var(--tx) 30%,color-mix(in srgb,var(--ac) 70%,var(--tx)));-webkit-background-clip:text;background-clip:text;color:transparent !important}
+html.noanim .go::after{display:none}
+/* анимации имени */
+.na-glow{text-shadow:0 0 10px color-mix(in srgb,var(--ac) 80%,#fff),0 0 24px color-mix(in srgb,var(--ac) 55%,transparent)}
+.na-shimmer{-webkit-mask-image:linear-gradient(100deg,#000 35%,rgba(0,0,0,.35) 50%,#000 65%);mask-image:linear-gradient(100deg,#000 35%,rgba(0,0,0,.35) 50%,#000 65%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:naSh 2.4s linear infinite}
+@keyframes naSh{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.na-pulse{display:inline-block;animation:naPu 1.8s ease-in-out infinite}@keyframes naPu{50%{transform:scale(1.08)}}
+.na-wave{display:inline-block;animation:naWv 2.6s ease-in-out infinite}@keyframes naWv{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+.na-bounce{display:inline-block;animation:naBn 1.3s ease-in-out infinite}@keyframes naBn{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}55%{transform:translateY(0)}}
+.na-glitch{display:inline-block;position:relative;animation:naGl 2.2s steps(1) infinite}
+@keyframes naGl{0%,86%,100%{text-shadow:none;transform:none}88%{text-shadow:2px 0 #ff2bd6,-2px 0 #2bf0ff;transform:translateX(1px)}91%{text-shadow:-2px 0 #ff2bd6,2px 0 #2bf0ff;transform:translateX(-1px) skewX(6deg)}94%{text-shadow:1px 1px #ff2bd6,-1px -1px #2bf0ff;transform:none}}
+/* анимации аватара */
+.aa-float{animation:aaF 3s ease-in-out infinite}@keyframes aaF{50%{transform:translateY(-7px)}}
+.aa-pulse{animation:aaP 2s ease-in-out infinite}@keyframes aaP{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--ac) 30%,transparent),0 14px 40px rgba(0,0,0,.45)}}
+.aa-tilt{animation:aaT 3.2s ease-in-out infinite}@keyframes aaT{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.aa-glow{animation:aaG 2.4s ease-in-out infinite}@keyframes aaG{50%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ac) 90%,#fff)) brightness(1.1)}}
+.aa-beat{animation:aaB 1.3s ease-in-out infinite}@keyframes aaB{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.09)}30%{transform:scale(1.02)}}
+.aa-spin>*{animation:aaS 6s linear infinite}@keyframes aaS{to{transform:rotate(360deg)}}
+html.noanim [class*=" aa-"],html.noanim [class*=" na-"]{animation:none !important}
+.ph-mood{position:relative;display:inline-block;margin-top:6px;padding:4px 12px;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-size:13.5px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ph-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.ph-badges span{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 6px;border-radius:14px;background:color-mix(in srgb,var(--ac) 14%,var(--s2));font-size:13px;font-weight:600}
+.ph-badges i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--s1);font-size:13px}
+.st-moods{display:flex;flex-wrap:wrap;gap:8px}.st-moods button{padding:8px 12px;border-radius:16px;background:var(--s1);color:var(--tx);font-size:14px}.st-moods button.on{outline:2px solid var(--ac)}
+.st-skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}.st-skins button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;background:var(--s1);color:var(--tx)}
+.st-skins span{position:relative;display:flex;flex-direction:column;gap:4px;justify-content:flex-end;width:100%;height:58px;padding:6px;border-radius:10px;box-sizing:border-box;border:1px solid rgba(255,255,255,.08)}
+.st-skins span i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}.st-skins span i:nth-child(1){width:60%}.st-skins span i:nth-child(3){width:80%}
+.st-skins small{font-size:12px;color:var(--mut)}.st-skins button.on{outline:2px solid var(--ac)}
+/* казино v3 */
+.cs-daily{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin-bottom:10px;border-radius:18px;background:linear-gradient(120deg,#f7971e,#ffd200,#f7971e);background-size:200% 100%;animation:bnMove 5s ease infinite;color:#2a1800;text-align:left;box-shadow:0 8px 26px rgba(247,151,30,.35)}
+.cs-daily .ic{font-size:34px;animation:aaB 1.6s ease-in-out infinite}.cs-daily b{display:block;font-size:16.5px}.cs-daily small{display:block;font-size:12.5px;opacity:.8}.cs-daily em{margin-left:auto;font-style:normal;font-weight:800;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.15);white-space:nowrap}
+.cs-daily.wait{background:var(--s1);color:var(--tx);box-shadow:none;animation:none}.cs-daily.wait .ic{animation:none;filter:grayscale(.6)}.cs-daily.wait em{background:var(--s2)}
+.cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}.cs-stats div{padding:9px 6px;border-radius:14px;background:var(--s1);text-align:center}.cs-stats small{display:block;color:var(--mut);font-size:11px}.cs-stats b{font-size:14px;white-space:nowrap}
+.cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.cs-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 6px 12px;border-radius:18px;background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;box-shadow:0 8px 22px color-mix(in srgb,var(--g1) 35%,transparent);transition:transform .12s}
+.cs-tile:active{transform:scale(.95)}.cs-tile .ic{font-size:38px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));animation:aaF 3s ease-in-out infinite}.cs-tile:nth-child(2) .ic{animation-delay:.5s}.cs-tile:nth-child(3) .ic{animation-delay:1s}
+.cs-tile b{font-size:16px}.cs-tile small{font-size:11px;opacity:.9;text-align:center;line-height:1.25}.cs-tile .tag{position:absolute;top:7px;right:7px;font-style:normal;font-size:9px;font-weight:800;padding:2px 5px;border-radius:6px;background:rgba(255,255,255,.9);color:#c0392b}
+.cs-tile.off{filter:grayscale(1);opacity:.5}
+.cs-card,.cs-tile{isolation:isolate}.cs-card::after,.cs-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);background-size:250% 100%;animation:csSh 4s ease-in-out infinite;pointer-events:none;z-index:-1}
+.cs-card{position:relative;overflow:hidden}@keyframes csSh{0%,55%{background-position:120% 0}100%{background-position:-120% 0}}
+.mn-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.mn-top div{padding:9px;border-radius:14px;background:var(--s1);text-align:center}.mn-top small{display:block;color:var(--mut);font-size:11.5px}.mn-top b{font-size:16px}
+.mn-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:420px;margin:0 auto 12px}
+.mn-grid button{aspect-ratio:1;border-radius:14px;background:var(--s2);font-size:26px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:transform .12s}
+.mn-grid.live button:not(:disabled){background:linear-gradient(160deg,var(--s3),var(--s2))}.mn-grid.live button:not(:disabled):active{transform:scale(.9)}
+.mn-grid button.ok{background:linear-gradient(160deg,#1f8f57,#35c27a);animation:mnPop .25s ease}.mn-grid button.bomb{background:#5a1d26}.mn-grid button.hit{background:#e0354f;animation:mnBoom .4s ease}.mn-grid button.dim{opacity:.45}
+@keyframes mnPop{50%{transform:scale(1.15)}}@keyframes mnBoom{20%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95) rotate(6deg)}}
+.mn-cnt button,.kr-auto button{flex:1}.mn-cash{background:linear-gradient(90deg,#1f8f57,#35c27a) !important}.mn-res.w{color:#4fd67a}.mn-res.l{color:#ff6b7f}
+.cn-stage{display:flex;flex-direction:column;align-items:center;padding:18px 0 6px;perspective:800px}
+.cn-coin{position:relative;width:130px;height:130px;transform-style:preserve-3d;transition:transform .6s}
+.cn-coin i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:62px;background:radial-gradient(circle at 35% 30%,#ffe58a,#f0b429 60%,#b7791f);box-shadow:inset 0 0 0 7px #d69e2e,0 12px 30px rgba(240,180,41,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cn-coin i.t{transform:rotateY(180deg)}.cn-coin.s-t{transform:rotateY(180deg)}
+.cn-coin.flip-h{animation:cnH 1.1s cubic-bezier(.2,.7,.3,1) forwards}.cn-coin.flip-t{animation:cnT 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cnH{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-70px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1800deg)}}
+@keyframes cnT{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-70px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1980deg)}}
+.cn-res{margin:12px 0 0;font-weight:700;font-size:17px}
+.cn-sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.cn-sides button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:16px;background:var(--s1);color:var(--tx);font-size:16px;font-weight:700}.cn-sides span{font-size:24px}.cn-sides button.on{background:color-mix(in srgb,var(--ac) 22%,var(--s1));outline:2px solid var(--ac)}
+.kr-wrap{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 0% 100%,#1b2a4a,#0b1020);margin-bottom:10px}.kr-wrap canvas{display:block;width:100%;height:auto}
+.kr-m{position:absolute;top:18%;left:0;right:0;text-align:center;font:900 46px/1 Inter,sans-serif;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5)}.kr-s{position:absolute;top:calc(18% + 54px);left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:13.5px;padding:0 10px}
+.kr-wrap.boom{background:radial-gradient(120% 90% at 50% 50%,#4a1420,#12060a)}.kr-wrap.boom .kr-m{color:#ff6b7f}.kr-wrap.won .kr-m{color:#4fd67a}
+.kr-cash{background:linear-gradient(90deg,#1f8f57,#35c27a) !important;animation:aaB 1.2s ease-in-out infinite}
+</style>
 <script>
 window.__errs = [];
 window.addEventListener("error", function (e) { try { var m = (e.message || "Ошибка") + (e.lineno ? " (" + e.lineno + ")" : ""); window.__errs.push(m); var b = document.getElementById("errbar"); if (!b) { b = document.createElement("div"); b.id = "errbar"; b.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#ff4d6a;color:#fff;font:600 13px system-ui;padding:10px 12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5)"; b.onclick = function () { b.remove(); }; document.body.appendChild(b); } b.textContent = "Ошибка в игре: " + m + " — сделай скриншот и отправь Claude"; } catch (x) {} });
@@ -1328,7 +1412,7 @@ const START_GIFT = "5170233102089322756";   // стартовый подарок
 const okAvImg = u => typeof u === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(u) && u.length < 40000;
 const okNum = n => typeof n === "string" && /^\+\d[\d ()\-]{6,22}$/.test(n);
 const avHtml = (img, av) => okAvImg(img) ? `<img class="avimg" src="${img}" alt="">` : esc(av || "🙂");
-const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "", dname: "", bio: "", bday: "", pcolor: -1, pemoji: "", estatus: "", wear: "", ncol: "none", unl: [], fx: "none", pcus: ["#2ea6ff", "#9a6bd8"], bub: "", pv: { num: 1, gifts: 1, trade: 1 } });
+const fresh = () => ({ inv: [START_GIFT], n: 0, w: 0, best: 0, bonusAt: 0, agram: "", stars: 0, av: "🙂", hist: [], joined: Date.now(), bestK: "", stk: [], esc: null, ban: "def", frame: "none", font: "inter", pins: [], avImg: "", g500: 0, nums: [], num: "", dname: "", bio: "", bday: "", pcolor: -1, pemoji: "", estatus: "", wear: "", ncol: "none", unl: [], fx: "none", pcus: ["#2ea6ff", "#9a6bd8"], bub: "", nanim: "none", aan: "none", mood: "", cst: { n: 0, wag: 0, won: 0, best: 0, big: 0 }, daily: 0, pv: { num: 1, gifts: 1, trade: 1 } });
 let pickT = null;   // выбранная вручную цель (mult = 0)
 let S = fresh(), sel = -1, mult = 2, spinning = false, rot = 0, shownPct = 0, lastFrom = null;
 
@@ -1661,6 +1745,8 @@ const pickAcc = d => { const o = {};
   for (const k of ["dname", "bio", "bday", "pemoji", "estatus", "wear", "ncol"]) if (typeof d[k] === "string") o[k] = d[k];
   if (typeof d.fx === "string") o.fx = d.fx; if (Array.isArray(d.pcus) && d.pcus.every(okHex)) o.pcus = d.pcus.slice(0, 2); if (typeof d.bub === "string" && (d.bub === "" || okHex(d.bub))) o.bub = d.bub;
   if (Array.isArray(d.unl)) o.unl = d.unl.filter(x => typeof x === "string").slice(0, 60);
+  for (const k of ["nanim", "aan", "mood"]) if (typeof d[k] === "string") o[k] = d[k]; if (isFinite(+d.daily)) o.daily = +d.daily;
+  if (d.cst && typeof d.cst === "object") o.cst = { n: +d.cst.n || 0, wag: +d.cst.wag || 0, won: +d.cst.won || 0, best: +d.cst.best || 0, big: +d.cst.big || 0 };
   if (isFinite(+d.pcolor)) o.pcolor = +d.pcolor; if (d.pv && typeof d.pv === "object") o.pv = { num: d.pv.num ? 1 : 0, gifts: d.pv.gifts ? 1 : 0, trade: d.pv.trade ? 1 : 0 };
   if (Array.isArray(d.hist)) o.hist = d.hist; if (Array.isArray(d.stk)) o.stk = d.stk; return o; };
 async function accSubmit() {
@@ -1840,7 +1926,19 @@ const fxHtml = id => { const f = FX.find(x => x[0] === id); if (!f || !f[2]) ret
 const isExcl = (kind, id) => (EXCL[kind] || []).includes(id);
 const hasUnl = (kind, id) => !isExcl(kind, id) || (Array.isArray(S.unl) && S.unl.includes(kind + ":" + id));
 const ncolCls = id => { const c = NCOLORS.find(x => x[0] === id); return c && c[2] ? ` ncol" style="--ng:${c[2]}` : ""; };
-const nameHtml = (p, txt) => `<span class="ufont${p.ncol && p.ncol !== "none" ? " ncol nc-" + esc(p.ncol) : ""}" style="--uf:${fontCss(p.font)};${(NCOLORS.find(x => x[0] === p.ncol) || [])[2] ? "--ng:" + NCOLORS.find(x => x[0] === p.ncol)[2] : ""}">${txt}</span>`;
+const NANIM = [["none", "Без анимации"], ["glow", "Свечение"], ["shimmer", "Блеск"], ["pulse", "Пульс"], ["wave", "Волна"], ["bounce", "Прыжок"], ["glitch", "Глитч"]];
+const AANIM = [["none", "Нет"], ["float", "Парение"], ["pulse", "Пульс"], ["tilt", "Покачивание"], ["glow", "Сияние"], ["beat", "Сердцебиение"], ["spin", "Вращение"]];
+const MOODS = ["🎮 Играю", "😴 Сплю", "💼 Работаю", "📚 Учусь", "🍕 Кушаю", "🎧 Слушаю музыку", "🔥 В ударе", "🍀 Ловлю удачу", "🎁 Собираю подарки", "💎 Коплю на редкость"];
+const cstOf = p => { const c = (p && p.cst) || {}; return { n: Math.floor(+c.n || 0), wag: Math.floor(+c.wag || 0), won: Math.floor(+c.won || 0), best: Math.round((+c.best || 0) * 100) / 100, big: Math.floor(+c.big || 0) }; };
+function badgesOf(p) {
+  const inv = Array.isArray(p.inv) ? p.inv : [], col = inv.filter(k => String(k).includes("#")).length, c = cstOf(p), days = p.joined ? (Date.now() - p.joined) / 864e5 : 0, B = [];
+  if (inv.length >= 10) B.push(["🎁", "Коллекционер", "10+ подарков"]); if (+p.value >= 100000) B.push(["👑", "Магнат", "подарки на ⭐ 100 000+"]);
+  if (col >= 1) B.push(["✨", "Улучшатель", "есть коллекционный подарок"]); if (col >= 10) B.push(["💎", "Знаток редкостей", "10+ коллекционных"]);
+  if (c.n >= 50) B.push(["🎰", "Завсегдатай", "50+ игр в казино"]); if (c.best >= 50) B.push(["🍀", "Везунчик", "выигрыш ×50 и больше"]); if (c.big >= 100000) B.push(["🐳", "Кит", "выиграл ⭐ 100 000 за раз"]);
+  if ((Array.isArray(p.nums) ? p.nums : []).length >= 3) B.push(["📞", "Номерной", "3+ номера"]); if (days >= 30) B.push(["🔥", "Ветеран", "в игре больше месяца"]);
+  return B;
+}
+const nameHtml = (p, txt) => `<span class="ufont${p.nanim && p.nanim !== "none" ? " na-" + esc(p.nanim) : ""}${p.ncol && p.ncol !== "none" ? " ncol nc-" + esc(p.ncol) : ""}" data-t="${String(txt).replace(/<[^>]*>/g, "").replace(/"/g, "&quot;")}" style="--uf:${fontCss(p.font)};${(NCOLORS.find(x => x[0] === p.ncol) || [])[2] ? "--ng:" + NCOLORS.find(x => x[0] === p.ncol)[2] : ""}">${txt}</span>`;
 const fontCss = id => (FONTS.find(f => f[0] === id) || FONTS[0])[2];
 let stOpen = false, pinSlot = -1;
 function styleHtml() {
@@ -1875,9 +1973,10 @@ function profileHtml(p, own) {
         return patE ? `<span class="gv-sym" style="${pos};font-size:${Math.round(sz * .8)}px;opacity:${Math.min(.45, op * 1.9)}">${esc(patE)}</span>` : `<img src="${patSrc}" alt="" style="${pos};opacity:${op}">`; }).join("")).join("")}</div>` : ""}
       <div class="ph-glow" style="${star && star.bd ? `background:radial-gradient(closest-side, ${star.bd.c1}cc, transparent)` : ""}"></div>
       <div class="ph-orbit">${top.map((g, n) => `<img class="ph-gift" src="${g.img}" alt="${esc(g.n)}" style="left:${SPOTS[n][0]}%;top:${SPOTS[n][1]}%;animation-delay:${(n * .7).toFixed(1)}s">`).join("")}</div>
-      <button class="ph-av fr-${esc(p.frame || "none")}" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${avHtml(p.avImg, p.av)}</button>
+      <button class="ph-av fr-${esc(p.frame || "none")}${p.aan && p.aan !== "none" ? " aa-" + esc(p.aan) : ""}" ${own ? 'id="pfAvBtn"' : "disabled"} aria-label="Сменить аватар">${avHtml(p.avImg, p.av)}</button>
       <div class="ph-tag">${esc(star ? star.n + (star.mi ? " · " + star.mi.n : "") : tag)}</div>
       <div class="ph-name">${nameHtml(p, p.dname ? esc(p.dname) : p.agram ? esc(p.agram) : "без юзернейма")}${markHtml(p.mark)}${wg ? `<img src="${wg.img}" alt="" title="${esc(wg.n)}">` : p.estatus ? `<em class="ph-es">${esc(p.estatus)}</em>` : best ? `<img src="${best.img}" alt="">` : ""}</div>
+      ${p.mood ? `<div class="ph-mood">${esc(String(p.mood).slice(0, 40))}</div>` : ""}
       ${p.title ? `<div class="ph-title">${titleHtml(p.title)}</div>` : ""}<div class="ph-sub"><i>${RANKS.findIndex(x => x[0] === r.name) + 1}</i>${esc(r.name)}</div>${markWarn(p.mark)}
       ${own ? `<div class="ph-acts"><button id="pfEdit"><b>✎</b>Юз</button><button id="pfAvBtn2"><b>🙂</b>Аватар</button><button id="pfShop"><b>⚙️</b>Настройки</button>${p.acc ? '<button id="pfOut"><b>🚪</b>Выйти</button>' : (accOn() ? '<button id="pfAcc"><b>🔐</b>Аккаунт</button>' : '<button id="pfPlay"><b>⚡</b>Апгрейд</button>')}</div>` : ""}
       ${own ? '<button class="ph-style" id="pfStyle" type="button">✨ Оформление профиля</button>' : ""}<button class="pfbal" type="button">Баланс: <span class="pb-gem">💎</span><b class="num">${fmt(+p.stars || 0)}</b><span class="pb-arr">›</span></button><template class="cardtpl"${own ? ' data-own="1"' : ""}>${tonCardHtml(p)}</template>
@@ -1890,6 +1989,8 @@ function profileHtml(p, own) {
       ${own && accOn() ? `<div class="tgrow"><div><b>${p.acc ? "🔐 @" + esc(p.acc) : "⚠️ Не сохранён"}</b><small>${p.acc ? "Аккаунт · прогресс сохранён" : "Создай аккаунт, чтобы не потерять подарки"}</small></div></div>` : ""}
       ${own || !(p.pv && p.pv.num === 0) ? numRowHtml(p, own) : ""}
       <div class="tgrow"><div><b>${fmtDate(p.joined)}</b><small>В игре с</small></div></div>
+      ${(() => { const B = badgesOf(p); return B.length ? `<div class="tgrow"><div style="flex:1"><div class="ph-badges">${B.map(([e, n, d]) => `<span title="${esc(d)}"><i>${e}</i>${esc(n)}</span>`).join("")}</div><small>Достижения · ${B.length} из 9</small></div></div>` : ""; })()}
+      ${(() => { const c = cstOf(p); return c.n ? `<div class="tgrow"><div><b>🎰 ${fmt(c.n)} игр · лучший ×${c.best} · рекорд ⭐ ${fmt(c.big)}</b><small>Казино</small></div></div>` : ""; })()}
       ${own ? '<div class="tgrow"><div><b>🎟 Промокод</b><small>Введи код и получи звёзды или подарок</small></div><button class="tglink" id="pfPromo">Ввести</button></div>' : ""}
       <div class="tgrow"><div style="flex:1"><b>${r.name} <span class="tgmut">· ${r.next ? "до «" + r.next[0] + "» ⭐ " + fmt(r.next[1] - w) : "максимальный ранг"}</span></b><div class="rkbar"><i style="width:${pct}%"></i></div></div></div>
     </div>
@@ -1905,7 +2006,7 @@ function profileHtml(p, own) {
     <div class="pfbest">${best ? `<img src="${best.img}" alt=""><div><small>Лучший выигрыш</small><b>${esc(best.n)}${best.mi ? " · " + esc(best.mi.n) : ""} · ⭐ ${fmt(best.v)}</b></div>` : `<div><small>Лучший выигрыш</small><b>пока нет</b></div>`}</div>
     <div class="hist">${histHtml(p.hist)}</div></div>`;
 }
-function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], title: titleOf(myUid()), acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, avImg: S.avImg, num: S.num, dname: S.dname, bio: S.bio, bday: S.bday, pcolor: S.pcolor, pemoji: S.pemoji, estatus: S.estatus, wear: S.wear, ncol: S.ncol, frame: S.frame, font: S.font, fx: S.fx, pcus: S.pcus, pv: S.pv, nums: S.nums, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
+function myProfileData() { const me = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; return { agram: S.agram, av: S.av, name: me.first_name ? [me.first_name, me.last_name].filter(Boolean).join(" ") : "", tgUser: me.username || "", joined: S.joined, stars: S.stars, value: invValue(), inv: S.inv, stk: S.stk, mark: MARKS[myUid()], title: titleOf(myUid()), acc: accName(), ban: S.ban, frame: S.frame, font: S.font, pins: S.pins, avImg: S.avImg, num: S.num, dname: S.dname, bio: S.bio, bday: S.bday, pcolor: S.pcolor, pemoji: S.pemoji, estatus: S.estatus, wear: S.wear, ncol: S.ncol, frame: S.frame, font: S.font, nanim: S.nanim, aan: S.aan, mood: S.mood, cst: cstOf(S), fx: S.fx, pcus: S.pcus, pv: S.pv, nums: S.nums, n: S.n, w: S.w, bestK: S.bestK, hist: S.hist }; }
 function openProfile() {
   $("pfBody").innerHTML = profileHtml(myProfileData(), true); $("profile").classList.add("show");
   $("pfEdit").addEventListener("click", () => { $("profile").classList.remove("show"); askAgram(true); });
@@ -2035,7 +2136,7 @@ let local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
 render();
 // ---- авто-обновление: если на сайте вышла новая версия, а телефон показывает старую из кэша — перезагрузить ----
 (function () {
-  const BUILD = "1798654761", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
+  const BUILD = "1798903125", SITE = "https://wuzziwuzzi057-prog.github.io/upgrader/"; window.__BUILD = BUILD;
   if (/claude|anthropic|usercontent/i.test(location.hostname)) return;
   const check = () => fetch(SITE + "version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
     v = String(v || "").trim(); if (!/^\d+$/.test(v) || v === BUILD || +v < +BUILD) return;
@@ -2073,7 +2174,7 @@ const ON_SITE = !/claude|anthropic|usercontent/i.test(location.hostname);   // �
     src: (location.protocol === "file:" || /[?&]src=file\b/.test(location.search)) ? "file" : (tg && tg.initData ? "telegram" : "site"),
     dev: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "phone" : "pc",
     inv: S.inv.slice(0, 500), stk: cleanStk(S.stk), g500: S.g500 ? 1 : 0, ban: String(S.ban || "def").slice(0, 20), avImg: okAvImg(S.avImg) ? S.avImg : "", frame: String(S.frame || "none").slice(0, 20), font: String(S.font || "inter").slice(0, 20), pins: (Array.isArray(S.pins) ? S.pins : []).slice(0, 3), nums: (Array.isArray(S.nums) ? S.nums : []).filter(okNum).slice(0, 50), num: okNum(S.num) ? S.num : "",
-    dname: String(S.dname || "").slice(0, 32), bio: String(S.bio || "").slice(0, 120), bday: String(S.bday || "").slice(0, 10), pcolor: isFinite(+S.pcolor) ? +S.pcolor : -1, pemoji: String(S.pemoji || "").slice(0, 8), estatus: String(S.estatus || "").slice(0, 8), ncol: String(S.ncol || "none").slice(0, 12), unl: (Array.isArray(S.unl) ? S.unl : []).slice(0, 60), fx: String(S.fx || "none").slice(0, 12), pcus: Array.isArray(S.pcus) && S.pcus.every(okHex) ? S.pcus.slice(0, 2) : [], bub: okHex(S.bub) ? S.bub : "", wear: S.wear && S.inv.includes(S.wear) ? S.wear : "", pv: { num: S.pv && S.pv.num === 0 ? 0 : 1, gifts: S.pv && S.pv.gifts === 0 ? 0 : 1, trade: S.pv && S.pv.trade === 0 ? 0 : 1 },
+    dname: String(S.dname || "").slice(0, 32), bio: String(S.bio || "").slice(0, 120), bday: String(S.bday || "").slice(0, 10), pcolor: isFinite(+S.pcolor) ? +S.pcolor : -1, pemoji: String(S.pemoji || "").slice(0, 8), estatus: String(S.estatus || "").slice(0, 8), ncol: String(S.ncol || "none").slice(0, 12), unl: (Array.isArray(S.unl) ? S.unl : []).slice(0, 60), fx: String(S.fx || "none").slice(0, 12), pcus: Array.isArray(S.pcus) && S.pcus.every(okHex) ? S.pcus.slice(0, 2) : [], bub: okHex(S.bub) ? S.bub : "", nanim: String(S.nanim || "none").slice(0, 12), aan: String(S.aan || "none").slice(0, 12), mood: String(S.mood || "").slice(0, 40), daily: +S.daily || 0, cst: cstOf(S), wear: S.wear && S.inv.includes(S.wear) ? S.wear : "", pv: { num: S.pv && S.pv.num === 0 ? 0 : 1, gifts: S.pv && S.pv.gifts === 0 ? 0 : 1, trade: S.pv && S.pv.trade === 0 ? 0 : 1 },
     value: S.inv.reduce((a, k) => a + (CAT[BY_KEY[k]] ? CAT[BY_KEY[k]].v : 0), 0),
     n: S.n, w: S.w, best: S.best,
     lastSeen: TS(), online: true
@@ -2298,12 +2399,17 @@ const BUBBLES = [["", "Как акцент"], ["#2ea6ff", "Синий"], ["#9a6b
 const fmtBday = d => { const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return d; const M = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   const age = (() => { const n = new Date(), b = new Date(+m[1], +m[2] - 1, +m[3]); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; })();
   return `${+m[3]} ${M[+m[2] - 1]} ${m[1]}` + (age > 0 && age < 120 ? ` (${age})` : ""); };
-let APP = { theme: "dark", accent: "#2ea6ff", fs: 100, anim: 1, hap: 1, nTr: 1, nSale: 1 };
+let APP = { theme: "dark", accent: "#2ea6ff", fs: 100, anim: 1, hap: 1, nTr: 1, nSale: 1, skin: "classic", bgfx: 1, cmp: 0, lbl: 1, snd: 1, cfm: 1, hb: 0, dbet: 100 };
+const SKINS = [["classic", "Классика", "#000", "#1c1c1e"], ["midnight", "Полночь", "#070b1a", "#182046"], ["neon", "Неон", "#07020f", "#1f1040"], ["ocean", "Океан", "#02141a", "#0e3540"], ["forest", "Лес", "#05120a", "#15321d"], ["sakura", "Сакура", "#170b11", "#3a1e2c"], ["luxe", "Люкс", "#0d0a04", "#2b2312"]];
+// звуки (Web Audio)
+let AUD = null;
+function sfx(k) { if (!APP.snd) return; try { AUD = AUD || new (window.AudioContext || window.webkitAudioContext)(); const T = { tick: [[880, .03]], win: [[660, .08], [880, .08], [1320, .16]], lose: [[300, .12], [200, .2]], coin: [[1200, .05], [1600, .07]], boom: [[120, .35]] }[k] || [[600, .05]];
+  let t = AUD.currentTime; for (const [f, d] of T) { const o = AUD.createOscillator(), g = AUD.createGain(); o.type = k === "boom" ? "sawtooth" : "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AUD.destination); o.start(t); o.stop(t + d); t += d * .9; } } catch (e) {} }
 try { APP = Object.assign(APP, JSON.parse(localStorage.getItem("upg_app") || "{}")); } catch (e) {}
 function applyApp() {
   const root = document.documentElement, dark = APP.theme === "dark" || (APP.theme === "auto" && !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches));
   root.classList.toggle("light", !dark); root.style.setProperty("--ac", /^#[0-9a-f]{6}$/i.test(APP.accent) ? APP.accent : "#2ea6ff"); root.style.setProperty("--ac2", root.style.getPropertyValue("--ac"));
-  root.classList.toggle("noanim", !APP.anim); document.body.style.zoom = APP.fs && APP.fs !== 100 ? APP.fs / 100 : "";
+  root.classList.toggle("noanim", !APP.anim); root.dataset.skin = APP.skin || "classic"; root.classList.toggle("bgfx", !!APP.bgfx); root.classList.toggle("cmp", !!APP.cmp); root.classList.toggle("nolbl", !APP.lbl); root.classList.toggle("hidebal", !!APP.hb); document.body.style.zoom = APP.fs && APP.fs !== 100 ? APP.fs / 100 : "";
   window.__hapOff = !APP.hap; window.__nTrOff = !APP.nTr; window.__nSaleOff = !APP.nSale;
   try { if (tg && tg.setHeaderColor) tg.setHeaderColor(dark ? "#000000" : "#f2f2f7"); } catch (e) {}
 }
@@ -2315,13 +2421,14 @@ const stRow = (ic, col, t, sub, go, extra) => `<button class="st-row" ${go ? `da
 const stSeg = (id, opts, cur) => `<div class="st-seg" data-seg="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
 const stTog = (id, on) => `<span class="st-tog${on ? " on" : ""}" data-tog="${id}"><i></i></span>`;
 function drawSettings() {
-  const b = $("stBody"), T = { fx: "Эффект профиля", bub: "Цвет сообщений", frame: "Рамка аватара", font: "Шрифт имени", ncol: "Цвет имени", main: "Настройки", edit: "Мой профиль", color: "Цвет профиля", status: "Эмодзи-статус", wear: "Надеть подарок", privacy: "Конфиденциальность", look: "Оформление", notif: "Уведомления и звуки", data: "Данные и память", help: "Помощь" };
+  const b = $("stBody"), T = { nanim: "Анимация имени", aan: "Анимация аватара", mood: "Настроение", cas: "Казино", fx: "Эффект профиля", bub: "Цвет сообщений", frame: "Рамка аватара", font: "Шрифт имени", ncol: "Цвет имени", main: "Настройки", edit: "Мой профиль", color: "Цвет профиля", status: "Эмодзи-статус", wear: "Надеть подарок", privacy: "Конфиденциальность", look: "Оформление", notif: "Уведомления и звуки", data: "Данные и память", help: "Помощь" };
   $("stTitle").textContent = T[stPage] || "Настройки"; $("stBack").hidden = stPage === "main";
   const pv = S.pv || { num: 1, gifts: 1, trade: 1 }, wearG = S.wear && S.inv.includes(S.wear) ? giftOf(S.wear) : null, pc = PCOLORS[+S.pcolor];
   if (stPage === "main") {
     b.innerHTML = `<button class="st-me" data-go="edit"><span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><span><b>${nameHtml(S, esc(S.dname || (S.agram ? S.agram : "Без имени")))} ${wearG ? `<img src="${wearG.img}" alt="">` : S.estatus ? esc(S.estatus) : ""}</b><small>${okNum(S.num) ? esc(S.num) + " · " : ""}${S.agram ? "@" + esc(S.agram) : "юзернейм не указан"}</small></span><em class="st-chev">›</em></button>
       <div class="st-grp">${stRow("✏️", "#2ea6ff", "Мой профиль", "Имя, о себе, день рождения", "edit")}${stRow("🎨", "#e0578f", "Цвет профиля", wearG ? "Надет подарок" : pcOf(S) ? pcOf(S)[2] : "Без цвета", "color")}${stRow("😀", "#f0903c", "Эмодзи-статус", S.estatus || "Нет", "status")}${stRow("🖼", "#d4a72c", "Рамка аватара", (FRAMES.find(f => f[0] === (S.frame || "none")) || FRAMES[0])[1], "frame")}${stRow("🔤", "#30c7d7", "Шрифт имени", (FONTS.find(f => f[0] === (S.font || "inter")) || FONTS[0])[1], "font")}${stRow("✨", "#9a6bd8", "Эффект профиля", (FX.find(f => f[0] === (S.fx || "none")) || FX[0])[1], "fx")}${stRow("💬", "#30c7d7", "Цвет сообщений в чате", (BUBBLES.find(b => b[0] === (S.bub || "")) || BUBBLES[0])[1], "bub")}${stRow("🌈", "#e15052", "Цвет имени", (NCOLORS.find(f => f[0] === (S.ncol || "none")) || NCOLORS[0])[1], "ncol")}${stRow("🎁", "#9a6bd8", "Надеть подарок", wearG ? esc(wearG.n) + (wearG.num ? " #" + wearG.num : "") : "Не надет", "wear")}${stRow("📞", "#4fb35b", "Мои номера", (S.nums || []).length + " шт.", "nums")}</div>
-      <div class="st-grp">${stRow("🔒", "#8e8e93", "Конфиденциальность", "", "privacy")}${stRow("🌓", "#30c7d7", "Оформление", APP.theme === "dark" ? "Тёмная тема" : APP.theme === "light" ? "Светлая тема" : "Как в системе", "look")}${stRow("🔔", "#e15052", "Уведомления и звуки", "", "notif")}${stRow("💾", "#4fb35b", "Данные и память", "", "data")}</div>
+      <div class="st-grp">${stRow("💫", "#9a6bd8", "Анимация имени", (NANIM.find(x => x[0] === (S.nanim || "none")) || NANIM[0])[1], "nanim")}${stRow("🌀", "#30c7d7", "Анимация аватара", (AANIM.find(x => x[0] === (S.aan || "none")) || AANIM[0])[1], "aan")}${stRow("💭", "#4fb35b", "Настроение", S.mood ? esc(S.mood) : "Не задано", "mood")}</div>
+      <div class="st-grp">${stRow("🔒", "#8e8e93", "Конфиденциальность", "", "privacy")}${stRow("🎰", "#e0578f", "Казино", "Ставка, звуки, подтверждение", "cas")}${stRow("🌓", "#30c7d7", "Оформление", APP.theme === "dark" ? "Тёмная тема" : APP.theme === "light" ? "Светлая тема" : "Как в системе", "look")}${stRow("🔔", "#e15052", "Уведомления и звуки", "", "notif")}${stRow("💾", "#4fb35b", "Данные и память", "", "data")}</div>
       <div class="st-grp">${stRow("🎟", "#f0903c", "Промокод", "Звёзды и подарки по коду", "promo")}${stRow("❓", "#2ea6ff", "Помощь", "Как всё работает", "help")}</div>
       ${S.acc || (NET && NET.acc) ? `<div class="st-grp"><button class="st-row st-out" data-go="logout"><span><b>Выйти из аккаунта</b></span></button></div>` : ""}
       <p class="st-ver">UPGRADER · подарки как в Telegram<br>версия ${esc(String(window.__BUILD || ""))}</p>`;
@@ -2353,6 +2460,26 @@ function drawSettings() {
     const pc0 = pcOf(S), bg = pc0 ? `radial-gradient(90% 70% at 50% 30%, ${pc0[0]}, ${pc0[1]})` : "linear-gradient(160deg,#2a2a2e,#121214)";
     b.innerHTML = `<div class="st-prev fxprev" style="background:${bg}">${fxHtml(S.fx)}<span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><b>${nameHtml(S, esc(S.dname || S.agram || "Имя"))}</b><small>анимация на фоне профиля</small></div>
       <div class="st-fxs">${FX.map(([id, n, e]) => `<button data-sfx="${id}" class="${(S.fx || "none") === id ? "on" : ""}${hasUnl("fx", id) ? "" : " lock"}"><span>${id === "none" ? "✕" : id === "matrix" ? "01" : id === "fireflies" ? "✦" : e}</span><small>${n}</small></button>`).join("")}</div>`;
+  } else if (stPage === "nanim") {
+    const nm = esc(S.dname || S.agram || "Твоё имя");
+    b.innerHTML = `<div class="st-pv"><span class="av fav fr-${esc(S.frame || "none")}">${avHtml(S.avImg, S.av)}</span><b>${nameHtml(S, nm)}</b></div>
+      <div class="st-fts">${NANIM.map(([id, n]) => `<button data-sna="${id}" class="${(S.nanim || "none") === id ? "on" : ""}"><b>${nameHtml(Object.assign({}, S, { nanim: id }), nm)}</b><small>${n}</small></button>`).join("")}</div>`;
+  } else if (stPage === "aan") {
+    b.innerHTML = `<p class="st-note" style="margin-top:0">Аватар в профиле будет двигаться — видят все, кто откроет твой профиль.</p>
+      <div class="st-frs">${AANIM.map(([id, n]) => `<button data-saa="${id}" class="${(S.aan || "none") === id ? "on" : ""}"><span class="av fav fr-${esc(S.frame || "none")} aa-${id}">${avHtml(S.avImg, S.av)}</span><small>${n}</small></button>`).join("")}</div>`;
+  } else if (stPage === "mood") {
+    b.innerHTML = `<div class="st-grp st-form"><label>Настроение<input id="stMood" maxlength="40" placeholder="Что у тебя сейчас?" value="${esc(S.mood || "")}"></label></div>
+      <p class="st-note">Показывается под именем в профиле. До 40 символов.</p>
+      <div class="st-moods">${MOODS.map(m => `<button data-smood="${esc(m)}" class="${S.mood === m ? "on" : ""}">${esc(m)}</button>`).join("")}</div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="go" id="stMoodGo" style="height:46px;flex:1">Сохранить</button>${S.mood ? '<button class="go" data-smood="" style="height:46px;flex:none;padding:0 18px;background:var(--s2) !important;color:var(--tx) !important">Убрать</button>' : ""}</div>`;
+    $("stMoodGo").addEventListener("click", () => { S.mood = $("stMood").value.trim().slice(0, 40); save(); render(); toast(S.mood ? "💭 Настроение: " + S.mood : "Настроение убрано", "w"); stPage = "main"; drawSettings(); if ($("profile").classList.contains("show")) openProfile(); });
+  } else if (stPage === "cas") {
+    b.innerHTML = `<h4 class="st-h">Ставка по умолчанию</h4>${stSeg("dbet", [[10, "⭐ 10"], [100, "⭐ 100"], [1000, "⭐ 1 000"], [10000, "⭐ 10к"]], APP.dbet)}
+      <div class="st-grp st-pad" style="margin-top:14px"><div class="st-line"><span><b>Звуки</b><small>Звуки выигрыша, проигрыша и щелчки</small></span>${stTog("snd", APP.snd)}</div>
+      <div class="st-line"><span><b>Подтверждать крупные ставки</b><small>От ⭐ 5 000 — нужно нажать дважды</small></span>${stTog("cfm", APP.cfm)}</div>
+      <div class="st-line"><span><b>Быстрые анимации</b><small>Игры крутятся быстрее</small></span><span class="st-tog${FAST ? " on" : ""}" data-fast="1"><i></i></span></div>
+      <div class="st-line"><span><b>Скрывать баланс</b><small>Размывать звёзды на экране — удобно для скриншотов</small></span>${stTog("hb", APP.hb)}</div></div>
+      ${(() => { const c = cstOf(S); return `<h4 class="st-h">Моя статистика</h4><div class="cs-stats"><div><small>Игр</small><b>${fmt(c.n)}</b></div><div><small>Поставлено</small><b>⭐ ${fmt(c.wag)}</b></div><div><small>Выиграно</small><b>⭐ ${fmt(c.won)}</b></div><div><small>Лучший ×</small><b>×${c.best}</b></div></div>`; })()}`;
   } else if (stPage === "bub") {
     b.innerHTML = `<p class="st-note" style="margin-top:0">Твои сообщения в чате будут этого цвета — их увидят все игроки.</p>
       <div class="st-bubs">${BUBBLES.map(([c, n]) => `<button data-sbub="${c}" class="${(S.bub || "") === c ? "on" : ""}"><span class="bb" style="background:${c || "var(--ac)"}">Привет!</span><small>${n}</small></button>`).join("")}</div>`;
@@ -2373,7 +2500,12 @@ function drawSettings() {
     b.innerHTML = `<h4 class="st-h">Тема</h4>${stSeg("theme", [["dark", "🌙 Тёмная"], ["light", "☀️ Светлая"], ["auto", "⚙️ Авто"]], APP.theme)}
       <h4 class="st-h">Цвет акцента</h4><div class="st-colors">${ACCENTS.map(([c, n]) => `<button data-ac="${c}" class="${APP.accent === c ? "on" : ""}" style="background:${c}" title="${n}"></button>`).join("")}</div>
       <h4 class="st-h">Размер текста</h4>${stSeg("fs", [[90, "Мелкий"], [100, "Обычный"], [110, "Крупный"], [120, "Огромный"]], APP.fs)}
-      <div class="st-grp st-pad" style="margin-top:14px"><div class="st-line"><span><b>Анимации</b><small>Движения и эффекты в интерфейсе</small></span>${stTog("anim", APP.anim)}</div></div>`;
+      <h4 class="st-h">Стиль интерфейса</h4><div class="st-skins">${SKINS.map(([id, n, a, c]) => `<button data-skin="${id}" class="${(APP.skin || "classic") === id ? "on" : ""}"><span style="background:linear-gradient(160deg,${c},${a})"><i style="background:var(--ac)"></i><i></i><i></i></span><small>${n}</small></button>`).join("")}</div>
+      <p class="st-note">Стиль меняет фон в тёмной теме.</p>
+      <div class="st-grp st-pad" style="margin-top:14px"><div class="st-line"><span><b>Анимации</b><small>Движения и эффекты в интерфейсе</small></span>${stTog("anim", APP.anim)}</div>
+      <div class="st-line"><span><b>Живой фон</b><small>Мягкое свечение цвета акцента</small></span>${stTog("bgfx", APP.bgfx)}</div>
+      <div class="st-line"><span><b>Компактный вид</b><small>Больше подарков на экране</small></span>${stTog("cmp", APP.cmp)}</div>
+      <div class="st-line"><span><b>Подписи вкладок</b><small>Текст под иконками внизу</small></span>${stTog("lbl", APP.lbl)}</div></div>`;
   } else if (stPage === "notif") {
     b.innerHTML = `<div class="st-grp st-pad"><div class="st-line"><span><b>Вибрация</b><small>Отклик при нажатиях (в Telegram)</small></span>${stTog("hap", APP.hap)}</div>
       <div class="st-line"><span><b>Обмены</b><small>Сообщения о новых предложениях</small></span>${stTog("nTr", APP.nTr)}</div>
@@ -2390,7 +2522,7 @@ $("stX").addEventListener("click", () => $("settings").classList.remove("show"))
 $("stBack").addEventListener("click", () => { stPage = "main"; drawSettings(); haptic("tick"); });
 $("settings").addEventListener("click", e => {
   if (e.target === $("settings")) { $("settings").classList.remove("show"); return; }
-  const t = e.target.closest("[data-go],[data-pc],[data-pe],[data-es],[data-wear],[data-ac],[data-tog],[data-sfr],[data-sft],[data-snc],[data-sfx],[data-sbub],#stCus,.st-seg button"); if (!t) return; const d = t.dataset;
+  const t = e.target.closest("[data-go],[data-pc],[data-pe],[data-es],[data-wear],[data-ac],[data-tog],[data-sfr],[data-sft],[data-snc],[data-sfx],[data-sbub],[data-sna],[data-saa],[data-smood],[data-skin],[data-fast],#stCus,.st-seg button"); if (!t) return; const d = t.dataset;
   const done = (msg) => { save(); render(); drawSettings(); haptic("tick"); if (msg) toast(msg, "w"); if ($("profile").classList.contains("show")) openProfile(); };
   if (d.go) { const g = d.go;
     if (g === "nums") { $("settings").classList.remove("show"); openNums(); return; }
@@ -2400,11 +2532,16 @@ $("settings").addEventListener("click", e => {
     if (g === "photo") { $("settings").classList.remove("show"); if (window.__tabGo) window.__tabGo("profile"); setTimeout(() => { const ap = $("avPick"); if (ap) { ap.hidden = false; ap.scrollIntoView({ block: "center" }); } }, 200); return; }
     if (g === "reload") { location.replace(location.pathname + "?v=" + Date.now()); return; }
     if (g === "cache") { try { if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); } catch (x) {} location.replace(location.pathname + "?v=" + Date.now()); return; }
-    if (g === "resetapp") { APP = { theme: "dark", accent: "#2ea6ff", fs: 100, anim: 1, hap: 1, nTr: 1, nSale: 1 }; saveApp(); drawSettings(); toast("Оформление сброшено"); return; }
+    if (g === "resetapp") { APP = { theme: "dark", accent: "#2ea6ff", fs: 100, anim: 1, hap: 1, nTr: 1, nSale: 1, skin: "classic", bgfx: 1, cmp: 0, lbl: 1, snd: 1, cfm: 1, hb: 0, dbet: 100 }; saveApp(); drawSettings(); toast("Оформление сброшено"); return; }
     stPage = g; drawSettings(); haptic("tick"); $("stBody").scrollTop = 0; return; }
   const locked = (k, id) => { if (hasUnl(k, id)) return false; toast("🔒 Эксклюзив — его выдаёт только админ", "l"); haptic("error"); return true; };
   if (d.sfx) { if (locked("fx", d.sfx)) return; S.fx = d.sfx; return done(); }
   if (d.sbub !== undefined) { S.bub = d.sbub; return done(); }
+  if (d.sna) { S.nanim = d.sna; return done(); }
+  if (d.saa) { S.aan = d.saa; return done(); }
+  if (d.smood !== undefined) { if (d.smood === "") { S.mood = ""; return done("Настроение убрано"); } const i = $("stMood"); if (i) i.value = d.smood; return; }
+  if (d.skin) { APP.skin = d.skin; saveApp(); drawSettings(); haptic("tick"); return; }
+  if (d.fast) { FAST = !FAST; try { localStorage.setItem("upg_fast", FAST ? "1" : "0"); } catch (x) {} try { drawFast(); } catch (x) {} drawSettings(); haptic("tick"); return; }
   if (t.id === "stCus") { S.pcus = [$("stC1").value, $("stC2").value].map(c => okHex(c) ? c : "#2ea6ff"); S.pcolor = -2; return done("🎨 Свой цвет профиля"); }
   if (d.sfr) { if (locked("frame", d.sfr)) return; S.frame = d.sfr; return done(); }
   if (d.sft) { if (locked("font", d.sft)) return; S.font = d.sft; return done(); }
@@ -2416,17 +2553,25 @@ $("settings").addEventListener("click", e => {
   if (d.ac) { APP.accent = d.ac; saveApp(); drawSettings(); haptic("tick"); return; }
   if (d.tog) { APP[d.tog] = APP[d.tog] ? 0 : 1; saveApp(); drawSettings(); haptic("tick"); return; }
   const seg = t.closest("[data-seg]"); if (seg) { const k = seg.dataset.seg, v = t.dataset.v;
-    if (k === "theme") { APP.theme = v; saveApp(); } else if (k === "fs") { APP.fs = +v; saveApp(); }
+    if (k === "theme") { APP.theme = v; saveApp(); } else if (k === "fs") { APP.fs = +v; saveApp(); } else if (k === "dbet") { APP.dbet = +v; saveApp(); CS.bet = CS.pbet = CS.mbet = CS.cbet = CS.kbet = +v; }
     else { S.pv = Object.assign({ num: 1, gifts: 1, trade: 1 }, S.pv || {}, { [k]: +v }); save(); }
     drawSettings(); haptic("tick"); }
 });
 
 // ================= КАЗИНО (игровые звёзды): Апгрейдер, Шансы, Плинко =================
 let csView = "menu";
-const CS = { bet: 100, ch: 50, hist: [], rolling: false, risk: "med", rows: 12, pbet: 100, balls: 0 };
+const CS = { bet: 100, ch: 50, hist: [], rolling: false, risk: "med", rows: 12, pbet: 100, balls: 0, mbet: 100, mines: 3, mg: null, cbet: 100, side: "h", chist: [], flipping: false, kbet: 100, kauto: 0, kg: null, khist: [] };
+try { const d0 = +APP.dbet || 100; CS.bet = CS.pbet = CS.mbet = CS.cbet = CS.kbet = d0; } catch (e) {}
+// статистика казино игрока
+function csStat(bet, pay, mult) { const c = cstOf(S); c.n++; c.wag += bet; c.won += pay; if (pay > 0 && mult > c.best) c.best = Math.round(mult * 100) / 100; if (pay > c.big) c.big = pay; S.cst = c; }
+const KR = { raf: 0 };
+const DAILY = [[25, 30], [50, 25], [100, 20], [250, 12], [500, 8], [1000, 4], [5000, 1]], DAILY_MS = 20 * 3600e3;
+const dailyLeft = () => Math.max(0, (+S.daily || 0) + DAILY_MS - Date.now());
 const PLINKO = { low: [10, 3, 1.6, 1.4, 1.1, 1, 0.5, 1, 1.1, 1.4, 1.6, 3, 10], med: [33, 11, 4, 2, 1.1, 0.6, 0.3, 0.6, 1.1, 2, 4, 11, 33], high: [170, 24, 8.1, 2, 0.7, 0.2, 0.2, 0.2, 0.7, 2, 8.1, 24, 170] };
-const CASCFG = () => Object.assign({ up: true, dice: true, plinko: true, rtp: 97, maxBet: 0 }, (GCFG && GCFG.casino) || {});
-const betOk = b => { const m = +CASCFG().maxBet || 0; if (m > 0 && b > m) { toast("Максимальная ставка ⭐ " + fmt(m), "l"); return false; } return true; };
+const CASCFG = () => Object.assign({ up: true, dice: true, plinko: true, mines: true, coin: true, crash: true, daily: true, rtp: 97, maxBet: 0 }, (GCFG && GCFG.casino) || {});
+const betOk = b => { const m = +CASCFG().maxBet || 0; if (m > 0 && b > m) { toast("Максимальная ставка ⭐ " + fmt(m), "l"); return false; }
+  if (APP.cfm && b >= 5000) { if (betOk.p === b && Date.now() - betOk.t < 4000) { betOk.p = 0; return true; } betOk.p = b; betOk.t = Date.now(); toast("Крупная ставка ⭐ " + fmt(b) + " — нажми ещё раз"); haptic("warning"); return false; }
+  return true; };
 // выбор лунки Плинко с учётом удачи игрока
 function plSlotPath(risk) {
   const M = PLINKO[risk], n = CS.rows, natural = () => Array.from({ length: n }, () => Math.random() < .5 ? 0 : 1), sum = p => p.reduce((a, v) => a + v, 0);
@@ -2442,10 +2587,15 @@ const csBal = () => { const t = "⭐ " + fmt(S.stars || 0); $("csBal").textConte
 const betRow = (id, v) => `<div class="cs-bet"><label>Ставка</label><div class="cs-bi"><span>⭐</span><input id="${id}" type="number" inputmode="numeric" min="1" value="${v}"></div>
   <div class="cs-bq"><button data-bq="half">½</button><button data-bq="dbl">×2</button><button data-bq="min">Мин</button><button data-bq="max">Макс</button></div></div>`;
 function drawCasino() {
-  csBal(); const b = $("csBody"); $("csBack").hidden = csView === "menu"; $("csTitle").textContent = { menu: "Казино", dice: "Шансы", plinko: "Плинко" }[csView];
+  csBal(); const b = $("csBody"); $("csBack").hidden = csView === "menu"; $("csTitle").textContent = { menu: "Казино", dice: "Шансы", plinko: "Плинко", mines: "Мины", coin: "Монетка", crash: "Краш" }[csView];
+  if (csView !== "crash" && KR.raf) { cancelAnimationFrame(KR.raf); KR.raf = 0; }
   if (csView === "menu") {
-    b.innerHTML = `<p class="cs-note">Игра на игровые звёзды — они не настоящие и не выводятся.</p>
-      ${(() => { const c = CASCFG(); return ["up", "dice", "plinko"].filter(k => c[k] === false).length ? `<p class="cs-note">⛔ Некоторые игры временно отключены админом.</p>` : ""; })()}
+    const cc = CASCFG(), st = cstOf(S), dl = dailyLeft();
+    b.innerHTML = `${cc.daily === false ? "" : `<button class="cs-daily${dl ? " wait" : ""}" id="csDaily"><span class="ic">🎁</span><span><b>${dl ? "Бонус через " + Math.floor(dl / 3600e3) + " ч " + Math.floor(dl % 3600e3 / 60000) + " мин" : "Ежедневный бонус готов!"}</b><small>${dl ? "Заходи позже за бесплатными звёздами" : "Забери от ⭐ 25 до ⭐ 5 000"}</small></span><em>${dl ? "⏳" : "Забрать"}</em></button>`}
+      <div class="cs-stats"><div><small>Игр</small><b>${fmt(st.n)}</b></div><div><small>Выиграно</small><b>⭐ ${fmt(st.won)}</b></div><div><small>Лучший</small><b>×${st.best}</b></div><div><small>Рекорд</small><b>⭐ ${fmt(st.big)}</b></div></div>
+      <p class="cs-note">Игра на игровые звёзды — они не настоящие и не выводятся.</p>
+      ${(() => { const c = CASCFG(); return ["up", "dice", "plinko", "mines", "coin", "crash"].filter(k => c[k] === false).length ? `<p class="cs-note">⛔ Некоторые игры временно отключены админом.</p>` : ""; })()}
+      <div class="cs-grid">${[["crash", "🚀", "Краш", "Забери до взрыва", "#ff5f6d", "#ffc371", "NEW"], ["mines", "💣", "Мины", "Открывай клетки 5×5", "#2b5876", "#4e4376", "NEW"], ["coin", "🪙", "Монетка", "Орёл или решка ×" + (Math.floor(cc.rtp * 2) / 100), "#f7971e", "#ffd200", "NEW"]].map(([k, ic, n, d, a, c2, tag]) => `<button class="cs-tile${cc[k] === false ? " off" : ""}" data-cs="${k}" style="--g1:${a};--g2:${c2}"><i class="tag">${tag}</i><span class="ic">${ic}</span><b>${n}</b><small>${d}</small></button>`).join("")}</div>
       <button class="cs-card${CASCFG().up === false ? " off" : ""}" data-cs="upgrader" style="--g1:#2ea6ff;--g2:#9a6bd8"><span class="ic">🎡</span><span><b>Апгрейдер</b><small>Поставь подарок и попробуй получить дороже. Золотой бонус внизу умножает приз до ×10</small></span><em>›</em></button>
       <button class="cs-card${CASCFG().dice === false ? " off" : ""}" data-cs="dice" style="--g1:#4fb35b;--g2:#30c7d7"><span class="ic">🎯</span><span><b>Шансы</b><small>Выбери шанс от 2% до 95% — чем меньше шанс, тем больше выигрыш</small></span><em>›</em></button>
       <button class="cs-card${CASCFG().plinko === false ? " off" : ""}" data-cs="plinko" style="--g1:#e0578f;--g2:#f0903c"><span class="ic">🔺</span><span><b>Плинко</b><small>Шарик падает через колышки в лунку с множителем — до ×170</small></span><em>›</em></button>`;
@@ -2462,6 +2612,9 @@ function drawCasino() {
       <div class="cs-hist">${CS.hist.map(h => `<span class="${h.w ? "w" : "l"}">${h.n.toFixed(1)}</span>`).join("")}</div>`;
     $("dcCh").addEventListener("input", e => { CS.ch = +e.target.value; drawCasino(); });
     $("dcBet").addEventListener("change", e => { CS.bet = Math.max(1, Math.floor(+e.target.value || 1)); drawCasino(); });
+  } else if (csView === "mines") { drawMines(b);
+  } else if (csView === "coin") { drawCoin(b);
+  } else if (csView === "crash") { drawCrash(b);
   } else if (csView === "plinko") {
     const M = PLINKO[CS.risk];
     b.innerHTML = `<div class="pl-wrap"><canvas id="plC" width="720" height="600"></canvas>
@@ -2482,7 +2635,7 @@ async function diceRoll() {
   CS.rolling = true; S.stars -= bet; save(); render(); csBal(); $("dcGo").disabled = true;
   const win = Math.random() < luckCh(CS.ch / 100), n = win ? Math.random() * CS.ch * 0.999 : CS.ch + Math.random() * (100 - CS.ch) * 0.999, mult = Math.floor((+CASCFG().rtp || 97) / CS.ch * 100) / 100, t0 = Date.now(), dur = FAST ? 250 : 650;
   await new Promise(done => { const iv = setInterval(() => { const el = $("dcNum"); if (el) el.textContent = (Math.random() * 100).toFixed(2); haptic("tick"); if (Date.now() - t0 > dur) { clearInterval(iv); done(); } }, 40); });
-  CS.last = n; CS.lastWin = win; CS.hist = [{ n, w: win }].concat(CS.hist).slice(0, 12);
+  CS.last = n; CS.lastWin = win; CS.hist = [{ n, w: win }].concat(CS.hist).slice(0, 12); csStat(bet, win ? Math.floor(bet * mult) : 0, win ? mult : 0); sfx(win ? "win" : "lose");
   if (win) { const p = Math.floor(bet * mult); S.stars += p; toast("🎯 " + n.toFixed(2) + " — выигрыш ⭐ " + fmt(p), "w"); haptic("success"); burst("#4fb35b"); } else { haptic("error"); }
   save(); render(); CS.rolling = false; drawCasino(); const r = $("dcRes"); if (r) r.classList.add(win ? "win" : "lose");
 }
@@ -2512,7 +2665,7 @@ function plTick() {
     return [g.W / 2 + (k - st / 2) * g.sx, st >= CS.rows ? g.H - 14 : g.top + (st - 1) * g.gap + g.gap * 0.55]; };
   for (const bl of PL.balls) {
     bl.t += spd; if (bl.t >= 1) { bl.t = 0; bl.step++; if (bl.step < CS.rows) haptic("tick"); }
-    if (bl.step >= CS.rows) { if (!bl.done) { bl.done = true; const m = PLINKO[bl.risk][bl.slot], p = Math.floor(bl.bet * m); S.stars += p; save(); render(); csBal();
+    if (bl.step >= CS.rows) { if (!bl.done) { bl.done = true; const m = PLINKO[bl.risk][bl.slot], p = Math.floor(bl.bet * m); S.stars += p; csStat(bl.bet, p, m); if (m >= 2) sfx("win"); save(); render(); csBal();
         CS.phist = [m].concat(CS.phist || []).slice(0, 14); const sl = document.querySelectorAll(".pl-slots span")[bl.slot]; if (sl) { sl.classList.remove("hit"); void sl.offsetWidth; sl.classList.add("hit"); }
         const h = $("plHist"); if (h) h.innerHTML = CS.phist.map(v => `<span class="${v >= 1 ? "w" : "l"}">${v}×</span>`).join("");
         if (m >= 2) { haptic("success"); if (m >= 10) burst("#ffd84a"); toast("🔺 ×" + m + " — ⭐ " + fmt(p), "w"); } } continue; }
@@ -2522,13 +2675,110 @@ function plTick() {
   PL.balls = PL.balls.filter(bl => !bl.done); CS.balls = PL.balls.length; plDraw();
   if (PL.balls.length) PL.raf = requestAnimationFrame(plTick); else { PL.raf = 0; document.querySelectorAll("[data-risk]").forEach(x => x.disabled = false); }
 }
-$("csBack").addEventListener("click", () => { csView = "menu"; drawCasino(); haptic("tick"); });
+// ----- Мины -----
+const minesMult = (mines, k) => { let m = (+CASCFG().rtp || 97) / 100; for (let i = 0; i < k; i++) m *= (25 - i) / (25 - mines - i); return Math.floor(m * 100) / 100; };
+function drawMines(b) {
+  const g = CS.mg, live = g && !g.over, k = g ? g.open.length : 0, next = minesMult(CS.mines, k + 1), cur = k ? minesMult(g ? g.mines : CS.mines, k) : 0;
+  b.innerHTML = `<div class="mn-top"><div><small>Сейчас</small><b>×${live ? cur || "1.00" : "—"}</b></div><div><small>Следующая</small><b>×${live ? minesMult(g.mines, k + 1) : next}</b></div><div><small>Забрать</small><b>⭐ ${live && k ? fmt(Math.floor(g.bet * cur)) : 0}</b></div></div>
+    <div class="mn-grid${live ? " live" : ""}">${Array.from({ length: 25 }, (_, i) => { const o = g && g.open.includes(i), bm = g && g.over && g.bombs.includes(i), hit = g && g.hit === i;
+      return `<button data-mn="${i}" class="${o ? "ok" : ""}${bm ? " bomb" : ""}${hit ? " hit" : ""}${g && g.over && !o && !bm ? " dim" : ""}" ${live && !o ? "" : "disabled"}>${o ? "💎" : bm ? "💣" : ""}</button>`; }).join("")}</div>
+    ${live ? `<button class="go cs-play mn-cash" id="mnCash" ${k ? "" : "disabled"}>💰 Забрать ⭐ ${fmt(k ? Math.floor(g.bet * cur) : 0)}</button>` : `
+    <div class="cs-bet"><label>Мин на поле: ${CS.mines}</label></div><div class="cs-bq mn-cnt">${[1, 3, 5, 10, 15, 24].map(v => `<button data-mines="${v}" class="${CS.mines === v ? "on" : ""}">${v} 💣</button>`).join("")}</div>
+    ${betRow("mnBet", CS.mbet)}<button class="go cs-play" id="mnGo">💣 Начать · ⭐ ${fmt(CS.mbet)}</button>`}
+    ${g && g.over ? `<p class="cs-note mn-res ${g.won ? "w" : "l"}">${g.won ? "💰 Забрал ⭐ " + fmt(g.won) + " (×" + g.wm + ")" : "💥 Подорвался на мине"}</p>` : ""}`;
+  const i = $("mnBet"); if (i) i.addEventListener("change", e => { CS.mbet = Math.max(1, Math.floor(+e.target.value || 1)); drawCasino(); });
+}
+function minesStart() {
+  const bet = Math.floor(CS.mbet); if (!(bet >= 1)) return; if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; } if (!betOk(bet)) return;
+  S.stars -= bet; save(); render(); CS.mg = { bet, mines: CS.mines, open: [], bombs: [], over: false }; haptic("tap"); drawCasino();
+}
+function minesPick(i) {
+  const g = CS.mg; if (!g || g.over || g.open.includes(i)) return;
+  const tiles = 25 - g.open.length, safe = tiles - g.mines, ok = Math.random() < luckCh(safe / tiles);
+  if (ok) { g.open.push(i); haptic("tick"); sfx("coin"); if (g.open.length >= 25 - g.mines) return minesCash(); drawCasino(); return; }
+  const rest = Array.from({ length: 25 }, (_, j) => j).filter(j => j !== i && !g.open.includes(j)); for (let j = rest.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [rest[j], rest[r]] = [rest[r], rest[j]]; }
+  g.bombs = [i].concat(rest.slice(0, g.mines - 1)); g.hit = i; g.over = true; csStat(g.bet, 0, 0); save(); render(); haptic("error"); sfx("boom"); drawCasino();
+}
+function minesCash() {
+  const g = CS.mg; if (!g || g.over || !g.open.length) return; const m = minesMult(g.mines, g.open.length), p = Math.floor(g.bet * m);
+  const rest = Array.from({ length: 25 }, (_, j) => j).filter(j => !g.open.includes(j)).sort(() => Math.random() - .5); g.bombs = rest.slice(0, g.mines);
+  g.over = true; g.won = p; g.wm = m; S.stars += p; csStat(g.bet, p, m); save(); render(); toast("💰 Мины ×" + m + " — ⭐ " + fmt(p), "w"); haptic("success"); sfx("win"); if (m >= 5) burst("#4fb35b"); drawCasino();
+}
+// ----- Монетка -----
+const coinMult = () => Math.floor((+CASCFG().rtp || 97) * 2) / 100;
+function drawCoin(b) {
+  b.innerHTML = `<div class="cn-stage"><div class="cn-coin${CS.clast ? " s-" + CS.clast : ""}" id="cnCoin"><i class="h">🦅</i><i class="t">👑</i></div><p id="cnRes" class="cn-res">${CS.clast ? (CS.cwin ? "Выигрыш!" : "Мимо") : "Выбери сторону"}</p></div>
+    <div class="cn-sides"><button data-side="h" class="${CS.side === "h" ? "on" : ""}"><span>🦅</span>Орёл</button><button data-side="t" class="${CS.side === "t" ? "on" : ""}"><span>👑</span>Решка</button></div>
+    <div class="dc-stats"><div><small>Шанс</small><b>50%</b></div><div><small>Множитель</small><b>×${coinMult()}</b></div><div><small>Выигрыш</small><b>⭐ ${fmt(Math.floor(CS.cbet * coinMult()))}</b></div></div>
+    ${betRow("cnBet", CS.cbet)}<button class="go cs-play" id="cnGo" ${CS.flipping ? "disabled" : ""}>🪙 Подбросить · ⭐ ${fmt(CS.cbet)}</button>
+    <div class="cs-hist">${CS.chist.map(h => `<span class="${h.w ? "w" : "l"}">${h.s === "h" ? "🦅" : "👑"}</span>`).join("")}</div>`;
+  $("cnBet").addEventListener("change", e => { CS.cbet = Math.max(1, Math.floor(+e.target.value || 1)); drawCasino(); });
+}
+async function coinFlip() {
+  if (CS.flipping) return; const bet = Math.floor(CS.cbet); if (!(bet >= 1)) return; if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; } if (!betOk(bet)) return;
+  CS.flipping = true; S.stars -= bet; save(); render(); csBal(); $("cnGo").disabled = true;
+  const win = Math.random() < luckCh(0.5), res = win ? CS.side : (CS.side === "h" ? "t" : "h"), c = $("cnCoin"); sfx("coin");
+  if (c) { c.className = "cn-coin flip-" + res; } await new Promise(r => setTimeout(r, FAST ? 450 : 1100));
+  CS.clast = res; CS.cwin = win; CS.chist = [{ s: res, w: win }].concat(CS.chist).slice(0, 14); const m = coinMult(), p = win ? Math.floor(bet * m) : 0;
+  if (win) { S.stars += p; toast("🪙 " + (res === "h" ? "Орёл" : "Решка") + " — ⭐ " + fmt(p), "w"); haptic("success"); sfx("win"); } else { haptic("error"); sfx("lose"); }
+  csStat(bet, p, win ? m : 0); save(); render(); CS.flipping = false; drawCasino();
+}
+// ----- Краш -----
+function crashPoint() { const r = (+CASCFG().rtp || 97) / 100, L = +LUCK; if (L <= 0) return 1; if (L >= 100) return 1000;
+  const v = Math.random(), q = 1 - Math.pow(1 - v, 1 / Math.max(0.01, L)); return Math.max(1, Math.min(1000, Math.floor(r / Math.max(1e-6, q) * 100) / 100)); }
+const krAt = ms => Math.floor(Math.exp(ms * (FAST ? 0.00024 : 0.00012)) * 100) / 100;
+function drawCrash(b) {
+  const g = CS.kg, live = g && !g.over;
+  b.innerHTML = `<div class="kr-wrap${g && g.over ? (g.cash ? " won" : " boom") : ""}"><canvas id="krC" width="720" height="380"></canvas><div class="kr-m" id="krM">${g ? "×" + (g.over ? (g.cash || g.cp).toFixed(2) : g.m.toFixed(2)) : "×1.00"}</div><div class="kr-s" id="krS">${g ? (g.over ? (g.cash ? "Забрал ⭐ " + fmt(g.pay) : "💥 Взрыв на ×" + g.cp.toFixed(2)) : "Летим…") : "Ракета взлетает — забери выигрыш до взрыва"}</div></div>
+    ${live ? `<button class="go cs-play kr-cash" id="krCash">💰 Забрать ⭐ <span id="krPay">${fmt(Math.floor(g.bet * g.m))}</span></button>` : `
+    <div class="cs-bet"><label>Автовывод</label></div><div class="cs-bq kr-auto">${[[0, "Выкл"], [1.5, "×1.5"], [2, "×2"], [3, "×3"], [5, "×5"], [10, "×10"]].map(([v, l]) => `<button data-kauto="${v}" class="${CS.kauto === v ? "on" : ""}">${l}</button>`).join("")}</div>
+    ${betRow("krBet", CS.kbet)}<button class="go cs-play" id="krGo">🚀 Запуск · ⭐ ${fmt(CS.kbet)}</button>`}
+    <div class="cs-hist">${CS.khist.map(h => `<span class="${h >= 2 ? "w" : "l"}">${h.toFixed(2)}×</span>`).join("")}</div>`;
+  const i = $("krBet"); if (i) i.addEventListener("change", e => { CS.kbet = Math.max(1, Math.floor(+e.target.value || 1)); drawCasino(); });
+  krDraw();
+}
+function krDraw() {
+  const c = $("krC"), g = CS.kg; if (!c) return; const x = c.getContext("2d"), W = c.width, H = c.height; x.clearRect(0, 0, W, H);
+  x.strokeStyle = "rgba(255,255,255,.07)"; x.lineWidth = 1; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(0, H * i / 5); x.lineTo(W, H * i / 5); x.stroke(); }
+  if (!g) return; const m = g.over ? (g.cash || g.cp) : g.m, top = Math.max(2, m * 1.15), tMax = Math.max(1, Math.log(top)), pts = [];
+  for (let i = 0; i <= 60; i++) { const mm = Math.exp(Math.log(m) * i / 60); pts.push([20 + (W - 60) * (Math.log(mm) / tMax) * (Math.log(m) / tMax ? 1 : 0) + 0, H - 20 - (H - 60) * ((mm - 1) / (top - 1))]); }
+  for (let i = 0; i <= 60; i++) pts[i][0] = 20 + (W - 80) * (i / 60) * Math.min(1, Math.log(m) / tMax + .15);
+  const col = g.over && !g.cash ? "#ff4d6a" : "#4fd67a", gr = x.createLinearGradient(0, H, 0, 0); gr.addColorStop(0, col + "00"); gr.addColorStop(1, col + "55");
+  x.beginPath(); x.moveTo(pts[0][0], H - 20); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(pts[60][0], H - 20); x.fillStyle = gr; x.fill();
+  x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = col; x.lineWidth = 6; x.lineCap = "round"; x.stroke();
+  x.font = "44px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(g.over && !g.cash ? "💥" : "🚀", pts[60][0], pts[60][1]);
+}
+function crashStart() {
+  const bet = Math.floor(CS.kbet); if (!(bet >= 1)) return; if ((+S.stars || 0) < bet) { toast("Не хватает звёзд", "l"); haptic("error"); return; } if (!betOk(bet)) return;
+  S.stars -= bet; save(); render(); CS.kg = { bet, cp: crashPoint(), t0: performance.now(), m: 1, over: false, auto: CS.kauto }; haptic("tap"); drawCasino();
+  const tick = () => { const g = CS.kg; if (!g || g.over) { KR.raf = 0; return; } g.m = krAt(performance.now() - g.t0);
+    if (g.auto && g.m >= g.auto && g.auto < g.cp) { g.m = g.auto; return crashCash(); }
+    if (g.m >= g.cp) { g.m = g.cp; g.over = true; CS.khist = [g.cp].concat(CS.khist).slice(0, 14); csStat(g.bet, 0, 0); save(); render(); haptic("error"); sfx("boom"); KR.raf = 0; drawCasino(); return; }
+    const M = $("krM"), P = $("krPay"); if (M) M.textContent = "×" + g.m.toFixed(2); if (P) P.textContent = fmt(Math.floor(g.bet * g.m)); krDraw(); KR.raf = requestAnimationFrame(tick); };
+  if (KR.raf) cancelAnimationFrame(KR.raf); KR.raf = requestAnimationFrame(tick);
+}
+function crashCash() {
+  const g = CS.kg; if (!g || g.over) return; const m = Math.min(g.m, g.cp), p = Math.floor(g.bet * m); g.over = true; g.cash = m; g.pay = p;
+  S.stars += p; CS.khist = [g.cp].concat(CS.khist).slice(0, 14); csStat(g.bet, p, m); save(); render(); toast("🚀 Забрал на ×" + m.toFixed(2) + " — ⭐ " + fmt(p), "w"); haptic("success"); sfx("win"); if (m >= 10) burst("#ffd84a");
+  if (KR.raf) { cancelAnimationFrame(KR.raf); KR.raf = 0; } drawCasino();
+}
+function claimDaily() {
+  if (CASCFG().daily === false) return; if (dailyLeft()) { toast("⏳ Бонус ещё не готов"); return; }
+  const tot = DAILY.reduce((a, x) => a + x[1], 0); let r = Math.random() * tot, v = DAILY[0][0]; for (const [a, w] of DAILY) { if ((r -= w) < 0) { v = a; break; } }
+  S.daily = Date.now(); S.stars = (+S.stars || 0) + v; save(); render(); toast("🎁 Ежедневный бонус: ⭐ " + fmt(v), "w"); haptic("success"); sfx("win"); burst("#ffd84a"); drawCasino();
+}
+$("csBody").addEventListener("click", e => { const t = e.target.closest("[data-mn],[data-mines],[data-side],[data-kauto],#mnGo,#mnCash,#cnGo,#krGo,#krCash,#csDaily"); if (!t) return; const d = t.dataset;
+  if (d.mn !== undefined) return minesPick(+d.mn); if (d.mines) { if (!(CS.mg && !CS.mg.over)) { CS.mines = +d.mines; drawCasino(); } return; }
+  if (d.side) { if (!CS.flipping) { CS.side = d.side; drawCasino(); } return; } if (d.kauto !== undefined) { CS.kauto = +d.kauto; drawCasino(); return; }
+  ({ mnGo: minesStart, mnCash: minesCash, cnGo: coinFlip, krGo: crashStart, krCash: crashCash, csDaily: claimDaily })[t.id]();
+});
+$("csBack").addEventListener("click", () => { if (CS.kg && !CS.kg.over) { toast("Сначала забери выигрыш или дождись взрыва"); return; } csView = "menu"; drawCasino(); haptic("tick"); });
 $("casino").addEventListener("click", e => {
   const t = e.target.closest("[data-cs],[data-ch],[data-bq],[data-risk],#dcGo,#plGo"); if (!t) return; const d = t.dataset;
   if (d.cs) { if (CASCFG()[d.cs === "upgrader" ? "up" : d.cs] === false) { toast("⛔ Игра отключена админом", "l"); return; } if (d.cs === "upgrader") { window.__tabGo && window.__tabGo("upgrader"); return; } csView = d.cs; drawCasino(); haptic("tap"); return; }
   if (d.ch) { CS.ch = +d.ch; drawCasino(); return; }
   if (d.risk) { if (!CS.balls) { CS.risk = d.risk; drawCasino(); } return; }
-  if (d.bq) { const key = csView === "plinko" ? "pbet" : "bet", v = CS[key], st = Math.floor(+S.stars || 0);
+  if (d.bq) { const key = { plinko: "pbet", mines: "mbet", coin: "cbet", crash: "kbet" }[csView] || "bet", v = CS[key], st = Math.floor(+S.stars || 0);
     CS[key] = Math.max(1, d.bq === "half" ? Math.floor(v / 2) : d.bq === "dbl" ? v * 2 : d.bq === "min" ? 1 : st); if (d.bq !== "max") CS[key] = Math.min(CS[key], Math.max(1, st)); drawCasino(); return; }
   if (t.id === "dcGo") return diceRoll();
   if (t.id === "plGo") return plDrop();
@@ -3737,12 +3987,12 @@ $("nums").addEventListener("click", e => {
   }
   function drawCasAdm() {
     if (!adminReady()) return;
-    const c = Object.assign({ up: true, dice: true, plinko: true, rtp: 97, maxBet: 0 }, CFG.casino || {}), bu = +CFG.bonusUntil || 0, bLeft = CFG.bonusAll && bu ? Math.max(0, Math.round((bu - Date.now()) / 60000)) : 0;
+    const c = Object.assign({ up: true, dice: true, plinko: true, mines: true, coin: true, crash: true, daily: true, rtp: 97, maxBet: 0 }, CFG.casino || {}), bu = +CFG.bonusUntil || 0, bLeft = CFG.bonusAll && bu ? Math.max(0, Math.round((bu - Date.now()) / 60000)) : 0;
     const lucky = Object.entries(LUCKS).filter(([, v]) => v !== 1).map(([u, v]) => ({ u, v, p: players[u] || {} }));
     body.innerHTML = `<h4 class="asec">🎮 Игры</h4>
-      ${[["up", "🎡 Апгрейдер"], ["dice", "🎯 Шансы"], ["plinko", "🔺 Плинко"]].map(([k, n]) => `<div class="arow"><div><label>${n}</label><small>${c[k] === false ? "Отключена — игроки не могут играть" : "Включена"}</small></div><span class="st-tog${c[k] === false ? "" : " on"}" data-cg="${k}"><i></i></span></div>`).join("")}
+      ${[["up", "🎡 Апгрейдер"], ["dice", "🎯 Шансы"], ["plinko", "🔺 Плинко"], ["crash", "🚀 Краш"], ["mines", "💣 Мины"], ["coin", "🪙 Монетка"], ["daily", "🎁 Ежедневный бонус"]].map(([k, n]) => `<div class="arow"><div><label>${n}</label><small>${c[k] === false ? "Отключена — игроки не могут играть" : "Включена"}</small></div><span class="st-tog${c[k] === false ? "" : " on"}" data-cg="${k}"><i></i></span></div>`).join("")}
       <h4 class="asec">🎯 Шансы — отдача</h4>
-      <div class="arow"><div><label>Возврат игрокам: ${c.rtp}%</label><small>Множитель = ${c.rtp} / шанс. Меньше % — казино забирает больше</small></div></div>
+      <div class="arow"><div><label>Возврат игрокам: ${c.rtp}%</label><small>Для Шансов, Мин, Монетки и Краша. Меньше % — казино забирает больше</small></div></div>
       <div class="lk-seg" id="caRtp">${[90, 93, 95, 97, 99].map(v => `<button data-rtp="${v}" class="${+c.rtp === v ? "on" : ""}">${v}%</button>`).join("")}</div>
       <h4 class="asec">💰 Лимит ставки</h4>
       <div class="arow"><div><label>${+c.maxBet ? "Макс. ставка ⭐ " + fmt(c.maxBet) : "Без лимита"}</label><small>Для Шансов и Плинко</small></div><span class="rng"><input id="caMax" type="tel" inputmode="numeric" placeholder="0 = без лимита" value="${+c.maxBet || ""}"><button class="abtn" id="caMaxGo">OK</button></span></div>
